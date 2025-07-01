@@ -1,49 +1,58 @@
-
+import { useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import MediasVerticalList from "../components/media/list/MediasVerticalList";
 import { mediasInfoApi } from "../services/api";
 import AppMode from "../services/appMode";
-import { useEffect, useState } from 'react';
 
-export default function MediaListOfCategoriePage({ categorie, type, onMediaClick }) {
+export default function MediaListOfCategoriePage({ type, onMediaClick }) {
+    const { genre, platform } = useParams();
+    const categoryId   = type === 'genre' ? genre : platform;
+    const rawName      = type === 'genre' ? genre : platform;
+    const categoryName = rawName
+        ? rawName.charAt(0).toUpperCase() + rawName.slice(1)
+        : '';
+
     const [medias, setMedias] = useState([]);
     const [pageIndex, setPageIndex] = useState(1);
 
     const [searchInProgress, setSearchInProgress] = useState(false);
     const [moreButtonVisible, setMoreButtonVisible] = useState(false);
 
+    // reset when category changes
     useEffect(() => {
         setMedias([]);
         setPageIndex(1);
-    }, [categorie]);
+    }, [categoryId, type]);
 
+    // fetch when categoryId or pageIndex changes
     useEffect(() => {
-        fetchMediasForPage(categorie.id, pageIndex);
-    }, [pageIndex])
+        const fetch = async () => {
+            setSearchInProgress(true);
+            setMoreButtonVisible(false);
 
-    const fetchMediasForPage = async (categorieId, pageIndex) => {
-        setSearchInProgress(true);
-        setMoreButtonVisible(false);
+            let list = [];
+            if (type === 'genre') {
+                list = await mediasInfoApi.getMediasByGenre(categoryId, pageIndex);
+            } else {
+                list = await mediasInfoApi.getMediasByPlatform(categoryId, pageIndex);
+            }
 
-        let mediasOfCategory;
-        if (type === "genre")
-            mediasOfCategory = await mediasInfoApi.getMediasByGenre(categorieId, pageIndex);
-        else if (type === "platform")
-            mediasOfCategory = await mediasInfoApi.getMediasByPlatform(categorieId, pageIndex);
-
-        setSearchInProgress(false);
-        if (mediasOfCategory && mediasOfCategory.length > 0) {
-            setMoreButtonVisible(true);
-            setMedias(medias.concat(mediasOfCategory));
-        }
-    };
+            setSearchInProgress(false);
+            if (list && list.length > 0) {
+                setMoreButtonVisible(true);
+                setMedias(prev => [...prev, ...list]);
+            }
+        };
+        if (categoryId) fetch();
+    }, [categoryId, pageIndex, type]);
 
     return (
         <MediasVerticalList
-            title={`${categorie.name} ${AppMode.getActiveMode().label.toLowerCase()}`}
-            onMediaClick={(media) => onMediaClick(media)}
+            title={`${categoryName} ${AppMode.getActiveMode().label.toLowerCase()}`}
+            onMediaClick={onMediaClick}
             moreButtonVisible={moreButtonVisible}
             loadingProgressVisible={searchInProgress}
-            onMoreButtonClick={() => setPageIndex(pageIndex + 1)}
+            onMoreButtonClick={() => setPageIndex(prev => prev + 1)}
             medias={medias} />
     );
 }

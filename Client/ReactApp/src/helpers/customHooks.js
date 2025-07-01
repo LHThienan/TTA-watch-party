@@ -2,73 +2,73 @@ import "../style/css/animations.css";
 import { useEffect } from 'react';
 
 function useOnClickOutside(ref, handler) {
-  useEffect(
-    () => {
-      const listener = event => {
-        if (!ref.current || ref.current.contains(event.target)) {
-          return;
-        }
-        handler(event);
-      };
+  useEffect(() => {
+    const listener = event => {
+      if (!ref.current || ref.current.contains(event.target)) {
+        return;
+      }
+      handler(event);
+    };
 
-      document.addEventListener('mousedown', listener);
-      document.addEventListener('touchstart', listener);
+    document.addEventListener('mousedown', listener);
+    document.addEventListener('touchstart', listener);
 
-      return () => {
-        document.removeEventListener('mousedown', listener);
-        document.removeEventListener('touchstart', listener);
-      };
-    },
-    [ref, handler]
-  );
+    return () => {
+      document.removeEventListener('mousedown', listener);
+      document.removeEventListener('touchstart', listener);
+    };
+  }, [ref, handler]);
 }
 
 function useRippleEffect(ref) {
-
-  const onClick = () => {
-    let positionProperty = ref.current.style.position;
-    let overflowProperty = ref.current.style.overflow;
-
-    ref.current.style.position = "relative";
-    ref.current.style.overflow = "hidden";
-
-    document.documentElement.style.setProperty("--ripple-size", `${ref.current.getBoundingClientRect().width * 1.5}px`);
-
-    const rippleDiv = document.createElement("div");
-    rippleDiv.className = "ripple";
-
-    ref.current.appendChild(rippleDiv);
-    setTimeout(() => {
-      ref.current.removeChild(rippleDiv);
-      ref.current.style.position = positionProperty;
-      ref.current.style.overflow = overflowProperty;
-    }, 300);
-  }
-
   useEffect(() => {
-    if (ref.current) {
-      ref.current.addEventListener('click', onClick);
-    }
+    const onClick = () => {
+      if (!ref.current) return;
+      const el = ref.current;
+      const prevPosition = el.style.position;
+      const prevOverflow = el.style.overflow;
 
-    return () => {
-      ref.current?.removeEventListener('click', onClick);
+      el.style.position = 'relative';
+      el.style.overflow = 'hidden';
+
+      const rippleDiv = document.createElement('div');
+      rippleDiv.className = 'ripple';
+      el.appendChild(rippleDiv);
+
+      setTimeout(() => {
+        // guard remove
+        if (el.contains(rippleDiv)) {
+          el.removeChild(rippleDiv);
+        }
+        el.style.position = prevPosition;
+        el.style.overflow = prevOverflow;
+      }, 300);
+    };
+
+    const el = ref.current;
+    if (el) {
+      el.addEventListener('click', onClick);
     }
-  }, [ref])
+    return () => {
+      if (el) {
+        el.removeEventListener('click', onClick);
+      }
+    };
+  }, [ref]);
 }
 
 function useFadeTransition(ref, visible) {
-
   useEffect(() => {
+    if (!ref.current) return;
+    const el = ref.current;
     if (visible) {
-      ref.current.className = ref.current.className.replace("fade-out", "");
-      ref.current.className += " fade-in";
+      el.classList.remove('fade-out');
+      el.classList.add('fade-in');
+    } else {
+      el.classList.remove('fade-in');
+      el.classList.add('fade-out');
     }
-    else {
-      ref.current.className = ref.current.className.replace("fade-in", "");
-      ref.current.className += " fade-out";
-    }
-
-  }, [ref, visible])
+  }, [ref, visible]);
 }
 
 export { useOnClickOutside, useRippleEffect, useFadeTransition };

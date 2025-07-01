@@ -1,4 +1,4 @@
-
+// src/pages/HomePage.js
 import "../style/css/home-page.css";
 import "../style/css/animations.css";
 import MediasCarousel from "../components/media/list/MediasCarouselList";
@@ -9,92 +9,99 @@ import { mediasInfoApi } from "../services/api";
 import { setCache, getCache } from "../services/cacheService";
 import AppMode from "../services/appMode";
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 
 function HomePage({ onMediaClick, onReady, onFail }) {
-    const [dataLoaded, setDataLoaded] = useState(false);
+  const [dataLoaded, setDataLoaded] = useState(false);
+  const mediaListref = useRef([]);
+  const cacheIdRef = useRef("");
+  const [mediaLists, setMediaLists] = useState([]);
 
-    const mediaListref = useRef([]);
-    const cacheIdRef = useRef("");
+  const buildCacheId = appMode => `homepage${appMode}`;
+  const todayTrendingTitle = "todayTrending";
 
-    const [mediaLists, setMediaLists] = useState([]);
+  const addMedias = (listTitle, medias, insertAtBeginning) => {
+    if (!medias?.length) return;
 
-    const buildCacheId = (appMode) => {
-        return 'homepage' + appMode;
+    // 1. Remove any existing section with the same title
+    mediaListref.current = mediaListref.current.filter(item => item.title !== listTitle);
+
+    // 2. Add the new section
+    const data = { title: listTitle, medias };
+    if (insertAtBeginning) mediaListref.current.unshift(data);
+    else mediaListref.current.push(data);
+
+    // 3. Update cache & state
+    setCache(cacheIdRef.current, mediaListref.current);
+    setMediaLists([...mediaListref.current]);
+  };
+
+  const loadContent = useCallback(async () => {
+    cacheIdRef.current = buildCacheId(AppMode.getActiveMode().label);
+    const cacheData = getCache(cacheIdRef.current);
+
+    if (cacheData) {
+      mediaListref.current = cacheData;
+      setMediaLists(cacheData);
+      setDataLoaded(true);
+      return;
     }
 
-    const todayTrendingTitle = "todayTrending"
+    // start fresh
+    mediaListref.current = [];
 
-    const addMedias = (listTitle, medias, insertAtBeginning) => {
-        if (medias && medias.length > 0) {
-            let data = {
-                title: listTitle,
-                medias: medias
-            }
-            if (insertAtBeginning) mediaListref.current.unshift(data);
-            else mediaListref.current.push(data);
-            setCache(cacheIdRef.current, mediaListref.current);
-            const newArray = [...mediaListref.current];
-            setMediaLists(newArray);
-        }
-    };
+    await Promise.all([
+      mediasInfoApi.getMediasOfToday()
+        .then(m => addMedias(todayTrendingTitle, m)),
+      mediasInfoApi.getPopularMedias()
+        .then(m => addMedias(`Popular ${AppMode.getActiveMode().label.toLowerCase()}`, m, true)),
+      mediasInfoApi.getRecommandedMedias()
+        .then(m => addMedias("Recommanded for you", m, true)),
+      mediasInfoApi.getPopularNetflixMedias()
+        .then(m => addMedias("Popular on Netflix", m)),
+      mediasInfoApi.getPopularDisneyPlusMedias()
+        .then(m => addMedias("Popular on Disney Plus", m)),
+      mediasInfoApi.getPopularAmazonPrimeMedias()
+        .then(m => addMedias("Popular on Amazon Prime", m)),
+      mediasInfoApi.getPopularAppleTvMedias()
+        .then(m => addMedias("Popular on AppleTv", m)),
+    ]);
 
-    const loadContent = async () => {
-        cacheIdRef.current = buildCacheId(AppMode.getActiveMode().label);
+    setDataLoaded(true);
+    if (mediaListref.current.length > 0) onReady();
+    else onFail();
+  }, [onReady, onFail]);
 
-        let cacheData = getCache(cacheIdRef.current);
-        mediaListref.current = [];
+  useEffect(() => {
+    loadContent();
+    const unsubscribe = AppMode.onAppModeChanged(loadContent);
+    return () => typeof unsubscribe === 'function' && unsubscribe();
+  }, [loadContent]);
 
-        if (cacheData) {
-            mediaListref.current = cacheData;
-            setMediaLists(mediaListref.current);
-            setDataLoaded(true);
-        }
-        else {
-            await Promise.all([
-                mediasInfoApi.getMediasOfToday().then((medias) => addMedias(todayTrendingTitle, medias)),
-                mediasInfoApi.getPopularMedias().then((medias) => addMedias("Popular " + AppMode.getActiveMode().label.toLocaleLowerCase(), medias, true)),
-                mediasInfoApi.getRecommandedMedias().then((medias) => addMedias("Recommanded for you", medias, true)),
-                mediasInfoApi.getPopularNetflixMedias().then((medias) => addMedias("Popular on Netflix", medias)),
-                mediasInfoApi.getPopularDisneyPlusMedias().then((medias) => addMedias("Popular on Disney Plus", medias)),
-                mediasInfoApi.getPopularAmazonPrimeMedias().then((medias) => addMedias("Popular on Amazon Prime", medias)),
-                mediasInfoApi.getPopularAppleTvMedias().then((medias) => addMedias("Popular on AppleTv", medias)),
-            ]);
-            setDataLoaded(true);
-
-            if (mediaListref.current?.length > 0)
-                onReady();
-            else
-                onFail();
-        }
-    }
-
-    useEffect(() => {
-        loadContent();
-        AppMode.onAppModeChanged(() => {
-            loadContent();
-        });
-    }, []);
-
-    return (
-        <>
-            <CircularProgressBar position={"center"} visible={!dataLoaded} size="x-large" />
-            {
-                dataLoaded ? <div className="home-page-container fade-in">
-                    <MediasCarousel medias={mediaLists.find(list => list.title === todayTrendingTitle)?.medias} onClick={(mediaId) => onMediaClick(mediaId)} />
-                    <div className="blur-divider"></div>
-                    {mediaLists.filter(list => list.title !== todayTrendingTitle).map((mediasList) =>
-                    (
-                        <MediasHorizontalList
-                            key={mediasList.title}
-                            title={mediasList.title}
-                            medias={mediasList.medias}
-                            onMediaClick={(media) => onMediaClick(media)} />
-                    ))}
-                </div> : null
-            }
-        </>
-    )
+  return (
+    <>
+      <CircularProgressBar position="center" visible={!dataLoaded} size="x-large" />
+      {dataLoaded && (
+        <div className="home-page-container fade-in">
+          <MediasCarousel
+            medias={mediaLists.find(l => l.title === todayTrendingTitle)?.medias}
+            onClick={onMediaClick}
+          />
+          <div className="blur-divider" />
+          {mediaLists
+            .filter(l => l.title !== todayTrendingTitle)
+            .map(list => (
+              <MediasHorizontalList
+                key={list.title}
+                title={list.title}
+                medias={list.medias}
+                onMediaClick={onMediaClick}
+              />
+            ))}
+        </div>
+      )}
+    </>
+  );
 }
 
 export default HomePage;

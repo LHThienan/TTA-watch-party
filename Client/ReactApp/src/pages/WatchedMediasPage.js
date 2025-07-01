@@ -1,7 +1,8 @@
-import { watchHistoryApi } from "../services/api";
+
 import MediasVerticalList from "../components/media/list/MediasVerticalList";
-import { useEffect, useState, useReducer } from 'react';
+import React, { useEffect, useState, useReducer } from 'react';
 import AppMode from "../services/appMode.js";
+import * as watchHistoryApi from "../services/api/watchHistoryApi";
 
 export default function WatchedMediasPage({ onMediaClick }) {
     const [watchedMedias, setWatchedMedias] = useState([]);

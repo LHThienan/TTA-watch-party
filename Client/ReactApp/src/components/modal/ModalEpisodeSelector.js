@@ -1,14 +1,15 @@
 import "../../style/css/modal-episode-selector.css";
 import "../../style/css/animations.css";
 
+import React, { useEffect, useState, useRef } from "react";
 import ModalWindow from "./ModalWindow";
 import CircularProgressBar from "../common/CircularProgressBar";
 import ProgressionBar from "../common/ProgressionBar";
 import DropDown from "../common/DropDown";
-import { mediasInfoApi, watchHistoryApi } from "../../services/api";
+import { mediasInfoApi } from "../../services/api";
+import * as watchHistoryApi from "../../services/api/watchHistoryApi";
 import { ToTimeFormat } from "../../helpers/timeFormatHelper";
 
-import { useEffect, useState, useRef } from "react";
 
 export default function ModalEpisodeSelector({ visible, serieId, numberOfSeasons, defaultSeasonNumber, onEpisodeSelected, onCloseClick }) {
     const [episodes, setEpisodes] = useState([]);

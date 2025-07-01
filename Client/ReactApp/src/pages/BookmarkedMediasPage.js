@@ -1,46 +1,52 @@
-import { bookmarkApi } from "../services/api";
+// src/pages/BookmarkedMediasPage.js
+import React, { useEffect, useState, useReducer } from 'react';
+import { useNavigate } from 'react-router-dom';
 import AppMode from "../services/appMode.js";
+import { bookmarkApi } from "../services/api";
 import MediasVerticalList from "../components/media/list/MediasVerticalList";
-import { useEffect, useState, useReducer } from 'react';
 import { addEvent, eventsNames, removeEvent } from "../helpers/eventHelper.js";
 
-export default function BookmarkedMediasPage({ onMediaClick }) {
+export default function BookmarkedMediasPage() {
+  const navigate = useNavigate();
+  const [mediasBookmarks, setMediasBookmarks] = useState([]);
+  const [loadingVisible, setLoadingVisible] = useState(true);
 
-    const [mediasBookmarks, setMediasBookmarks] = useState([]);
-    const [loadingVisible, setLoadingVisible] = useState(true);
+  const titleReducer = (_, mediasLength) => {
+    const mediaType = AppMode.getActiveMode().label;
+    return mediasLength > 0
+      ? `Bookmarked ${mediaType}`
+      : `No bookmarked ${mediaType}`;
+  };
+  const [title, titleDispatch] = useReducer(titleReducer, '');
 
-    const titleReducer = (state, mediasLength) => {
-        const mediaType = AppMode.getActiveMode().label;
-        if (mediasLength > 0)
-            return `Bookmarked ${mediaType}`;
-        else
-            return `No bookmarked ${mediaType}`;
+  useEffect(() => {
+    const loadList = async () => {
+      const list = await bookmarkApi.getBookmarkedMedias();
+      setLoadingVisible(false);
+      setMediasBookmarks(list || []);
+      titleDispatch((list || []).length);
     };
-    const [title, titleDispatch] = useReducer(titleReducer, '');
+    loadList();
+    addEvent(eventsNames.bookmarkUpdated, loadList);
+    return () => removeEvent(eventsNames.bookmarkUpdated, loadList);
+  }, []);
 
-    useEffect(() => {
-
-        const loadList = async () => {
-            const medias = await bookmarkApi.getBookmarkedMedias();
-            setLoadingVisible(false);
-            if (medias?.length > 0)
-                setMediasBookmarks(medias);
-
-            titleDispatch(medias?.length);
+  return (
+    <MediasVerticalList
+      title={title}
+      loadingProgressVisible={loadingVisible}
+      medias={mediasBookmarks}
+      onMediaClick={media => {
+        // nếu media là số/string thì chính nó là id
+        const id = (typeof media === 'number' || typeof media === 'string')
+          ? media
+          : (media.id ?? media.mediaId);
+        if (!id) {
+          console.warn('Không tìm thấy id trong media:', media);
+          return;
         }
-        loadList();
-        addEvent(eventsNames.bookmarkUpdated, loadList);
-
-        return () => {
-            removeEvent(eventsNames.bookmarkUpdated, loadList)
-        }
-    }, []);
-
-    return (
-        <MediasVerticalList
-            title={title}
-            loadingProgressVisible={loadingVisible}
-            medias={mediasBookmarks}
-            onMediaClick={(media) => onMediaClick(media)} />
-    )
+        navigate(`/media/${id}`);
+      }}
+    />
+  );
 }

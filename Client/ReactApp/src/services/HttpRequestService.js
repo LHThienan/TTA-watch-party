@@ -1,47 +1,71 @@
+// Lấy từ .env: REACT_APP_API_URL=http://localhost:5000
+const DEFAULT_HOST = 'http://localhost:5000';
+const API_PATH     = '/api';
 
-const hostAdress = process.env.NODE_ENV === "production" ? "" : "http://localhost:5000";
+// nếu có biến môi trường REACT_APP_API_URL, dùng nó; không thì dùng default
+const HOST = process.env.REACT_APP_API_URL
+  ? process.env.REACT_APP_API_URL.replace(/\/$/, '')
+  : DEFAULT_HOST;
 
-function buildUrl(url, queryStringParameters) {
-    const queryString = queryStringParameters?.map(param => `${param.name}=${param.value}`).join('&');
-    return `${hostAdress}/${url}${queryString ? `?${queryString}` : ""}`;
+// Base URL cuối cùng: e.g. "http://localhost:5000/api"
+const BASE = `${HOST}${API_PATH}`;
+
+function buildUrl(path, qs) {
+  // path có thể viết "/watchhistory/last/1" hoặc "watchhistory/last/1"
+  const clean = path.replace(/^\/+/, '');  
+  const q = qs
+    ?.map(p => `${p.name}=${encodeURIComponent(p.value)}`)
+    .filter(x => x)
+    .join('&');
+  return `${BASE}/${clean}${q ? `?${q}` : ''}`;
 }
 
-export async function httpGet(url, queryStringParameters, deserialize = true) {
-    return await sendRequest(url, queryStringParameters, null, deserialize);
+async function sendRequest(path, qs, options = {}, deserialize = true) {
+  const token = localStorage.getItem('token');
+  const headers = {
+    ...(options.headers || {}),
+    ...(token ? { Authorization: `Bearer ${token}` } : {})
+  };
+
+  const res = await fetch(buildUrl(path, qs), { ...options, headers });
+  const text = await res.text();
+
+  // 404 được coi là "chưa có dữ liệu", trả về null
+  if (!res.ok) {
+    if (res.status === 404) return null;
+    throw new Error(`HTTP ${res.status} – ${res.statusText}`);
+  }
+
+  if (!deserialize || !text) return null;
+  try { 
+    return JSON.parse(text); 
+  } catch {
+    return null;
+  }
 }
 
-export async function httpPut(url, queryStringParameters, payload, deserialize = true) {
-    const requestOptions = {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-    };
-
-    return await sendRequest(url, queryStringParameters, requestOptions, deserialize);
+export async function httpGet(path, qs) {
+  return sendRequest(path, qs, { method: 'GET' }, true);
 }
 
-export async function httpDelete(url, queryStringParameters, payload, deserialize = true) {
-    const requestOptions = {
-        method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-    };
-
-    return await sendRequest(url, queryStringParameters, requestOptions, deserialize);
+export async function httpPost(path, body) {
+  return sendRequest(
+    path,
+    null,
+    { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) },
+    true
+  );
 }
 
-async function sendRequest(url, queryStringParameters, requestOptions, deserialize) {
-    const response = await fetch(buildUrl(url, queryStringParameters), requestOptions);
-    if (response.ok) {
-        try {
-            const result = deserialize ? await response.json() : response.statusText;
+export async function httpPut(path, qs, body) {
+  return sendRequest(
+    path,
+    qs,
+    { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) },
+    true
+  );
+}
 
-            return result;
-        }
-        catch {
-            return null;
-        }
-    }
-    else
-        return null;
+export async function httpDelete(path, qs) {
+  return sendRequest(path, qs, { method: 'DELETE' }, true);
 }

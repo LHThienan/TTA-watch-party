@@ -15,10 +15,8 @@ function MediaLitePresentation({ media, onMediaClick }) {
         return null;
 
     const handleClick = () => {
-        setTimeout(() => {
-            if (onMediaClick)
-                onMediaClick();
-        }, 300);
+     if (onMediaClick)
+         onMediaClick(media.id);
     }
 
     return (

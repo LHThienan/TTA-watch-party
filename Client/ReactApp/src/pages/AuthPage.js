@@ -2,6 +2,8 @@ import React, { useState, useContext } from 'react';
 import { httpPost } from '../services/HttpRequestService';
 import { AuthContext } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import logo from '../assets/logo_full.svg';
+import '../style/css/AuthPage.css';
 
 export default function AuthPage() {
   const [isRegister, setIsRegister] = useState(false);
@@ -15,84 +17,71 @@ export default function AuthPage() {
     e.preventDefault();
     try {
       if (isRegister) {
-        await httpPost('/Auth/register', {
-          email,
-          password: pwd,
-          displayName: name,
-          avatarUrl: ''
-        });
-        alert('Đăng ký thành công! Hãy đăng nhập.');
+        await httpPost('api/Auth/register', { email, password: pwd, displayName: name, avatarUrl: '' });
+        alert('Đăng ký thành công! Mời bạn đăng nhập.');
         setIsRegister(false);
       } else {
-        const res = await httpPost('/Auth/login', {
-          email,
-          password: pwd
-        });
+        const res = await httpPost('api/Auth/login', { email, password: pwd });
+        if (!res || !res.token) throw new Error('Login thất bại');
         login(res.token);
-        nav('/'); // về Home
+        nav('/');
       }
     } catch (err) {
-      alert(err.message);
+      console.error(err);
+      alert('Có lỗi xảy ra, vui lòng thử lại.');
     }
   };
 
   return (
-    <div style={{ maxWidth: 400, margin: 'auto' }}>
-      <h2>{isRegister ? 'Đăng ký' : 'Đăng nhập'}</h2>
-      <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: 12 }}>
-          <label htmlFor="email">Email</label>
+    <div className="auth-page">
+      <div className="auth-card">
+        <img src={logo} alt="Medflix Logo" className="auth-logo" />
+        <h2 className="auth-title">{isRegister ? 'Đăng Ký' : 'Đăng Nhập'}</h2>
+        <form onSubmit={handleSubmit} className="auth-form">
           <input
-            id="email"
-            name="email"
+            className="auth-input"
             type="email"
             placeholder="Email"
             value={email}
             onChange={e => setEmail(e.target.value)}
             required
-            autoComplete="email"
-            style={{ width: '100%' }}
           />
-        </div>
-        <div style={{ marginBottom: 12 }}>
-          <label htmlFor="password">Mật khẩu</label>
           <input
-            id="password"
-            name="password"
+            className="auth-input"
             type="password"
             placeholder="Mật khẩu"
             value={pwd}
             onChange={e => setPwd(e.target.value)}
             required
-            autoComplete={isRegister ? 'new-password' : 'current-password'}
-            style={{ width: '100%' }}
           />
-        </div>
-        {isRegister && (
-          <div style={{ marginBottom: 12 }}>
-            <label htmlFor="displayName">Tên hiển thị</label>
+          {isRegister && (
             <input
-              id="displayName"
-              name="displayName"
+              className="auth-input"
               type="text"
-              placeholder="Tên hiển thị"
+              placeholder="Tên Hiển Thị"
               value={name}
               onChange={e => setName(e.target.value)}
               required
-              style={{ width: '100%' }}
             />
-          </div>
-        )}
-        <button type="submit" style={{ width: '100%', padding: '8px' }}>
-          {isRegister ? 'Đăng ký' : 'Đăng nhập'}
-        </button>
-      </form>
-      <p style={{ marginTop: 16 }}>
-        {isRegister
-          ? <>Bạn đã có tài khoản? <button onClick={() => setIsRegister(false)} style={{ color: 'blue', background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}>Đăng nhập</button></>
-          : <>Chưa có tài khoản? <button onClick={() => setIsRegister(true)} style={{ color: 'blue', background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}>Đăng ký</button></>
-        }
-      </p>
+          )}
+          <button type="submit" className="auth-button">
+            {isRegister ? 'Đăng Ký' : 'Đăng Nhập'}
+          </button>
+        </form>
+        <p className="auth-toggle">
+          {isRegister
+            ? (
+              <>Bạn đã có tài khoản?&nbsp;
+                <span onClick={() => setIsRegister(false)} className="auth-link">Đăng Nhập</span>
+              </>
+            ) : (
+              <>Chưa có tài khoản?&nbsp;
+                <span onClick={() => setIsRegister(true)} className="auth-link">Đăng Ký</span>
+              </>
+            )
+          }
+        </p>
+      </div>
     </div>
   );
 }

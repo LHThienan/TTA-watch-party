@@ -1,3 +1,6 @@
+// src/pages/MediaFullPresentation.js
+import React, { useEffect, useState, useRef } from 'react';
+import { useParams } from 'react-router-dom';
 
 import "../style/css/media-presentation-page.css";
 import "../style/css/animations.css";
@@ -11,285 +14,403 @@ import RestartIcon from "../assets/restart.svg";
 
 import CircularProgressBar from "../components/common/CircularProgressBar";
 import ProgressionBar from "../components/common/ProgressionBar";
-import Button from "../components/common/Button.js";
-import Toast from "../components/common/Toast.js";
+import Button from "../components/common/Button";
+import Toast from "../components/common/Toast";
 
 import ModalMediaTrailer from '../components/modal/ModalMediaTrailer';
 import ModalEpisodeSelector from '../components/modal/ModalEpisodeSelector';
 import MediasHorizontalList from "../components/media/list/MediasHorizontalList";
-import NativeMediaPlayer from "../components/video/NativeMediaPlayer.js";
-
-import {
-    mediaSourcesApi,
-    mediasInfoApi,
-    watchHistoryApi,
-    bookmarkApi
-} from "../services/api";
+import NativeMediaPlayer from "../components/video/NativeMediaPlayer";
+import { mediaSourcesApi, mediasInfoApi, bookmarkApi } from "../services/api";
+import * as watchHistoryApi from "../services/api/watchHistoryApi";
+import * as subtitlesApi from "../services/api/subtitlesApi";
 import { ToTimeFormat } from "../helpers/timeFormatHelper";
-import { eventsNames, raiseEvent } from "../helpers/eventHelper.js";
+import { eventsNames, raiseEvent } from "../helpers/eventHelper";
 
-import { useEffect, useState, useRef } from 'react';
+// Import sample.mp4 để fallback
+import sampleVideo from '../assets/sample.mp4';
 
-export default function MediaFullPresentation({ mediaId, onSimilarMediaClick, onCloseClick }) {
+export default function MediaFullPresentation({ onSimilarMediaClick, onCloseClick }) {
+  const { id } = useParams();
+  const mediaId = Number(id) || id;
 
-    const [loadingMediaDetails, setLoadingMediaDetails] = useState(true);
-    const [mediaDetails, setMediaDetails] = useState({});
-    const [mediaProgression, setMediaProgression] = useState({});
-    const [shouldRestart, setShouldRestart] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [details, setDetails] = useState({});
+  const [progression, setProgression] = useState({});
+  const [shouldRestart, setShouldRestart] = useState(false);
 
-    const [mediaVersionsSources, setMediaVersionsSources] = useState([]);
-    const [searchingVersionsSources, setSearchingVersionsSources] = useState([]);
+  const [versions, setVersions] = useState([]);
+  const [loadingVersions, setLoadingVersions] = useState(false);
 
-    const [mediaSubtitlesSources, setMediaSubtitlesSources] = useState([]);
-    const [loadingSubtitles, setLoadingSubtitles] = useState(false);
+  const [subtitles, setSubtitles] = useState([]);
+  const [loadingSubs, setLoadingSubs] = useState(false);
 
-    const [showMediaPlayer, setShowMediaPlayer] = useState(false);
-    const [showMediaTrailer, setShowMediaTrailer] = useState(false);
-    const [showEpisodeSelection, setShowEpisodeSelection] = useState(false);
-    const [showToastMessage, setShowToastMessage] = useState(false);
-    const [toastMessage, setToastMessage] = useState(null);
+  const [showPlayer, setShowPlayer] = useState(false);
+  const [showTrailer, setShowTrailer] = useState(false);
+  const [showSelector, setShowSelector] = useState(false);
+  const [toast, setToast] = useState({ visible: false, msg: '' });
 
-    const [mediaIsBookmarked, setMediaIsBookmarked] = useState(true);
-    const [changingBookmark, setChangingBookmark] = useState(false);
+  const [bookmarked, setBookmarked] = useState(false);
+  const [toggling, setToggling] = useState(false);
 
-    const [similarMedias, setSimilarMedias] = useState([]);
+  const [similar, setSimilar] = useState([]);
+  const selectedEp = useRef({ seasonNumber: 1, episodeNumber: 1 });
 
-    const selectedEpisode = useRef({
-        seasonNumber: 1,
-        episodeNumber: 1
-    })
+  useEffect(() => {
+    async function loadPage() {
+      if (!mediaId) return;
+      try {
+        // 1. Lấy chi tiết media
+        const det = await mediasInfoApi.getMediaDetails(mediaId);
+        setDetails(det);
 
-    useEffect(() => {
-        const loadPage = async () => {
-            if (!mediaId)
-                return;
-
-            const mediaDetailsResult = await mediasInfoApi.getMediaDetails(mediaId);
-
-            if (mediaDetailsResult) {
-                setMediaDetails(mediaDetailsResult);
-                await Promise.all([
-                    getWatchMediaInfo().then(watchedMedia => {
-                        searchAvailableSubtitles(mediaDetailsResult, selectedEpisode.current.seasonNumber, selectedEpisode.current.episodeNumber);
-                        searchMediaVersionsSources(mediaDetailsResult, selectedEpisode.current.seasonNumber, selectedEpisode.current.episodeNumber);
-                    }),
-                    mediasInfoApi.getSimilarMedias(mediaId).then((medias) => setSimilarMedias(medias)),
-                    bookmarkApi.isMediaBookmarked(mediaId).then(isBookmarked => setMediaIsBookmarked(isBookmarked))
-                ]);
-            }
-            setLoadingMediaDetails(false);
+        // 2. Lấy lịch sử xem cuối cùng (nếu có)
+        const hist = await watchHistoryApi.getLastWatchedMediaInfo(mediaId);
+        if (hist) {
+          selectedEp.current = {
+            seasonNumber: hist.seasonNumber,
+            episodeNumber: hist.episodeNumber
+          };
+          setProgression({
+            progression: hist.currentTime / hist.totalDuration,
+            remainingTime: hist.totalDuration - hist.currentTime,
+            currentTime: hist.currentTime,
+            videoSource: hist.videoSource
+          });
         }
-        loadPage();
+        // 3. Lấy versions + subtitles, đợi và bắt lỗi bên trong
+        await fetchVersions(det, selectedEp.current);
+        await fetchSubtitles(det, selectedEp.current);
 
-    }, []);
 
-    const getWatchMediaInfo = async () => {
-        const watchedMedia = await watchHistoryApi.getLastWatchedMediaInfo(mediaId);
-        if (watchedMedia) {
-            selectedEpisode.current = {
-                episodeNumber: watchedMedia.episodeNumber,
-                seasonNumber: watchedMedia.seasonNumber
-            };
+        // 4. Lấy media tương tự
+        const sim = await mediasInfoApi.getSimilarMedias(mediaId);
+        setSimilar(sim);
 
-            setMediaProgression({
-                progression: watchedMedia.currentTime / watchedMedia.totalDuration,
-                remainingTime: watchedMedia.totalDuration - watchedMedia.currentTime,
-                currentTime: watchedMedia.currentTime,
-                videoSource: watchedMedia.videoSource
-            })
-        }
-        return watchedMedia;
+        // 5. Kiểm tra bookmark
+        const isBm = await bookmarkApi.isMediaBookmarked(mediaId);
+        setBookmarked(isBm);
+      } catch (err) {
+        console.error("Lỗi load page:", err);
+      } finally {
+        setLoading(false);
+      }
     }
+    loadPage();
+  }, [mediaId]);
 
-    const searchMediaVersionsSources = async (mediaDetails, seasonNumber, episodeNumber) => {
-        setMediaVersionsSources([]);
-        setSearchingVersionsSources(true);
-
-        const availableVersionsSources = await mediaSourcesApi.getAvailableVersionsSources(mediaDetails.id, mediaDetails.title, mediaDetails.year, mediaDetails.imdbId, seasonNumber, episodeNumber);
-
-        setSearchingVersionsSources(false);
-        setMediaVersionsSources(availableVersionsSources);
-    }
-
-    const searchAvailableSubtitles = async (mediaDetails, seasonNumber, episodeNumber) => {
-        setLoadingSubtitles(true);
-        setMediaSubtitlesSources(null);
-        const subtitlesSources = await mediaSourcesApi.getAvailableSubtitles(mediaDetails.imdbId, seasonNumber, episodeNumber);
-
-        if (subtitlesSources)
-            setMediaSubtitlesSources(subtitlesSources);
-
-        setLoadingSubtitles(false)
-    }
-
-    const toggleBookmark = async () => {
-        setChangingBookmark(true);
-        const result = mediaIsBookmarked ? await bookmarkApi.unbookmarkMedia(mediaDetails) : await bookmarkApi.bookmarkMedia(mediaDetails);
-        if (result) {
-            displayToastMessage(mediaIsBookmarked ? "Removed from your list with success" : "Added to your list with success");
-            setMediaIsBookmarked(!mediaIsBookmarked);
-            raiseEvent(eventsNames.bookmarkUpdated)
-        }
-        else {
-            displayToastMessage("Failing to add/remove from your list");
-        }
-
-        setChangingBookmark(false);
-    }
-
-    const onEpisodeSelected = (seasonNumber, episodeNumber, watchProgress) => {
-        selectedEpisode.current = {
-            seasonNumber: seasonNumber,
-            episodeNumber: episodeNumber
-        };
-        setShowEpisodeSelection(false);
-        searchMediaVersionsSources(mediaDetails, seasonNumber, episodeNumber);
-        searchAvailableSubtitles(mediaDetails, seasonNumber, episodeNumber);
-        if (watchProgress)
-            setMediaProgression({
-                progression: watchProgress.currentTime / watchProgress.totalDuration,
-                remainingTime: watchProgress.totalDuration - watchProgress.currentTime,
-                currentTime: watchProgress.currentTime,
-                videoSource: watchProgress.videoSource
-            });
-        else
-            setMediaProgression({});
-    }
-
-    const openMediaPlayer = (restart) => {
-        setShouldRestart(restart);
-        setShowMediaPlayer(true);
-    };
-
-    const displayToastMessage = (message) => {
-        setToastMessage(message);
-        setShowToastMessage(true);
-        setTimeout(() => setShowToastMessage(false), 3000);
-    }
-
-    const enablePlayButton = mediaVersionsSources?.length > 0;
-    const enableTrailerButton = mediaDetails?.youtubeTrailerUrl;
-    const selectedEpisodeIndentifier = `Season ${selectedEpisode.current.seasonNumber} Episode ${selectedEpisode.current.episodeNumber}`;
-    const noInfoMessageStyle = {
-        display: !loadingMediaDetails && !mediaDetails.title ? 'flex' : 'none',
-        flexDirection: 'column',
-        alignItems: 'center',
-        marginTop: '10%',
-        gap: '10px'
-    }
-
-    return (
-        <>
-            <NativeMediaPlayer
-                visible={showMediaPlayer}
-                mediaDetails={mediaDetails}
-                currentTime={mediaProgression?.currentTime}
-                shouldRestart={shouldRestart}
-                videoSource={mediaProgression?.videoSource}
-                episodeNumber={selectedEpisode.current.episodeNumber}
-                seasonNumber={selectedEpisode.current.seasonNumber}
-                mediaSources={mediaVersionsSources}
-                subtitlesSources={mediaSubtitlesSources}
-                onCloseClick={() => { setShowMediaPlayer(false); getWatchMediaInfo(); }} />
-            <CircularProgressBar size="x-large" position="center" visible={loadingMediaDetails} />
-            <ModalMediaTrailer visible={showMediaTrailer} youtubeTrailerUrl={mediaDetails?.youtubeTrailerUrl} onCloseClick={() => setShowMediaTrailer(false)} />
-            {mediaDetails?.seasonsCount ? <ModalEpisodeSelector
-                visible={showEpisodeSelection}
-                serieId={mediaDetails?.id}
-                numberOfSeasons={mediaDetails?.seasonsCount}
-                defaultSeasonNumber={selectedEpisode.current.seasonNumber}
-                onEpisodeSelected={(seasonNumber, episodeNumber, watchProgress) => onEpisodeSelected(seasonNumber, episodeNumber, watchProgress)}
-                onCloseClick={() => setShowEpisodeSelection(false)} /> : null}
-            <Toast message={toastMessage} visible={showToastMessage} />
-            <div style={noInfoMessageStyle}>
-                <h3>No info found for this media</h3>
-                <Button color="red" text="Back" onClick={() => onCloseClick()} />
-            </div>
-
-            {
-                !loadingMediaDetails && mediaDetails.title ?
-                    <div className="media-presentation-page-container fade-in">
-                        <div className="back-btn-container">
-                            <Button imgSrc={BackIcon} color="transparent" rounded onClick={() => onCloseClick()} />
-                        </div>
-                        <div className="presentation" style={{ backgroundImage: 'url(' + mediaDetails.backgroundImageUrl + ')' }}>
-                            <div className="info-container">
-                                <div className="info-section-top">
-                                    <div className="title">
-                                        {mediaDetails.logoImageUrl ? <img src={mediaDetails.logoImageUrl} /> : <h1>{mediaDetails.title} </h1>}
-                                    </div>
-                                    <div className="metadata-list">
-                                        <h3 className="metadata-item">{mediaDetails.rating.toFixed(1)}</h3>
-                                        <h3 className="metadata-item">{mediaDetails.year}</h3>
-                                        {mediaDetails.duration ? <h3 className="metadata-item">{ToTimeFormat(mediaDetails.duration)}</h3> : null}
-                                        <h3 className="metadata-item">{mediaDetails.genres?.map(genre => genre.name).join(' • ')}</h3>
-                                    </div>
-                                    {mediaProgression?.progression ?
-                                        <div className="watch-progression">
-                                            <ProgressionBar width="100%" value={mediaProgression.progression * 100} />
-                                            <h3>{ToTimeFormat(mediaProgression.remainingTime / 60) + ' remaining'}</h3>
-                                        </div>
-                                        : null}
-
-                                    <div className="actions-container">
-                                        {mediaDetails?.seasonsCount ? <Button text={selectedEpisodeIndentifier} color="white" onClick={() => { setShowEpisodeSelection(true) }} /> : null}
-                                        <Button imgSrc={PlayIcon} disabled={!enablePlayButton} text={mediaProgression?.progression ? "Resume" : "Play"} color="red" onClick={() => openMediaPlayer(false)} />
-                                        {mediaProgression?.progression ? <Button imgSrc={RestartIcon} disabled={!enablePlayButton} rounded color="white" onClick={() => openMediaPlayer(true)} /> : null}
-                                        <Button imgSrc={TrailerVideoIcon} disabled={!enableTrailerButton} color="transparent" rounded onClick={() => setShowMediaTrailer(true)} />
-                                        <Button imgSrc={mediaIsBookmarked ? MinusIcon : PlusIcon} disabled={changingBookmark} color="transparent" rounded onClick={() => toggleBookmark()} />
-                                    </div>
-                                </div>
-                                <div className="info-section-bottom">
-                                    <div className="available-resources">
-                                        <AvailableItems
-                                            title="Versions"
-                                            isLoading={searchingVersionsSources}
-                                            itemsList={mediaVersionsSources.map(v => v.language)}
-                                            emptyMessage={"No version available"} />
-                                        <AvailableItems
-                                            title="Subtitles"
-                                            isLoading={loadingSubtitles}
-                                            itemsList={mediaSubtitlesSources?.map(s => s.language)}
-                                            emptyMessage={"No subtitles available"} />
-                                    </div>
-                                    <div className="media-details">
-                                        <TitleAndContent title="Director" content={mediaDetails.director} />
-                                        <TitleAndContent title="Cast" content={mediaDetails.cast} />
-                                        <p>{mediaDetails.synopsis}</p>
-                                    </div>
-
-                                    {similarMedias?.length > 0 ? <MediasHorizontalList
-                                        medias={similarMedias}
-                                        alignLeft
-                                        title="You may also like"
-                                        visible={similarMedias && similarMedias.length > 0}
-                                        onMediaClick={(media) => { onSimilarMediaClick(media) }} /> : null}
-                                </div>
-                            </div>
-                        </div>
-                    </div> : null
-            }
-        </>
+  const fetchVersions = async ({ id, title, year, imdbId }, { seasonNumber, episodeNumber }) => {
+  setLoadingVersions(true);
+  try {
+    const srcs = await mediaSourcesApi.getAvailableVersionsSources(
+      id, title, year, imdbId, seasonNumber, episodeNumber
     );
+    setVersions(srcs || []);
+    } catch (err) {
+      console.warn("Không lấy được versions:", err);
+      setVersions([]);
+    } finally {
+      setLoadingVersions(false);
+    }
+  };
+
+  const fetchSubtitles = async ({ imdbId }, { seasonNumber, episodeNumber }) => {
+    setLoadingSubs(true);
+    try {
+      const subs = await mediaSourcesApi.getAvailableSubtitles(
+        imdbId, seasonNumber, episodeNumber
+      );
+      setSubtitles(subs || []);
+    } catch (err) {
+      console.warn("Không lấy được subtitles:", err);
+      setSubtitles([]);            // fallback empty
+    } finally {
+      setLoadingSubs(false);
+    }
+  };
+
+  // Toggle bookmark
+  const toggleBookmark = async () => {
+    setToggling(true);
+    const success = bookmarked
+      ? await bookmarkApi.unbookmarkMedia(details)
+      : await bookmarkApi.bookmarkMedia(details);
+    if (success) {
+      setBookmarked(!bookmarked);
+      showToast(bookmarked ? "Đã xóa khỏi danh sách" : "Đã thêm vào danh sách");
+      raiseEvent(eventsNames.bookmarkUpdated);
+    } else {
+      showToast("Thao tác thất bại");
+    }
+    setToggling(false);
+  };
+
+  // Hiển thị toast
+  const showToast = msg => {
+    setToast({ visible: true, msg });
+    setTimeout(() => setToast({ visible: false, msg: '' }), 3000);
+  };
+
+  // Khi chọn episode mới
+  const onEpisodeSelected = (seasonNumber, episodeNumber, hist) => {
+    selectedEp.current = { seasonNumber, episodeNumber };
+    setShowSelector(false);
+    fetchVersions(details, selectedEp.current);
+    fetchSubtitles(details, selectedEp.current);
+    if (hist) {
+      setProgression({
+        progression: hist.currentTime / hist.totalDuration,
+        remainingTime: hist.totalDuration - hist.currentTime,
+        currentTime: hist.currentTime,
+        videoSource: hist.videoSource
+      });
+    } else {
+      setProgression({});
+    }
+  };
+
+  // Mở player
+  const openPlayer = restart => {
+    setShouldRestart(restart);
+    setShowPlayer(true);
+  };
+
+  // Style khi không tìm thấy media
+  const noInfoStyle = {
+    display: !loading && !details.title ? 'flex' : 'none',
+    flexDirection: 'column',
+    alignItems: 'center',
+    marginTop: '10%',
+    gap: '10px'
+  };
+
+  return (
+    <>
+      <NativeMediaPlayer
+        visible={showPlayer}
+        mediaDetails={details}
+        currentTime={progression.currentTime}
+        shouldRestart={shouldRestart}
+        videoSource={versions.length > 0 ? progression.videoSource : sampleVideo}
+        episodeNumber={selectedEp.current.episodeNumber}
+        seasonNumber={selectedEp.current.seasonNumber}
+        mediaSources={versions}
+        subtitlesSources={subtitles}
+
+        // pause hoặc đóng đều lưu lại progress
+        onPause={async (time, duration) => {
+           const dto = {
+              mediaId: String(mediaId),
+              seasonNumber: selectedEp.current.seasonNumber,
+              episodeNumber: selectedEp.current.episodeNumber,
+              currentTime: time,
+              totalDuration: duration,
+              videoSource: progression.videoSource
+          };
+          console.log("Gửi lịch sử xem:", dto);
+          try {
+            await watchHistoryApi.saveLastWatchedMediaInfo(dto);
+          } catch (err) {
+            console.warn("Lưu lịch sử thất bại:", err);
+          }
+          setProgression({
+            progression: time / duration,
+            remainingTime: duration - time,
+            currentTime: time,
+            videoSource: progression.videoSource
+          });
+        }}
+
+        onEnded={async (time, duration) => {
+          // khi xem xong, lưu time = duration
+          await watchHistoryApi.saveLastWatchedMediaInfo({
+            media: { id: String(mediaId) },
+            seasonNumber: selectedEp.current.seasonNumber,
+            episodeNumber: selectedEp.current.episodeNumber,
+            currentTime: time,
+            totalDuration: duration,
+            videoSource: progression.videoSource
+          });
+        }}
+
+        onCloseClick={async () => {
+          // trước khi đóng, lưu progress lần cuối
+          const { currentTime, remainingTime } = progression;
+          const duration = currentTime + remainingTime;
+          await watchHistoryApi.saveLastWatchedMediaInfo({
+            media: { id: String(mediaId) },
+            seasonNumber: selectedEp.current.seasonNumber,
+            episodeNumber: selectedEp.current.episodeNumber,
+            currentTime,
+            totalDuration: duration,
+            videoSource: progression.videoSource
+          });
+          setShowPlayer(false);
+        }}
+      />
+
+      <CircularProgressBar size="x-large" position="center" visible={loading} />
+
+      <ModalMediaTrailer
+        visible={showTrailer}
+        youtubeTrailerUrl={details.youtubeTrailerUrl}
+        onCloseClick={() => setShowTrailer(false)}
+      />
+
+      {details.seasonsCount > 0 && (
+        <ModalEpisodeSelector
+          visible={showSelector}
+          serieId={details.id}
+          numberOfSeasons={details.seasonsCount}
+          defaultSeasonNumber={selectedEp.current.seasonNumber}
+          onEpisodeSelected={onEpisodeSelected}
+          onCloseClick={() => setShowSelector(false)}
+        />
+      )}
+
+      <Toast message={toast.msg} visible={toast.visible} />
+
+      {/* Khi không tìm thấy media */}
+      <div style={noInfoStyle}>
+        <h3>Không tìm thấy thông tin media</h3>
+        <Button color="red" text="Quay lại" onClick={onCloseClick} />
+      </div>
+
+      {/* Nội dung chính */}
+      {!loading && details.title && (
+        <div className="media-presentation-page-container fade-in">
+          <div className="back-btn-container">
+            <Button imgSrc={BackIcon} color="transparent" rounded onClick={onCloseClick} />
+          </div>
+          <div
+            className="presentation"
+            style={{ backgroundImage: `url(${details.backgroundImageUrl})` }}
+          >
+            <div className="info-container">
+              <div className="info-section-top">
+                <div className="title">
+                  {details.logoImageUrl
+                    ? <img src={details.logoImageUrl} alt="" />
+                    : <h1>{details.title}</h1>}
+                </div>
+                <div className="metadata-list">
+                  <h3 className="metadata-item">{details.rating.toFixed(1)}</h3>
+                  <h3 className="metadata-item">{details.year}</h3>
+                  {details.duration && (
+                    <h3 className="metadata-item">{ToTimeFormat(details.duration)}</h3>
+                  )}
+                  <h3 className="metadata-item">
+                    {details.genres.map(g => g.name).join(' • ')}
+                  </h3>
+                </div>
+
+                {progression.progression > 0 && (
+                  <div className="watch-progression">
+                    <ProgressionBar width="100%" value={progression.progression * 100} />
+                    <h3>{ToTimeFormat(progression.remainingTime / 60)} còn lại</h3>
+                  </div>
+                )}
+
+                <div className="actions-container">
+                  {details.seasonsCount > 0 && (
+                    <Button
+                      text={`Season ${selectedEp.current.seasonNumber} Episode ${selectedEp.current.episodeNumber}`}
+                      color="white"
+                      onClick={() => setShowSelector(true)}
+                    />
+                  )}
+                  <Button
+                    imgSrc={PlayIcon}
+                    disabled={!sampleVideo && versions.length === 0}
+                    text={progression.progression ? 'Tiếp tục' : 'Phát'}
+                    color="red"
+                    onClick={() => openPlayer(false)}
+                  />
+                  {progression.progression > 0 && (
+                    <Button
+                      imgSrc={RestartIcon}
+                      disabled={versions.length === 0}
+                      rounded
+                      color="white"
+                      onClick={() => openPlayer(true)}
+                    />
+                  )}
+                  <Button
+                    imgSrc={TrailerVideoIcon}
+                    disabled={!details.youtubeTrailerUrl}
+                    color="transparent"
+                    rounded
+                    onClick={() => setShowTrailer(true)}
+                  />
+                  <Button
+                    imgSrc={bookmarked ? MinusIcon : PlusIcon}
+                    disabled={toggling}
+                    color="transparent"
+                    rounded
+                    onClick={toggleBookmark}
+                  />
+                </div>
+              </div>
+
+              <div className="info-section-bottom">
+                <div className="available-resources">
+                  <AvailableItems
+                    title="Versions"
+                    isLoading={loadingVersions}
+                    itemsList={versions.map(v => v.language)}
+                    emptyMessage="Chưa có phiên bản"
+                  />
+                  <AvailableItems
+                    title="Subtitles"
+                    isLoading={loadingSubs}
+                    itemsList={subtitles.map(s => s.language)}
+                    emptyMessage="Chưa có phụ đề"
+                  />
+                </div>
+
+                <div className="media-details">
+                  <TitleAndContent title="Đạo diễn" content={details.director} />
+                  <TitleAndContent title="Dàn diễn viên" content={details.cast} />
+                  <p>{details.synopsis}</p>
+                </div>
+
+                {similar.length > 0 && (
+                  <MediasHorizontalList
+                    medias={similar}
+                    alignLeft
+                    title="Có thể bạn cũng thích"
+                    onMediaClick={m => onSimilarMediaClick(m.id)}
+                  />
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
 }
 
+// Component phụ trợ cho danh sách Versions / Subtitles
 function AvailableItems({ title, itemsList, emptyMessage, isLoading }) {
-    const availableItems = itemsList?.length > 0 ? itemsList.join(", ") : emptyMessage;
-    return (
-        <div style={{ width: "250px" }}>
-            <TitleAndContent isLoading={isLoading} title={title} content={availableItems} />
-        </div>
-    )
+  const available = itemsList.length ? itemsList.join(', ') : emptyMessage;
+  return (
+    <div style={{ width: 220 }}>
+      <h3 className="title">{title}</h3>
+      {isLoading
+        ? <CircularProgressBar size="small" visible />
+        : <h3 className="content">{available}</h3>}
+    </div>
+  );
 }
 
-function TitleAndContent({ isLoading, title, content }) {
-    if (!content)
-        return null;
-
-    return (
-        <div className="title-and-content">
-            <h3 className="title">{title}</h3>
-            {isLoading ? <CircularProgressBar size="small" visible /> : <h3 className="content">{content}</h3>}
-        </div>
-    )
+// Component phụ trợ cho tiêu đề và nội dung (Director / Cast)
+function TitleAndContent({ title, content }) {
+  if (!content) return null;
+  return (
+    <div className="title-and-content">
+      <h3 className="title">{title}</h3>
+      <h3 className="content">{content}</h3>
+    </div>
+  );
 }
