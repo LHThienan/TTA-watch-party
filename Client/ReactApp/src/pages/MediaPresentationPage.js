@@ -1,6 +1,6 @@
 // src/pages/MediaFullPresentation.js
-import React, { useEffect, useState, useRef } from 'react';
-import { useParams } from 'react-router-dom';
+import React, { useEffect, useState, useRef } from "react";
+import { useParams } from "react-router-dom";
 
 import "../style/css/media-presentation-page.css";
 import "../style/css/animations.css";
@@ -17,20 +17,26 @@ import ProgressionBar from "../components/common/ProgressionBar";
 import Button from "../components/common/Button";
 import Toast from "../components/common/Toast";
 
-import ModalMediaTrailer from '../components/modal/ModalMediaTrailer';
-import ModalEpisodeSelector from '../components/modal/ModalEpisodeSelector';
+import ModalMediaTrailer from "../components/modal/ModalMediaTrailer";
+import ModalEpisodeSelector from "../components/modal/ModalEpisodeSelector";
 import MediasHorizontalList from "../components/media/list/MediasHorizontalList";
 import NativeMediaPlayer from "../components/video/NativeMediaPlayer";
-import { mediaSourcesApi, mediasInfoApi, bookmarkApi } from "../services/api";
-import * as watchHistoryApi from "../services/api/watchHistoryApi";
-import * as subtitlesApi from "../services/api/subtitlesApi";
+import {
+  mediaSourcesApi,
+  mediasInfoApi,
+  bookmarkApi,
+  watchHistoryApi,
+} from "../services/api";
 import { ToTimeFormat } from "../helpers/timeFormatHelper";
 import { eventsNames, raiseEvent } from "../helpers/eventHelper";
 
 // Import sample.mp4 để fallback
-import sampleVideo from '../assets/sample.mp4';
+import sampleVideo from "../assets/sample.mp4";
 
-export default function MediaFullPresentation({ onSimilarMediaClick, onCloseClick }) {
+export default function MediaFullPresentation({
+  onSimilarMediaClick,
+  onCloseClick,
+}) {
   const { id } = useParams();
   const mediaId = Number(id) || id;
 
@@ -48,7 +54,7 @@ export default function MediaFullPresentation({ onSimilarMediaClick, onCloseClic
   const [showPlayer, setShowPlayer] = useState(false);
   const [showTrailer, setShowTrailer] = useState(false);
   const [showSelector, setShowSelector] = useState(false);
-  const [toast, setToast] = useState({ visible: false, msg: '' });
+  const [toast, setToast] = useState({ visible: false, msg: "" });
 
   const [bookmarked, setBookmarked] = useState(false);
   const [toggling, setToggling] = useState(false);
@@ -56,38 +62,44 @@ export default function MediaFullPresentation({ onSimilarMediaClick, onCloseClic
   const [similar, setSimilar] = useState([]);
   const selectedEp = useRef({ seasonNumber: 1, episodeNumber: 1 });
 
+  // PHÂN BIỆT MOVIE vs SERIES
+  const isSeries = details.seasonsCount > 0;
+
   useEffect(() => {
     async function loadPage() {
       if (!mediaId) return;
       try {
-        // 1. Lấy chi tiết media
+        // 1. chi tiết
         const det = await mediasInfoApi.getMediaDetails(mediaId);
         setDetails(det);
 
-        // 2. Lấy lịch sử xem cuối cùng (nếu có)
+        // 2. lịch sử
         const hist = await watchHistoryApi.getLastWatchedMediaInfo(mediaId);
         if (hist) {
           selectedEp.current = {
             seasonNumber: hist.seasonNumber,
-            episodeNumber: hist.episodeNumber
+            episodeNumber: hist.episodeNumber,
           };
           setProgression({
             progression: hist.currentTime / hist.totalDuration,
             remainingTime: hist.totalDuration - hist.currentTime,
             currentTime: hist.currentTime,
-            videoSource: hist.videoSource
+            videoSource: hist.videoSource,
           });
         }
-        // 3. Lấy versions + subtitles, đợi và bắt lỗi bên trong
-        await fetchVersions(det, selectedEp.current);
-        await fetchSubtitles(det, selectedEp.current);
 
+        // 3. resources (versions + subtitles)
+        if (det.seasonsCount > 0) {
+          await fetchSeriesResources(det, selectedEp.current);
+        } else {
+          await fetchMovieResources(det);
+        }
 
-        // 4. Lấy media tương tự
+        // 4. similar
         const sim = await mediasInfoApi.getSimilarMedias(mediaId);
         setSimilar(sim);
 
-        // 5. Kiểm tra bookmark
+        // 5. bookmark
         const isBm = await bookmarkApi.isMediaBookmarked(mediaId);
         setBookmarked(isBm);
       } catch (err) {
@@ -98,38 +110,100 @@ export default function MediaFullPresentation({ onSimilarMediaClick, onCloseClic
     }
     loadPage();
   }, [mediaId]);
+  // CHỈ CHO SERIES
+  // --- Giả sử subtitlesApi trả về array of { url, language } ---
+  // CHỈ CHO SERIES
+  async function fetchSeriesResources(det, { seasonNumber, episodeNumber }) {
+    setLoadingVersions(true);
+    try {
+      // Lấy mảng nguồn gốc
+      const raw =
+        (await mediaSourcesApi.getAvailableVersionsSources(
+          det.id,
+          det.title,
+          det.year,
+          det.imdbId,
+          seasonNumber,
+          episodeNumber
+        )) || [];
 
-  const fetchVersions = async ({ id, title, year, imdbId }, { seasonNumber, episodeNumber }) => {
-  setLoadingVersions(true);
-  try {
-    const srcs = await mediaSourcesApi.getAvailableVersionsSources(
-      id, title, year, imdbId, seasonNumber, episodeNumber
-    );
-    setVersions(srcs || []);
-    } catch (err) {
-      console.warn("Không lấy được versions:", err);
+      // Lọc unique theo quality
+      const qualities = raw.map((v) => v.quality);
+      const unique = qualities.filter((q, i, arr) => arr.indexOf(q) === i);
+      setVersions(unique);
+    } catch {
       setVersions([]);
     } finally {
       setLoadingVersions(false);
     }
-  };
 
-  const fetchSubtitles = async ({ imdbId }, { seasonNumber, episodeNumber }) => {
     setLoadingSubs(true);
     try {
-      const subs = await mediaSourcesApi.getAvailableSubtitles(
-        imdbId, seasonNumber, episodeNumber
-      );
-      setSubtitles(subs || []);
-    } catch (err) {
-      console.warn("Không lấy được subtitles:", err);
-      setSubtitles([]);            // fallback empty
+      const rawSubs =
+        (await mediaSourcesApi.getAvailableSubtitles(
+          det.imdbId,
+          seasonNumber,
+          episodeNumber
+        )) || [];
+
+      // Lọc unique subtitles
+      const langs = rawSubs.map((s) => s.language || "");
+      const uniqueLangs = [
+        ...new Set(langs.map((l) => l.toUpperCase())),
+      ].filter((l) => l);
+      setSubtitles(uniqueLangs);
+    } catch {
+      setSubtitles([]);
     } finally {
       setLoadingSubs(false);
     }
-  };
+  }
 
-  // Toggle bookmark
+  async function fetchMovieResources(det) {
+    setLoadingVersions(true);
+    try {
+      const raw =
+        (await mediaSourcesApi.getAvailableVersionsSources(
+          det.id,
+          det.title,
+          det.year,
+          null,
+          null,
+          null
+        )) || [];
+      // 1) Lấy ra mảng chất lượng
+      const qualities = raw.map((v) => v.quality);
+      // 2) Lọc trùng
+      const unique = qualities.filter((q, i, arr) => arr.indexOf(q) === i);
+      setVersions(unique);
+    } catch {
+      setVersions([]);
+    } finally {
+      setLoadingVersions(false);
+    }
+
+    setLoadingSubs(true);
+    try {
+      const rawSubs =
+        (await mediaSourcesApi.getAvailableSubtitles(det.imdbId, null, null)) ||
+        [];
+
+      // 1. trích ra ngôn ngữ
+      const langs = rawSubs.map((s) => s.language || s.Language || "");
+
+      // 2. chuyển thành chữ hoa (nếu muốn chuẩn hoá) và lọc trùng
+      const uniqueLangs = [
+        ...new Set(langs.map((l) => l.toUpperCase())),
+      ].filter((l) => l); // bỏ rỗng
+
+      setSubtitles(uniqueLangs);
+    } catch {
+      setSubtitles([]);
+    } finally {
+      setLoadingSubs(false);
+    }
+  }
+  // ... phần còn lại không đổi ...
   const toggleBookmark = async () => {
     setToggling(true);
     const success = bookmarked
@@ -145,43 +219,38 @@ export default function MediaFullPresentation({ onSimilarMediaClick, onCloseClic
     setToggling(false);
   };
 
-  // Hiển thị toast
-  const showToast = msg => {
+  const showToast = (msg) => {
     setToast({ visible: true, msg });
-    setTimeout(() => setToast({ visible: false, msg: '' }), 3000);
+    setTimeout(() => setToast({ visible: false, msg: "" }), 3000);
   };
 
-  // Khi chọn episode mới
   const onEpisodeSelected = (seasonNumber, episodeNumber, hist) => {
     selectedEp.current = { seasonNumber, episodeNumber };
     setShowSelector(false);
-    fetchVersions(details, selectedEp.current);
-    fetchSubtitles(details, selectedEp.current);
+    fetchSeriesResources(details, selectedEp.current);
     if (hist) {
       setProgression({
         progression: hist.currentTime / hist.totalDuration,
         remainingTime: hist.totalDuration - hist.currentTime,
         currentTime: hist.currentTime,
-        videoSource: hist.videoSource
+        videoSource: hist.videoSource,
       });
     } else {
       setProgression({});
     }
   };
 
-  // Mở player
-  const openPlayer = restart => {
+  const openPlayer = (restart) => {
     setShouldRestart(restart);
     setShowPlayer(true);
   };
 
-  // Style khi không tìm thấy media
   const noInfoStyle = {
-    display: !loading && !details.title ? 'flex' : 'none',
-    flexDirection: 'column',
-    alignItems: 'center',
-    marginTop: '10%',
-    gap: '10px'
+    display: !loading && !details.title ? "flex" : "none",
+    flexDirection: "column",
+    alignItems: "center",
+    marginTop: "10%",
+    gap: "10px",
   };
 
   return (
@@ -191,62 +260,54 @@ export default function MediaFullPresentation({ onSimilarMediaClick, onCloseClic
         mediaDetails={details}
         currentTime={progression.currentTime}
         shouldRestart={shouldRestart}
-        videoSource={versions.length > 0 ? progression.videoSource : sampleVideo}
+        // nếu là series thì progression.videoSource đã chứa URL chính xác
+        // nếu là movie thì fallback về /sample.mp4
+        videoSource={
+          isSeries && progression.videoSource
+            ? progression.videoSource
+            : "/sample.mp4"
+        }
         episodeNumber={selectedEp.current.episodeNumber}
         seasonNumber={selectedEp.current.seasonNumber}
-        mediaSources={versions}
+        // mediaSources phải là mảng object với field `filePath` hoặc `url`
+        mediaSources={
+          isSeries
+            ? versions.map((v) => ({
+                quality: v.quality || v.Quality,
+                url: v.filePath || v.torrentUrl,
+              }))
+            : [
+                {
+                  quality: "SD",
+                  url: "/sample.mp4",
+                },
+              ]
+        }
+        // subtitlesSources chỉ là mảng string ["EN","FR",...]
         subtitlesSources={subtitles}
-
-        // pause hoặc đóng đều lưu lại progress
+        // Khi user pause, ended, close...
         onPause={async (time, duration) => {
-           const dto = {
-              mediaId: String(mediaId),
-              seasonNumber: selectedEp.current.seasonNumber,
-              episodeNumber: selectedEp.current.episodeNumber,
-              currentTime: time,
-              totalDuration: duration,
-              videoSource: progression.videoSource
-          };
-          console.log("Gửi lịch sử xem:", dto);
-          try {
-            await watchHistoryApi.saveLastWatchedMediaInfo(dto);
-          } catch (err) {
-            console.warn("Lưu lịch sử thất bại:", err);
-          }
-          setProgression({
-            progression: time / duration,
-            remainingTime: duration - time,
-            currentTime: time,
-            videoSource: progression.videoSource
-          });
-        }}
-
-        onEnded={async (time, duration) => {
-          // khi xem xong, lưu time = duration
           await watchHistoryApi.saveLastWatchedMediaInfo({
-            media: { id: String(mediaId) },
-            seasonNumber: selectedEp.current.seasonNumber,
-            episodeNumber: selectedEp.current.episodeNumber,
-            currentTime: time,
-            totalDuration: duration,
-            videoSource: progression.videoSource
+            MediaId: String(mediaId),
+            SeasonNumber: isSeries ? selectedEp.current.seasonNumber : 0,
+            EpisodeNumber: isSeries ? selectedEp.current.episodeNumber : 0,
+            CurrentTime: time,
+            TotalDuration: duration,
+            VideoSource: isSeries ? progression.videoSource : "/sample.mp4",
           });
+          setProgression({ /* ... */ });
         }}
-
-        onCloseClick={async () => {
-          // trước khi đóng, lưu progress lần cuối
-          const { currentTime, remainingTime } = progression;
-          const duration = currentTime + remainingTime;
+         onEnded={async (time, duration) => {
           await watchHistoryApi.saveLastWatchedMediaInfo({
-            media: { id: String(mediaId) },
-            seasonNumber: selectedEp.current.seasonNumber,
-            episodeNumber: selectedEp.current.episodeNumber,
-            currentTime,
-            totalDuration: duration,
-            videoSource: progression.videoSource
+            MediaId: String(mediaId),
+            SeasonNumber: isSeries ? selectedEp.current.seasonNumber : 0,
+            EpisodeNumber: isSeries ? selectedEp.current.episodeNumber : 0,
+            CurrentTime: time,
+            TotalDuration: duration,
+            VideoSource: isSeries ? progression.videoSource : "/sample.mp4",
           });
-          setShowPlayer(false);
-        }}
+         }}
+        onCloseClick={() => setShowPlayer(false)}
       />
 
       <CircularProgressBar size="x-large" position="center" visible={loading} />
@@ -280,7 +341,12 @@ export default function MediaFullPresentation({ onSimilarMediaClick, onCloseClic
       {!loading && details.title && (
         <div className="media-presentation-page-container fade-in">
           <div className="back-btn-container">
-            <Button imgSrc={BackIcon} color="transparent" rounded onClick={onCloseClick} />
+            <Button
+              imgSrc={BackIcon}
+              color="transparent"
+              rounded
+              onClick={onCloseClick}
+            />
           </div>
           <div
             className="presentation"
@@ -289,25 +355,34 @@ export default function MediaFullPresentation({ onSimilarMediaClick, onCloseClic
             <div className="info-container">
               <div className="info-section-top">
                 <div className="title">
-                  {details.logoImageUrl
-                    ? <img src={details.logoImageUrl} alt="" />
-                    : <h1>{details.title}</h1>}
+                  {details.logoImageUrl ? (
+                    <img src={details.logoImageUrl} alt="" />
+                  ) : (
+                    <h1>{details.title}</h1>
+                  )}
                 </div>
                 <div className="metadata-list">
                   <h3 className="metadata-item">{details.rating.toFixed(1)}</h3>
                   <h3 className="metadata-item">{details.year}</h3>
                   {details.duration && (
-                    <h3 className="metadata-item">{ToTimeFormat(details.duration)}</h3>
+                    <h3 className="metadata-item">
+                      {ToTimeFormat(details.duration)}
+                    </h3>
                   )}
                   <h3 className="metadata-item">
-                    {details.genres.map(g => g.name).join(' • ')}
+                    {details.genres.map((g) => g.name).join(" • ")}
                   </h3>
                 </div>
 
                 {progression.progression > 0 && (
                   <div className="watch-progression">
-                    <ProgressionBar width="100%" value={progression.progression * 100} />
-                    <h3>{ToTimeFormat(progression.remainingTime / 60)} còn lại</h3>
+                    <ProgressionBar
+                      width="100%"
+                      value={progression.progression * 100}
+                    />
+                    <h3>
+                      {ToTimeFormat(progression.remainingTime / 60)} còn lại
+                    </h3>
                   </div>
                 )}
 
@@ -321,8 +396,8 @@ export default function MediaFullPresentation({ onSimilarMediaClick, onCloseClic
                   )}
                   <Button
                     imgSrc={PlayIcon}
-                    disabled={!sampleVideo && versions.length === 0}
-                    text={progression.progression ? 'Tiếp tục' : 'Phát'}
+                    disabled={isSeries && versions.length === 0}
+                    text={progression.progression ? "Tiếp tục" : "Phát"}
                     color="red"
                     onClick={() => openPlayer(false)}
                   />
@@ -357,20 +432,25 @@ export default function MediaFullPresentation({ onSimilarMediaClick, onCloseClic
                   <AvailableItems
                     title="Versions"
                     isLoading={loadingVersions}
-                    itemsList={versions.map(v => v.language)}
+                    itemsList={versions} // ['720p','1080p',…]
                     emptyMessage="Chưa có phiên bản"
                   />
                   <AvailableItems
                     title="Subtitles"
                     isLoading={loadingSubs}
-                    itemsList={subtitles.map(s => s.language)}
+                    itemsList={subtitles} // ['FR','EN']
                     emptyMessage="Chưa có phụ đề"
                   />
                 </div>
-
                 <div className="media-details">
-                  <TitleAndContent title="Đạo diễn" content={details.director} />
-                  <TitleAndContent title="Dàn diễn viên" content={details.cast} />
+                  <TitleAndContent
+                    title="Đạo diễn"
+                    content={details.director}
+                  />
+                  <TitleAndContent
+                    title="Dàn diễn viên"
+                    content={details.cast}
+                  />
                   <p>{details.synopsis}</p>
                 </div>
 
@@ -379,7 +459,7 @@ export default function MediaFullPresentation({ onSimilarMediaClick, onCloseClic
                     medias={similar}
                     alignLeft
                     title="Có thể bạn cũng thích"
-                    onMediaClick={m => onSimilarMediaClick(m.id)}
+                    onMediaClick={(m) => onSimilarMediaClick(m.id)}
                   />
                 )}
               </div>
@@ -393,17 +473,21 @@ export default function MediaFullPresentation({ onSimilarMediaClick, onCloseClic
 
 // Component phụ trợ cho danh sách Versions / Subtitles
 function AvailableItems({ title, itemsList, emptyMessage, isLoading }) {
-  const available = itemsList.length ? itemsList.join(', ') : emptyMessage;
+  const content = isLoading ? (
+    <CircularProgressBar size="small" visible />
+  ) : itemsList.length > 0 ? (
+    itemsList.join(", ")
+  ) : (
+    emptyMessage
+  );
+
   return (
     <div style={{ width: 220 }}>
       <h3 className="title">{title}</h3>
-      {isLoading
-        ? <CircularProgressBar size="small" visible />
-        : <h3 className="content">{available}</h3>}
+      <h3 className="content">{content}</h3>
     </div>
   );
 }
-
 // Component phụ trợ cho tiêu đề và nội dung (Director / Cast)
 function TitleAndContent({ title, content }) {
   if (!content) return null;

@@ -21,7 +21,7 @@ export default function AuthPage() {
         alert('Đăng ký thành công! Mời bạn đăng nhập.');
         setIsRegister(false);
       } else {
-        const res = await httpPost('api/Auth/login', { email, password: pwd });
+        const res = await httpPost('Auth/login', { email, password: pwd });
         if (!res || !res.token) throw new Error('Login thất bại');
         login(res.token);
         nav('/');
