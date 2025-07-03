@@ -1,0 +1,870 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\controllers\\mediasourcescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\controllers\\mediasourcescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\services\\searchers\\moviesearchertmdb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\services\\searchers\\moviesearchertmdb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\controllers\\moviescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\controllers\\moviescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\services\\searchers\\moviesearcher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\services\\searchers\\moviesearcher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\providers\\imoviesearcher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\providers\\imoviesearcher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\models\\dtos\\createroomdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\models\\dtos\\createroomdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\models\\dtos\\contentdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\models\\dtos\\contentdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\controllers\\roomcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\controllers\\roomcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\hubs\\chathub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\hubs\\chathub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\hubs\\watchhub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\hubs\\watchhub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\models\\room.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\models\\room.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\payload.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\payload.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\serilog.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\serilog.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\controllers\\bookmarkscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\controllers\\bookmarkscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\migrations\\20250624105102_addbookmarkstable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\migrations\\20250624105102_addbookmarkstable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\designtimedbcontextfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\designtimedbcontextfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\models\\bookmark.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\models\\bookmark.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\models\\dtos\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\models\\dtos\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\models\\dtos\\registerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\models\\dtos\\registerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\providers\\recommandationsprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\providers\\recommandationsprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\models\\dtos\\pagedresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\models\\dtos\\pagedresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\migrations\\20250624071801_manytomanyuserrooms.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\migrations\\20250624071801_manytomanyuserrooms.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\controllers\\proxycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\controllers\\proxycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\models\\chatmessage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\models\\chatmessage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\medflix.api.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\medflix.api.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\providers\\watchedmediaprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\providers\\watchedmediaprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\providers\\searchersprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\providers\\searchersprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\providers\\iwatchedmediaprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\providers\\iwatchedmediaprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\providers\\isubtitlesprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\providers\\isubtitlesprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\providers\\isearchersprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\providers\\isearchersprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\providers\\irecommandationsprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\providers\\irecommandationsprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\providers\\imediasourcesprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\providers\\imediasourcesprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\providers\\ibookmarkedmediaprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\providers\\ibookmarkedmediaprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\providers\\fakesubtitlesprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\providers\\fakesubtitlesprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\providers\\fakemediasourcesprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\providers\\fakemediasourcesprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\providers\\bookmarkedmediaprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\providers\\bookmarkedmediaprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\models\\movie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\models\\movie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\models\\dtos\\watchedmediadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\models\\dtos\\watchedmediadto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\models\\dtos\\platform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\models\\dtos\\platform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\models\\dtos\\litecontentdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\models\\dtos\\litecontentdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\models\\dtos\\genre.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\models\\dtos\\genre.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\migrations\\appdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\migrations\\appdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\helpers\\jwthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\helpers\\jwthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|d:\\lv\\medflix\\backend\\medflixrebuild\\medflix.api\\controllers\\subtitlescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB8171E6-15CF-486E-95F9-C60AF71F8466}|Medflix.API\\Medflix.API.csproj|solutionrelative:medflix.api\\controllers\\subtitlescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\LV\\medflix\\Backend\\WebHostStreaming\\WebHostStreaming\\Controllers\\MoviesController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "MovieSearcher.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Services\\Searchers\\MovieSearcher.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Services\\Searchers\\MovieSearcher.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Services\\Searchers\\MovieSearcher.cs",
+              "RelativeToolTip": "Medflix.API\\Services\\Searchers\\MovieSearcher.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T11:00:03.296Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MovieSearcherTmdb.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Services\\Searchers\\MovieSearcherTmdb.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Services\\Searchers\\MovieSearcherTmdb.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Services\\Searchers\\MovieSearcherTmdb.cs",
+              "RelativeToolTip": "Medflix.API\\Services\\Searchers\\MovieSearcherTmdb.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAqwB0AAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-13T00:38:14.791Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "IMovieSearcher.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\IMovieSearcher.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Providers\\IMovieSearcher.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\IMovieSearcher.cs",
+              "RelativeToolTip": "Medflix.API\\Providers\\IMovieSearcher.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAABbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T11:03:14.707Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MoviesController.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Controllers\\MoviesController.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Controllers\\MoviesController.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Controllers\\MoviesController.cs",
+              "RelativeToolTip": "Medflix.API\\Controllers\\MoviesController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-23T09:00:44.329Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AuthService.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Services\\AuthService.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Services\\AuthService.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Services\\AuthService.cs",
+              "RelativeToolTip": "Medflix.API\\Services\\AuthService.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAYwAsAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T07:46:31.749Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MediaSourcesController.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Controllers\\MediaSourcesController.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Controllers\\MediaSourcesController.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Controllers\\MediaSourcesController.cs",
+              "RelativeToolTip": "Medflix.API\\Controllers\\MediaSourcesController.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAwwDQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-19T09:34:37.476Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\appsettings.json",
+              "RelativeDocumentMoniker": "Medflix.API\\appsettings.json",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\appsettings.json",
+              "RelativeToolTip": "Medflix.API\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-06-11T07:47:03.446Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ContentDto.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Dtos\\ContentDto.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Models\\Dtos\\ContentDto.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Dtos\\ContentDto.cs",
+              "RelativeToolTip": "Medflix.API\\Models\\Dtos\\ContentDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T11:00:48.227Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CreateRoomDto.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Dtos\\CreateRoomDto.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Models\\Dtos\\CreateRoomDto.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Dtos\\CreateRoomDto.cs",
+              "RelativeToolTip": "Medflix.API\\Models\\Dtos\\CreateRoomDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-24T11:44:10.231Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ChatHub.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Hubs\\ChatHub.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Hubs\\ChatHub.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Hubs\\ChatHub.cs",
+              "RelativeToolTip": "Medflix.API\\Hubs\\ChatHub.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAYwA0AAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-23T09:12:38.318Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Room.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Room.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Models\\Room.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Room.cs",
+              "RelativeToolTip": "Medflix.API\\Models\\Room.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T09:20:00.766Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Program.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Program.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Program.cs",
+              "RelativeToolTip": "Medflix.API\\Program.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAC4AAABUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T07:48:31.071Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "RoomController.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Controllers\\RoomController.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Controllers\\RoomController.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Controllers\\RoomController.cs",
+              "RelativeToolTip": "Medflix.API\\Controllers\\RoomController.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAUwDIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T08:38:35.232Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "WatchHub.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Hubs\\WatchHub.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Hubs\\WatchHub.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Hubs\\WatchHub.cs",
+              "RelativeToolTip": "Medflix.API\\Hubs\\WatchHub.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAQwCgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T08:40:58.769Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "serilog.json",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\serilog.json",
+              "RelativeDocumentMoniker": "Medflix.API\\serilog.json",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\serilog.json",
+              "RelativeToolTip": "Medflix.API\\serilog.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-06-24T08:53:05.825Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "payload.json",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\payload.json",
+              "RelativeDocumentMoniker": "Medflix.API\\payload.json",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\payload.json",
+              "RelativeToolTip": "Medflix.API\\payload.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-06-24T09:33:40.166Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "BookmarksController.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Controllers\\BookmarksController.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Controllers\\BookmarksController.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Controllers\\BookmarksController.cs",
+              "RelativeToolTip": "Medflix.API\\Controllers\\BookmarksController.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAcwGMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-24T11:00:13.632Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "20250624105102_AddBookmarksTable.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Migrations\\20250624105102_AddBookmarksTable.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Migrations\\20250624105102_AddBookmarksTable.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Migrations\\20250624105102_AddBookmarksTable.cs",
+              "RelativeToolTip": "Medflix.API\\Migrations\\20250624105102_AddBookmarksTable.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-24T10:51:07.686Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "DesignTimeDbContextFactory.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\DesignTimeDbContextFactory.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\DesignTimeDbContextFactory.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\DesignTimeDbContextFactory.cs",
+              "RelativeToolTip": "Medflix.API\\DesignTimeDbContextFactory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-24T10:24:44.257Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Bookmark.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Bookmark.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Models\\Bookmark.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Bookmark.cs",
+              "RelativeToolTip": "Medflix.API\\Models\\Bookmark.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-24T09:39:20.484Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "LoginDto.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Dtos\\LoginDto.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Models\\Dtos\\LoginDto.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Dtos\\LoginDto.cs",
+              "RelativeToolTip": "Medflix.API\\Models\\Dtos\\LoginDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T07:55:54.649Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Data\\AppDbContext.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "Medflix.API\\Data\\AppDbContext.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAA5wCgAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T07:45:32.843Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "RegisterDto.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Dtos\\RegisterDto.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Models\\Dtos\\RegisterDto.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Dtos\\RegisterDto.cs",
+              "RelativeToolTip": "Medflix.API\\Models\\Dtos\\RegisterDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T07:55:42.748Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "User.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\User.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Models\\User.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\User.cs",
+              "RelativeToolTip": "Medflix.API\\Models\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T07:46:20.438Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Microsoft.Common.CurrentVersion.targets",
+              "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "ToolTip": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "ViewState": "AgIAADMVAAAAAAAAAAAewPMUAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
+              "WhenOpened": "2025-06-18T11:00:14.41Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "RecommandationsProvider.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\RecommandationsProvider.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Providers\\RecommandationsProvider.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\RecommandationsProvider.cs",
+              "RelativeToolTip": "Medflix.API\\Providers\\RecommandationsProvider.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T11:10:49.063Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "PagedResult.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Dtos\\PagedResult.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Models\\Dtos\\PagedResult.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Dtos\\PagedResult.cs",
+              "RelativeToolTip": "Medflix.API\\Models\\Dtos\\PagedResult.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-24T08:03:46.401Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Controllers\\AuthController.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "Medflix.API\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAUwCMAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T07:45:06.321Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "20250624071801_ManyToManyUserRooms.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Migrations\\20250624071801_ManyToManyUserRooms.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Migrations\\20250624071801_ManyToManyUserRooms.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Migrations\\20250624071801_ManyToManyUserRooms.cs",
+              "RelativeToolTip": "Medflix.API\\Migrations\\20250624071801_ManyToManyUserRooms.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-24T07:19:41.604Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "ProxyController.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Controllers\\ProxyController.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Controllers\\ProxyController.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Controllers\\ProxyController.cs",
+              "RelativeToolTip": "Medflix.API\\Controllers\\ProxyController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-23T10:23:49.726Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Controllers\\AdminController.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "Medflix.API\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T08:49:19.023Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Medflix.API.http",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Medflix.API.http",
+              "RelativeDocumentMoniker": "Medflix.API\\Medflix.API.http",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Medflix.API.http",
+              "RelativeToolTip": "Medflix.API\\Medflix.API.http",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
+              "WhenOpened": "2025-06-23T09:04:51.38Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "ChatMessage.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\ChatMessage.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Models\\ChatMessage.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\ChatMessage.cs",
+              "RelativeToolTip": "Medflix.API\\Models\\ChatMessage.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-23T09:08:20.685Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "WatchedMediaProvider.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\WatchedMediaProvider.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Providers\\WatchedMediaProvider.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\WatchedMediaProvider.cs",
+              "RelativeToolTip": "Medflix.API\\Providers\\WatchedMediaProvider.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T11:10:16.887Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "SearchersProvider.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\SearchersProvider.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Providers\\SearchersProvider.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\SearchersProvider.cs",
+              "RelativeToolTip": "Medflix.API\\Providers\\SearchersProvider.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T11:06:47.123Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "IWatchedMediaProvider.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\IWatchedMediaProvider.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Providers\\IWatchedMediaProvider.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\IWatchedMediaProvider.cs",
+              "RelativeToolTip": "Medflix.API\\Providers\\IWatchedMediaProvider.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T10:59:05.979Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "ISubtitlesProvider.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\ISubtitlesProvider.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Providers\\ISubtitlesProvider.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\ISubtitlesProvider.cs",
+              "RelativeToolTip": "Medflix.API\\Providers\\ISubtitlesProvider.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-19T09:35:19.99Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "ISearchersProvider.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\ISearchersProvider.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Providers\\ISearchersProvider.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\ISearchersProvider.cs",
+              "RelativeToolTip": "Medflix.API\\Providers\\ISearchersProvider.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T10:58:51.735Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "IRecommandationsProvider.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\IRecommandationsProvider.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Providers\\IRecommandationsProvider.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\IRecommandationsProvider.cs",
+              "RelativeToolTip": "Medflix.API\\Providers\\IRecommandationsProvider.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T10:59:30.751Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "IMediaSourcesProvider.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\IMediaSourcesProvider.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Providers\\IMediaSourcesProvider.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\IMediaSourcesProvider.cs",
+              "RelativeToolTip": "Medflix.API\\Providers\\IMediaSourcesProvider.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-19T09:38:51.788Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "IBookmarkedMediaProvider.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\IBookmarkedMediaProvider.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Providers\\IBookmarkedMediaProvider.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\IBookmarkedMediaProvider.cs",
+              "RelativeToolTip": "Medflix.API\\Providers\\IBookmarkedMediaProvider.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T10:59:18.572Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "FakeSubtitlesProvider.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\FakeSubtitlesProvider.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Providers\\FakeSubtitlesProvider.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\FakeSubtitlesProvider.cs",
+              "RelativeToolTip": "Medflix.API\\Providers\\FakeSubtitlesProvider.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-19T09:35:49.596Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "FakeMediaSourcesProvider.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\FakeMediaSourcesProvider.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Providers\\FakeMediaSourcesProvider.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\FakeMediaSourcesProvider.cs",
+              "RelativeToolTip": "Medflix.API\\Providers\\FakeMediaSourcesProvider.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-21T08:18:58.65Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "BookmarkedMediaProvider.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\BookmarkedMediaProvider.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Providers\\BookmarkedMediaProvider.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Providers\\BookmarkedMediaProvider.cs",
+              "RelativeToolTip": "Medflix.API\\Providers\\BookmarkedMediaProvider.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T11:10:34.568Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "Movie.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Movie.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Models\\Movie.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Movie.cs",
+              "RelativeToolTip": "Medflix.API\\Models\\Movie.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T08:42:05.111Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "WatchedMediaDto.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Dtos\\WatchedMediaDto.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Models\\Dtos\\WatchedMediaDto.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Dtos\\WatchedMediaDto.cs",
+              "RelativeToolTip": "Medflix.API\\Models\\Dtos\\WatchedMediaDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T11:00:57.62Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Platform.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Dtos\\Platform.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Models\\Dtos\\Platform.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Dtos\\Platform.cs",
+              "RelativeToolTip": "Medflix.API\\Models\\Dtos\\Platform.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T11:01:08.304Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "LiteContentDto.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Dtos\\LiteContentDto.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Models\\Dtos\\LiteContentDto.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Dtos\\LiteContentDto.cs",
+              "RelativeToolTip": "Medflix.API\\Models\\Dtos\\LiteContentDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T11:00:38.492Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "Genre.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Dtos\\Genre.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Models\\Dtos\\Genre.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Models\\Dtos\\Genre.cs",
+              "RelativeToolTip": "Medflix.API\\Models\\Dtos\\Genre.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T11:01:17.812Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "AppDbContextModelSnapshot.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Migrations\\AppDbContextModelSnapshot.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Migrations\\AppDbContextModelSnapshot.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Migrations\\AppDbContextModelSnapshot.cs",
+              "RelativeToolTip": "Medflix.API\\Migrations\\AppDbContextModelSnapshot.cs",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAiwKEAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-23T09:01:21.673Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "SubtitlesController.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Controllers\\SubtitlesController.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Controllers\\SubtitlesController.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Controllers\\SubtitlesController.cs",
+              "RelativeToolTip": "Medflix.API\\Controllers\\SubtitlesController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-19T09:34:23.284Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "JwtHelper.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Helpers\\JwtHelper.cs",
+              "RelativeDocumentMoniker": "Medflix.API\\Helpers\\JwtHelper.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\MedflixRebuild\\Medflix.API\\Helpers\\JwtHelper.cs",
+              "RelativeToolTip": "Medflix.API\\Helpers\\JwtHelper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-11T07:46:47.667Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "MoviesController.cs",
+              "DocumentMoniker": "D:\\LV\\medflix\\Backend\\WebHostStreaming\\WebHostStreaming\\Controllers\\MoviesController.cs",
+              "RelativeDocumentMoniker": "..\\WebHostStreaming\\WebHostStreaming\\Controllers\\MoviesController.cs",
+              "ToolTip": "D:\\LV\\medflix\\Backend\\WebHostStreaming\\WebHostStreaming\\Controllers\\MoviesController.cs",
+              "RelativeToolTip": "..\\WebHostStreaming\\WebHostStreaming\\Controllers\\MoviesController.cs",
+              "ViewState": "AgIAADUAAAAAAAAAAAAiwEIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T10:22:40.187Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

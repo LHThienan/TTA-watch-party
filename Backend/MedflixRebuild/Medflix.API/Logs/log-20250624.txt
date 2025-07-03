@@ -1,0 +1,184 @@
+2025-06-24 16:11:32.971 +07:00 [INF] Starting up Medflix.API
+2025-06-24 16:12:38.600 +07:00 [INF] Starting up Medflix.API
+2025-06-24 16:20:33.658 +07:00 [INF] Starting up Medflix.API
+2025-06-24 16:20:33.901 +07:00 [INF] Now listening on http://localhost:5000
+2025-06-24 16:23:39.794 +07:00 [ERR] An unhandled exception has occurred while executing the request.
+System.Net.Http.HttpRequestException: Response status code does not indicate success: 404 (Not Found).
+   at System.Net.Http.HttpResponseMessage.EnsureSuccessStatusCode()
+   at System.Net.Http.Json.HttpClientJsonExtensions.<FromJsonAsyncCore>g__Core|12_0[TValue,TJsonOptions](HttpClient client, Task`1 responseTask, Boolean usingResponseHeadersRead, CancellationTokenSource linkedCTS, Func`4 deserializeMethod, TJsonOptions jsonOptions, CancellationToken cancellationToken)
+   at Medflix.API.Services.Searchers.MovieSearcherTmdb.GetMovieDetailsAsync(String id) in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Services\Searchers\MovieSearcherTmdb.cs:line 175
+   at Medflix.API.Controllers.MoviesController.GetDetails(String id) in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Controllers\MoviesController.cs:line 84
+   at lambda_method73(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+2025-06-24 16:26:41.585 +07:00 [INF] Starting up Medflix.API
+2025-06-24 16:26:41.811 +07:00 [INF] Now listening on http://localhost:5000
+2025-06-24 16:34:03.606 +07:00 [INF] Starting up Medflix.API
+2025-06-24 16:34:03.835 +07:00 [INF] Now listening on http://localhost:5000
+2025-06-24 16:37:09.989 +07:00 [INF] Starting up Medflix.API
+2025-06-24 16:37:11.792 +07:00 [INF] Now listening on http://localhost:5000
+2025-06-24 16:40:01.655 +07:00 [INF] Starting up Medflix.API
+2025-06-24 16:40:01.825 +07:00 [FTL] Application start-up failed
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Program.cs:line 138
+2025-06-24 16:40:10.852 +07:00 [INF] Starting up Medflix.API
+2025-06-24 16:40:10.977 +07:00 [FTL] Application start-up failed
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Program.cs:line 138
+2025-06-24 16:42:56.568 +07:00 [INF] Starting up Medflix.API
+2025-06-24 16:42:56.714 +07:00 [FTL] Application start-up failed
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Program.cs:line 120
+2025-06-24 16:47:21.482 +07:00 [INF] Starting up Medflix.API
+2025-06-24 16:47:21.605 +07:00 [FTL] Application start-up failed
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Program.cs:line 120
+2025-06-24 16:53:46.935 +07:00 [INF] Starting up Medflix.API
+2025-06-24 16:54:23.437 +07:00 [INF] Starting up Medflix.API
+2025-06-24 16:57:17.851 +07:00 [INF] Starting up Medflix.API
+2025-06-24 17:00:38.459 +07:00 [INF] Starting up Medflix.API
+2025-06-24 17:00:58.501 +07:00 [INF] HTTP GET / responded 301 in 23.8539 ms
+2025-06-24 17:00:58.587 +07:00 [INF] HTTP GET /index.html responded 200 in 59.4927 ms
+2025-06-24 17:00:58.915 +07:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 101.4432 ms
+2025-06-24 17:01:17.591 +07:00 [INF] HTTP GET /health/live responded 200 in 85.3525 ms
+2025-06-24 17:01:17.658 +07:00 [INF] HTTP GET /favicon.ico responded 404 in 4.1007 ms
+2025-06-24 17:01:20.616 +07:00 [INF] HTTP GET /health/ready responded 200 in 902.9747 ms
+2025-06-24 17:05:30.050 +07:00 [INF] Starting up Medflix.API
+2025-06-24 17:05:30.194 +07:00 [FTL] Application start-up failed
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Program.cs:line 139
+2025-06-24 17:07:48.145 +07:00 [INF] Starting up Medflix.API
+2025-06-24 17:07:48.268 +07:00 [FTL] Application start-up failed
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Program.cs:line 139
+2025-06-24 17:13:39.631 +07:00 [INF] Starting up Medflix.API
+2025-06-24 17:13:39.789 +07:00 [FTL] Application start-up failed
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Program.cs:line 139
+2025-06-24 17:13:51.151 +07:00 [INF] Starting up Medflix.API
+2025-06-24 17:13:51.303 +07:00 [FTL] Application start-up failed
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Program.cs:line 139
+2025-06-24 17:14:55.609 +07:00 [INF] Starting up Medflix.API
+2025-06-24 17:14:55.751 +07:00 [FTL] Application start-up failed
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Program.cs:line 139
+2025-06-24 17:15:23.586 +07:00 [INF] Starting up Medflix.API
+2025-06-24 17:15:23.718 +07:00 [FTL] Application start-up failed
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Program.cs:line 139
+2025-06-24 17:22:02.984 +07:00 [INF] Starting up Medflix.API
+2025-06-24 17:22:03.258 +07:00 [FTL] Application start-up failed
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Program.cs:line 139
+2025-06-24 17:22:10.401 +07:00 [INF] Starting up Medflix.API
+2025-06-24 17:22:10.597 +07:00 [FTL] Application start-up failed
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Program.cs:line 139
+2025-06-24 18:00:42.120 +07:00 [INF] Starting up Medflix.API
+2025-06-24 18:03:55.355 +07:00 [INF] HTTP GET /api/bookmarks responded 401 in 2010.1354 ms
+2025-06-24 18:04:18.642 +07:00 [INF] HTTP GET /api/bookmarks responded 401 in 7.8409 ms
+2025-06-24 18:04:44.339 +07:00 [INF] HTTP GET /api/bookmarks responded 401 in 12.1366 ms
+2025-06-24 18:06:07.477 +07:00 [INF] HTTP GET /api/bookmarks responded 401 in 0.4522 ms
+2025-06-24 18:06:27.092 +07:00 [INF] HTTP GET /api/bookmarks responded 401 in 0.6797 ms
+2025-06-24 18:06:40.607 +07:00 [INF] HTTP GET /api/bookmarks/exists responded 401 in 3.1377 ms
+2025-06-24 18:06:50.649 +07:00 [INF] HTTP DELETE /api/bookmarks responded 401 in 0.2556 ms
+2025-06-24 18:17:33.302 +07:00 [INF] HTTP POST /api/auth/login responded 200 in 3376.3732 ms
+2025-06-24 18:20:28.948 +07:00 [INF] HTTP GET /movies/bookmarks responded 200 in 127.5941 ms
+2025-06-24 18:21:41.086 +07:00 [INF] HTTP PUT /movies/bookmarks responded 400 in 65.2185 ms
+2025-06-24 18:22:01.396 +07:00 [INF] HTTP PUT /movies/bookmarks responded 200 in 21.9168 ms
+2025-06-24 18:22:50.081 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 22.3123 ms
+2025-06-24 18:23:23.490 +07:00 [INF] HTTP PUT /movies/bookmarks/exists responded 405 in 10.2726 ms
+2025-06-24 18:25:21.000 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 2.5133 ms
+2025-06-24 18:25:43.536 +07:00 [INF] HTTP PUT /movies/bookmarks/exists responded 405 in 0.9368 ms
+2025-06-24 18:25:52.851 +07:00 [INF] HTTP PUT /movies/bookmarks responded 400 in 1.6388 ms
+2025-06-24 18:26:32.857 +07:00 [INF] HTTP PUT /movies/bookmarks/exists responded 405 in 1.4568 ms
+2025-06-24 18:28:33.825 +07:00 [INF] HTTP PUT /movies/bookmarks responded 200 in 1.9932 ms
+2025-06-24 18:28:46.223 +07:00 [INF] HTTP DELETE /movies/bookmarks responded 200 in 11.3288 ms
+2025-06-24 19:05:22.318 +07:00 [INF] Starting up Medflix.API
+2025-06-24 22:54:52.304 +07:00 [INF] Starting up Medflix.API
+2025-06-24 23:08:20.232 +07:00 [INF] Starting up Medflix.API

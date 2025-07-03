@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "twHuqFwSDWJeI8G/Nc4ENuhp1AFcyBqjfE7bA5Vn3t0=",
+  "Source": "Medflix.API",
+  "BasePath": "_content/Medflix.API",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

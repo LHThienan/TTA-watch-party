@@ -5,6 +5,8 @@ VisualStudioVersion = 17.0.32014.148
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WebHostStreaming", "WebHostStreaming\WebHostStreaming.csproj", "{F4920E0A-AC5F-489A-867A-5612713F367D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MoviesAPI", "..\MoviesAPI\MoviesAPI\MoviesAPI.csproj", "{D07425B4-B428-1541-9E2B-DD851B12C3C5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,6 +20,12 @@ Global
 		{F4920E0A-AC5F-489A-867A-5612713F367D}.Release Background|Any CPU.Build.0 = Release Background|Any CPU
 		{F4920E0A-AC5F-489A-867A-5612713F367D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F4920E0A-AC5F-489A-867A-5612713F367D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D07425B4-B428-1541-9E2B-DD851B12C3C5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D07425B4-B428-1541-9E2B-DD851B12C3C5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D07425B4-B428-1541-9E2B-DD851B12C3C5}.Release Background|Any CPU.ActiveCfg = Release|Any CPU
+		{D07425B4-B428-1541-9E2B-DD851B12C3C5}.Release Background|Any CPU.Build.0 = Release|Any CPU
+		{D07425B4-B428-1541-9E2B-DD851B12C3C5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D07425B4-B428-1541-9E2B-DD851B12C3C5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

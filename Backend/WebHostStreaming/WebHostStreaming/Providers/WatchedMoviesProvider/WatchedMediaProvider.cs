@@ -25,12 +25,12 @@ namespace WebHostStreaming.Providers
 
         public async Task SaveWatchedMovieAsync(WatchedMediaDto movieToSave)
         {
-            await SaveDataAsync(WatchedMoviesFile, movieToSave, (m1, m2) => m1.Media.Id == m2.Media.Id, true);
+            await SaveDataAsync(WatchedMoviesFile, movieToSave, (m1, m2) => m1.MediaId == m2.MediaId, true);
         }
 
         public async Task SaveWatchedSerieAsync(WatchedMediaDto serieToSave)
         {
-            await SaveDataAsync(WatchedSeriesFile, serieToSave, (m1, m2) => m1.Media.Id == m2.Media.Id && m1.SeasonNumber == m2.SeasonNumber && m1.EpisodeNumber == m2.EpisodeNumber, true);
+            await SaveDataAsync(WatchedSeriesFile, serieToSave, (m1, m2) => m1.MediaId == m2.MediaId && m1.SeasonNumber == m2.SeasonNumber && m1.EpisodeNumber == m2.EpisodeNumber, true);
         }
 
         public async Task<IEnumerable<WatchedMediaDto>> GetWatchedSeriesAsync()

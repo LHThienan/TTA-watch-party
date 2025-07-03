@@ -1,221 +1,150 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using System;
+using Microsoft.Extensions.Logging;
+using MoviesAPI.Services.Content.Dtos;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using WebHostStreaming.Providers;
-using System.IO;
+using System;
 using WebHostStreaming.Models;
-using System.Net;
-using MoviesAPI.Services.Content.Dtos;
-using MoviesAPI.Services.Tmdb.Dtos;
+using WebHostStreaming.Providers;
 
-namespace WebHostStreaming.Controllers
+namespace Medflix.API.Controllers
 {
-    [Route("[controller]")]
     [ApiController]
+    [Route("api/series")]
     public class SeriesController : ControllerBase
     {
-        ISearchersProvider searchersProvider;
-        IWatchedMediaProvider watchedMediaProvider;
-        IBookmarkedMediaProvider bookmarkedMediaProvider;
-        IRecommandationsProvider recommandationsProvider;
+        private readonly ISearchersProvider _searchers;
+        private readonly IRecommandationsProvider _recommandations;
+        private readonly IWatchedMediaProvider _watched;
+        private readonly IBookmarkedMediaProvider _bookmarked;
+        private readonly ILogger<SeriesController> _logger;
+
         public SeriesController(
-            ISearchersProvider searchersProvider,
-            IWatchedMediaProvider watchedMediaProvider,
-            IBookmarkedMediaProvider bookmarkedMediaProvider,
-             IRecommandationsProvider recommandationsProvider)
+            ISearchersProvider searchers,
+            IRecommandationsProvider recommandations,
+            IWatchedMediaProvider watched,
+            IBookmarkedMediaProvider bookmarked,
+            ILogger<SeriesController> logger)
         {
-            this.searchersProvider = searchersProvider;
-            this.watchedMediaProvider = watchedMediaProvider;
-            this.bookmarkedMediaProvider = bookmarkedMediaProvider;
-            this.recommandationsProvider = recommandationsProvider;
+            _searchers = searchers;
+            _recommandations = recommandations;
+            _watched = watched;
+            _bookmarked = bookmarked;
+            _logger = logger;
         }
 
         [HttpGet("genres")]
-        public async Task<IEnumerable<Genre>> GetSeriesGenres()
-        {
-            return await searchersProvider.SeriesSearcher.GetSerieGenresAsync();
-        }
+        public async Task<ActionResult<IEnumerable<Genre>>> GetSeriesGenres()
+            => Ok(await _searchers.SeriesSearcher.GetSerieGenresAsync());
 
         [HttpGet("platforms")]
-        public async Task<IEnumerable<Platform>> GetSeriesPlatforms()
-        {
-            return await searchersProvider.SeriesSearcher.GetSeriePlatformsAsync();
-        }
+        public async Task<ActionResult<IEnumerable<Platform>>> GetSeriesPlatforms()
+            => Ok(await _searchers.SeriesSearcher.GetSeriePlatformsAsync());
 
         [HttpGet("mediasoftoday")]
-        public async Task<IEnumerable<LiteContentDto>> GetSeriesOfToday()
-        {
-            var series = await searchersProvider.SeriesSearcher.GetSeriesOfTodayAsync();
-
-            return series.Where(m => !string.IsNullOrEmpty(m.LogoImageUrl)).Take(5);
-        }
+        public async Task<ActionResult<IEnumerable<LiteContentDto>>> GetSeriesOfToday()
+            => Ok((await _searchers.SeriesSearcher.GetSeriesOfTodayAsync())
+                     .Where(m => !string.IsNullOrEmpty(m.LogoImageUrl))
+                     .Take(5));
 
         [HttpGet("netflix")]
-        public async Task<IEnumerable<LiteContentDto>> GetPopularNetflixSeries()
-        {
-            return await searchersProvider.SeriesSearcher.GetPopularNetflixSeriesAsync();
-        }
+        public async Task<ActionResult<IEnumerable<LiteContentDto>>> Netflix()
+            => Ok(await _searchers.SeriesSearcher.GetPopularNetflixSeriesAsync());
 
         [HttpGet("disneyplus")]
-        public async Task<IEnumerable<LiteContentDto>> GetPopularDisneyPlusSeries()
-        {
-            return await searchersProvider.SeriesSearcher.GetPopularDisneyPlusSeriesAsync();
-        }
+        public async Task<ActionResult<IEnumerable<LiteContentDto>>> Disney()
+            => Ok(await _searchers.SeriesSearcher.GetPopularDisneyPlusSeriesAsync());
 
         [HttpGet("amazonprime")]
-        public async Task<IEnumerable<LiteContentDto>> GetPopularAmazonPrimeSeries()
-        {
-            return await searchersProvider.SeriesSearcher.GetPopularAmazonPrimeSeriesAsync();
-        }
+        public async Task<ActionResult<IEnumerable<LiteContentDto>>> Prime()
+            => Ok(await _searchers.SeriesSearcher.GetPopularAmazonPrimeSeriesAsync());
 
         [HttpGet("appletv")]
-        public async Task<IEnumerable<LiteContentDto>> GetPopularAppleTvSeries()
-        {
-            return await searchersProvider.SeriesSearcher.GetPopularAppleTvSeriesAsync();
-        }
+        public async Task<ActionResult<IEnumerable<LiteContentDto>>> Apple()
+            => Ok(await _searchers.SeriesSearcher.GetPopularAppleTvSeriesAsync());
 
         [HttpGet("popular")]
-        public async Task<IEnumerable<LiteContentDto>> GetPopularSeries()
-        {
-            return await searchersProvider.SeriesSearcher.GetPopularSeriesAsync();
-        }
+        public async Task<ActionResult<IEnumerable<LiteContentDto>>> Popular()
+            => Ok(await _searchers.SeriesSearcher.GetPopularSeriesAsync());
 
-        [HttpGet("similar/{id}")]
-        public async Task<IEnumerable<LiteContentDto>> GetSimilarSeries(string id)
+        [HttpGet("genre/{genreId}/{page}")]
+        public async Task<ActionResult<IEnumerable<LiteContentDto>>> ByGenre(int genreId, int page)
+            => Ok(await _searchers.SeriesSearcher.GetSeriesByGenreAsync(genreId, page));
+
+        [HttpGet("platform/{platformId}/{page}")]
+        public async Task<ActionResult<IEnumerable<LiteContentDto>>> ByPlatform(int platformId, int page)
+            => Ok(await _searchers.SeriesSearcher.GetSeriesByPlatformAsync(platformId, page));
+
+        [HttpGet("search")]
+        public async Task<ActionResult<IEnumerable<LiteContentDto>>> Search([FromQuery(Name = "t")] string text)
+            => Ok(await _searchers.SeriesSearcher.SearchSeriesAsync(text));
+
+        [HttpGet("details/{id}")]
+        public async Task<ActionResult<ContentDto>> Details(string id)
         {
-            return await searchersProvider.SeriesSearcher.GetSimilarSeriesAsync(id);
+            var dto = await _searchers.SeriesSearcher.GetSerieDetailsAsync(id);
+            if (dto == null) return NotFound();
+            return Ok(dto);
         }
 
         [HttpGet("recommandations")]
-        public async Task<IEnumerable<LiteContentDto>> GetRecommandations()
+        public async Task<ActionResult<IEnumerable<LiteContentDto>>> Recommandations()
+            => Ok(await _recommandations.GetSeriesRecommandationsAsync());
+
+        [HttpGet("similar/{id}")]
+        public async Task<ActionResult<IEnumerable<LiteContentDto>>> Similar(string id)
         {
-            return await recommandationsProvider.GetSeriesRecommandationsAsync();
+            try
+            {
+                var list = await _searchers.SeriesSearcher.GetSimilarSeriesAsync(id);
+                return Ok(list ?? new LiteContentDto[0]);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Lỗi khi lấy similar series với id={SeriesId}", id);
+                return Ok(new LiteContentDto[0]);
+            }
         }
 
-        [HttpGet("genre/{genreId}")]
-        public async Task<IEnumerable<LiteContentDto>> GetPopularSeriesByGenre(int genreId)
-        {
-            return await searchersProvider.SeriesSearcher.GetPopularSeriesByGenreAsync(genreId);
-        }
-
-        [HttpGet("genre/{genreId}/{page}")]
-        public async Task<IEnumerable<LiteContentDto>> GetSeriesByGenre(int genreId, int page)
-        {
-            return await searchersProvider.SeriesSearcher.GetSeriesByGenreAsync(genreId, page);
-        }
-
-        [HttpGet("platform/{platformId}/{page}")]
-        public async Task<IEnumerable<LiteContentDto>> GetSeriesByPlatform(int platformId, int page)
-        {
-            return await searchersProvider.SeriesSearcher.GetSeriesByPlatformAsync(platformId, page);
-        }
-
-        [HttpGet("search")]
-        public async Task<IEnumerable<LiteContentDto>> SearchSeries([FromQuery(Name = "t")] string text)
-        {
-            return await searchersProvider.SeriesSearcher.SearchSeriesAsync(text);
-        }
-
-        [HttpGet("details/{id}")]
-        public async Task<ContentDto> GetSerieDetails(string id)
-        {
-            return await searchersProvider.SeriesSearcher.GetSerieDetailsAsync(id);
-        }
-
+        // Watched
         [HttpGet("watchedmedia")]
-        public async Task<IEnumerable<WatchedMediaDto>> GetWatchedSeries()
-        {
-            var series = await watchedMediaProvider.GetWatchedSeriesAsync();
-            return series?.Reverse().DistinctBy(w => w.Media.Id);
-        }
-
-        [HttpGet("watchedmedia/{id}")]
-        public async Task<WatchedMediaDto> GetWatchedSerie(int id, int seasonNumber, int episodeNumber)
-        {
-            var series = await watchedMediaProvider.GetWatchedSeriesAsync();
-            return series?.SingleOrDefault(s => s.Media.Id == id.ToString() && s.SeasonNumber == seasonNumber && s.EpisodeNumber == episodeNumber);
-        }
-
-        [HttpGet("watchedmedia/{id}/{seasonNumber}")]
-        public async Task<IEnumerable<WatchedMediaDto>> GetWatchedEpisodesBySeason(int id, int seasonNumber)
-        {
-            var series = await watchedMediaProvider.GetWatchedSeriesAsync();
-            return series?.Where(s => s.Media.Id == id.ToString() && s.SeasonNumber == seasonNumber);
-        }
+        public async Task<ActionResult<IEnumerable<WatchedMediaDto>>> GetWatched()
+            => Ok(await _watched.GetWatchedSeriesAsync());
 
         [HttpPut("watchedmedia")]
-        public async Task<IActionResult> SaveWatchedSerie([FromBody] WatchedMediaDto watchedSerie)
+        public async Task<IActionResult> SaveWatched([FromBody] WatchedMediaDto dto)
         {
-            try
-            {
-                await watchedMediaProvider.SaveWatchedSerieAsync(watchedSerie);
-            }
-            catch (Exception)
-            {
-                return StatusCode((int)HttpStatusCode.InternalServerError);
-            }
-
-            return StatusCode((int)HttpStatusCode.OK);
+            await _watched.SaveWatchedSerieAsync(dto);
+            return Ok();
         }
 
+        // Bookmarks
         [HttpGet("bookmarks")]
-        public async Task<IEnumerable<LiteContentDto>> GetBookmarkedSeries()
-        {
-            var series = await bookmarkedMediaProvider.GetBookmarkedSeriesAsync();
-            return series?.Reverse();
-        }
-
-
+        public async Task<ActionResult<IEnumerable<LiteContentDto>>> Bookmarks()
+            => Ok(await _bookmarked.GetBookmarkedSeriesAsync());
 
         [HttpPut("bookmarks")]
-        public async Task<IActionResult> BookmarkSerie([FromBody] LiteContentDto serieToBookmark)
+        public async Task<IActionResult> AddBookmark([FromBody] LiteContentDto dto)
         {
-            try
-            {
-                await bookmarkedMediaProvider.SaveSerieBookmarkAsync(serieToBookmark);
-            }
-            catch (Exception)
-            {
-
-                return StatusCode((int)HttpStatusCode.InternalServerError);
-            }
-
-            return StatusCode((int)HttpStatusCode.OK);
+            await _bookmarked.SaveSerieBookmarkAsync(dto);
+            return Ok();
         }
 
         [HttpDelete("bookmarks")]
-        public async Task<IActionResult> DeleteBookmarkserie([FromQuery(Name = "id")] string serieId)
+        public async Task<IActionResult> DeleteBookmark([FromQuery(Name = "id")] string serieId)
         {
-            try
-            {
-                await bookmarkedMediaProvider.DeleteSerieBookmarkAsync(serieId);
-            }
-            catch (Exception)
-            {
-
-                return StatusCode((int)HttpStatusCode.InternalServerError);
-            }
-
-            return StatusCode((int)HttpStatusCode.OK);
+            await _bookmarked.DeleteSerieBookmarkAsync(serieId);
+            return Ok();
         }
 
         [HttpGet("bookmarks/exists")]
-        public async Task<IActionResult> BookmarkExists([FromQuery(Name = "id")] string serieId)
-        {
-            if (!string.IsNullOrEmpty(serieId))
-            {
-                return Ok(await bookmarkedMediaProvider.SerieBookmarkExistsAsync(serieId));
-            }
-            else
-                return BadRequest();
-        }
+        public async Task<ActionResult<bool>> BookmarkExists([FromQuery(Name = "id")] string serieId)
+            => Ok(await _bookmarked.SerieBookmarkExistsAsync(serieId));
 
+        // Episodes
         [HttpGet("episodes/{serieId}/{seasonNumber}")]
-        public async Task<IEnumerable<EpisodeDto>> GetEpisodes(string serieId, int seasonNumber)
-        {
-            return await searchersProvider.SeriesSearcher.GetEpisodes(serieId, seasonNumber);
-        }
+        public async Task<ActionResult<IEnumerable<EpisodeDto>>> Episodes(string serieId, int seasonNumber)
+            => Ok(await _searchers.SeriesSearcher.GetEpisodes(serieId, seasonNumber));
     }
 }

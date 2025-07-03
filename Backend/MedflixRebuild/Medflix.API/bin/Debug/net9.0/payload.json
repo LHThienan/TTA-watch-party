@@ -1,0 +1,9 @@
+{
+  "id": "1",
+  "title": "The Matrix",
+  "posterImageUrl": "https://example.com/matrix.jpg",
+  "logoImageUrl": "https://example.com/matrix-logo.png",
+  "platform": "Netflix",
+  "rating": 8.7,
+  "year": "1999"
+}

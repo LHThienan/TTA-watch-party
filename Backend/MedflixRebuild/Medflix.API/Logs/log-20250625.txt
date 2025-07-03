@@ -1,0 +1,1052 @@
+2025-06-25 01:22:53.826 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 3479.4747 ms
+2025-06-25 01:22:53.826 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 3479.5156 ms
+2025-06-25 01:22:53.827 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 3480.7263 ms
+2025-06-25 01:22:53.828 +07:00 [INF] HTTP GET /movies/popular responded 200 in 3481.6668 ms
+2025-06-25 01:22:53.826 +07:00 [INF] HTTP GET /movies/genres responded 200 in 3477.7683 ms
+2025-06-25 01:22:53.827 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 3480.7194 ms
+2025-06-25 01:22:53.871 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 6.7134 ms
+2025-06-25 01:22:54.165 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 314.7930 ms
+2025-06-25 01:22:54.169 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 319.0063 ms
+2025-06-25 01:23:07.214 +07:00 [INF] HTTP GET /movies/genres responded 200 in 287.2369 ms
+2025-06-25 01:23:07.320 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 372.6921 ms
+2025-06-25 01:23:07.488 +07:00 [INF] HTTP GET /movies/genres responded 200 in 355.4068 ms
+2025-06-25 01:23:07.549 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 600.5412 ms
+2025-06-25 01:23:07.611 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 470.0394 ms
+2025-06-25 01:23:07.632 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 681.5974 ms
+2025-06-25 01:23:07.796 +07:00 [INF] HTTP GET /movies/popular responded 200 in 649.3363 ms
+2025-06-25 01:23:07.803 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.6640 ms
+2025-06-25 01:23:07.837 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 887.6435 ms
+2025-06-25 01:23:07.850 +07:00 [INF] HTTP GET /movies/popular responded 200 in 901.7722 ms
+2025-06-25 01:23:07.858 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 710.8591 ms
+2025-06-25 01:23:07.906 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 758.8243 ms
+2025-06-25 01:23:07.952 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 803.9556 ms
+2025-06-25 01:23:08.011 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 513.1295 ms
+2025-06-25 01:23:08.017 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 397.0751 ms
+2025-06-25 01:23:11.035 +07:00 [INF] HTTP GET /movies/details/1311844 responded 200 in 1087.5531 ms
+2025-06-25 01:23:11.055 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 8.2625 ms
+2025-06-25 01:23:11.062 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 13.7003 ms
+2025-06-25 01:23:11.066 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 3.7295 ms
+2025-06-25 01:23:11.066 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 3.5226 ms
+2025-06-25 01:23:11.067 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 4.1753 ms
+2025-06-25 01:23:11.067 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 3.8006 ms
+2025-06-25 01:23:11.527 +07:00 [INF] HTTP GET /movies/similar/1311844 responded 200 in 479.5216 ms
+2025-06-25 01:23:18.208 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.4814 ms
+2025-06-25 01:23:18.219 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.4759 ms
+2025-06-25 01:23:18.219 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.4220 ms
+2025-06-25 01:23:18.219 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.3025 ms
+2025-06-25 01:23:18.219 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.4325 ms
+2025-06-25 01:23:27.909 +07:00 [INF] HTTP GET /movies/details/1457336 responded 200 in 874.9033 ms
+2025-06-25 01:23:27.914 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.2297 ms
+2025-06-25 01:23:27.914 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.3761 ms
+2025-06-25 01:23:27.920 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.3245 ms
+2025-06-25 01:23:27.920 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.4620 ms
+2025-06-25 01:23:27.921 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.2477 ms
+2025-06-25 01:23:27.920 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.7202 ms
+2025-06-25 01:23:28.348 +07:00 [INF] HTTP GET /movies/similar/1457336 responded 200 in 434.4052 ms
+2025-06-25 01:23:32.311 +07:00 [INF] HTTP GET /movies/details/605722 responded 200 in 999.4196 ms
+2025-06-25 01:23:32.331 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.2788 ms
+2025-06-25 01:23:32.331 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.2854 ms
+2025-06-25 01:23:32.339 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.7748 ms
+2025-06-25 01:23:32.340 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 1.6307 ms
+2025-06-25 01:23:32.340 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.8126 ms
+2025-06-25 01:23:32.340 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.9937 ms
+2025-06-25 01:23:32.805 +07:00 [INF] HTTP GET /movies/similar/605722 responded 200 in 473.6980 ms
+2025-06-25 01:26:29.669 +07:00 [INF] HTTP GET /movies/details/605722 responded 200 in 1332.3071 ms
+2025-06-25 01:26:29.679 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.2466 ms
+2025-06-25 01:26:29.680 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.3047 ms
+2025-06-25 01:26:29.686 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.4345 ms
+2025-06-25 01:26:29.687 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.2316 ms
+2025-06-25 01:26:29.688 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.2959 ms
+2025-06-25 01:26:29.688 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.1902 ms
+2025-06-25 01:26:30.048 +07:00 [INF] HTTP GET /movies/similar/605722 responded 200 in 369.0859 ms
+2025-06-25 01:31:31.143 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 858.5900 ms
+2025-06-25 01:31:31.148 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 864.7401 ms
+2025-06-25 01:31:31.148 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 863.0399 ms
+2025-06-25 01:31:31.179 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 892.7710 ms
+2025-06-25 01:31:31.192 +07:00 [INF] HTTP GET /movies/popular responded 200 in 907.2705 ms
+2025-06-25 01:31:31.195 +07:00 [INF] HTTP GET /movies/genres responded 200 in 936.3912 ms
+2025-06-25 01:31:31.204 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.4802 ms
+2025-06-25 01:31:31.457 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 305.4214 ms
+2025-06-25 01:31:31.461 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 305.1883 ms
+2025-06-25 01:32:58.725 +07:00 [INF] HTTP GET /movies/details/1087891 responded 200 in 1489.5611 ms
+2025-06-25 01:32:58.736 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.4489 ms
+2025-06-25 01:32:58.737 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.9602 ms
+2025-06-25 01:32:58.757 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.3501 ms
+2025-06-25 01:32:58.757 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.3208 ms
+2025-06-25 01:32:58.758 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.4227 ms
+2025-06-25 01:32:58.758 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.2267 ms
+2025-06-25 01:32:59.205 +07:00 [INF] HTTP GET /movies/similar/1087891 responded 200 in 469.9416 ms
+2025-06-25 01:33:04.257 +07:00 [INF] HTTP GET /movies/details/1087891 responded 200 in 705.9798 ms
+2025-06-25 01:33:04.271 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.2732 ms
+2025-06-25 01:33:04.272 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.2194 ms
+2025-06-25 01:33:04.279 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.2674 ms
+2025-06-25 01:33:04.279 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.1592 ms
+2025-06-25 01:33:04.280 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.3223 ms
+2025-06-25 01:33:04.280 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.1580 ms
+2025-06-25 01:33:04.641 +07:00 [INF] HTTP GET /movies/similar/1087891 responded 200 in 369.8660 ms
+2025-06-25 01:33:09.059 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.5575 ms
+2025-06-25 01:33:09.080 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.2600 ms
+2025-06-25 01:33:09.080 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.2267 ms
+2025-06-25 01:33:09.080 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.1407 ms
+2025-06-25 01:33:09.081 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 1.2454 ms
+2025-06-25 01:34:26.180 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.6062 ms
+2025-06-25 01:34:26.216 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.5424 ms
+2025-06-25 01:34:26.217 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.4649 ms
+2025-06-25 01:34:26.218 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.5498 ms
+2025-06-25 01:34:26.219 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.4643 ms
+2025-06-25 01:35:08.582 +07:00 [INF] HTTP GET /movies/details/950387 responded 200 in 1625.9746 ms
+2025-06-25 01:35:08.596 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.4561 ms
+2025-06-25 01:35:08.596 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.2799 ms
+2025-06-25 01:35:08.612 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.5645 ms
+2025-06-25 01:35:08.613 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.5061 ms
+2025-06-25 01:35:08.614 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.3997 ms
+2025-06-25 01:35:08.616 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.5751 ms
+2025-06-25 01:35:08.784 +07:00 [INF] HTTP GET /movies/bookmarks responded 200 in 9.0711 ms
+2025-06-25 01:35:09.092 +07:00 [INF] HTTP GET /movies/similar/950387 responded 200 in 497.8751 ms
+2025-06-25 01:35:09.847 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.2389 ms
+2025-06-25 01:35:11.976 +07:00 [INF] HTTP GET /movies/genre/35/1 responded 404 in 0.2486 ms
+2025-06-25 01:35:17.392 +07:00 [INF] HTTP GET /movies/genres responded 200 in 286.3341 ms
+2025-06-25 01:35:17.712 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 604.4287 ms
+2025-06-25 01:35:17.933 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 824.8298 ms
+2025-06-25 01:35:17.936 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.2364 ms
+2025-06-25 01:35:17.955 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 847.6637 ms
+2025-06-25 01:35:17.978 +07:00 [INF] HTTP GET /movies/popular responded 200 in 870.1056 ms
+2025-06-25 01:35:18.006 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 898.5331 ms
+2025-06-25 01:35:18.016 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 612.2740 ms
+2025-06-25 01:35:18.044 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 326.9458 ms
+2025-06-25 01:35:22.420 +07:00 [INF] HTTP GET /movies/genre/99/1 responded 404 in 0.2592 ms
+2025-06-25 01:40:42.444 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 883.8537 ms
+2025-06-25 01:40:42.451 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 891.8639 ms
+2025-06-25 01:40:42.455 +07:00 [INF] HTTP GET /movies/genres responded 200 in 915.2813 ms
+2025-06-25 01:40:42.456 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 892.9394 ms
+2025-06-25 01:40:42.465 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.2469 ms
+2025-06-25 01:40:42.472 +07:00 [INF] HTTP GET /movies/popular responded 200 in 913.3600 ms
+2025-06-25 01:40:42.494 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 933.8236 ms
+2025-06-25 01:40:42.759 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 299.3488 ms
+2025-06-25 01:40:42.759 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 309.2146 ms
+2025-06-25 01:40:44.650 +07:00 [INF] HTTP GET /movies/details/950387 responded 200 in 701.9905 ms
+2025-06-25 01:40:44.661 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.2575 ms
+2025-06-25 01:40:44.661 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.1730 ms
+2025-06-25 01:40:44.671 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.1773 ms
+2025-06-25 01:40:44.672 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.1722 ms
+2025-06-25 01:40:44.673 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.1387 ms
+2025-06-25 01:40:44.673 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.1064 ms
+2025-06-25 01:40:45.037 +07:00 [INF] HTTP GET /movies/similar/950387 responded 200 in 376.2599 ms
+2025-06-25 01:45:17.957 +07:00 [INF] HTTP OPTIONS /movies/bookmarks responded 204 in 10.1848 ms
+2025-06-25 01:45:17.985 +07:00 [INF] HTTP PUT /movies/bookmarks responded 200 in 22.6265 ms
+2025-06-25 01:45:19.710 +07:00 [INF] HTTP OPTIONS /movies/bookmarks responded 204 in 0.1193 ms
+2025-06-25 01:45:19.716 +07:00 [INF] HTTP DELETE /movies/bookmarks responded 200 in 3.4841 ms
+2025-06-25 01:45:21.955 +07:00 [INF] HTTP PUT /movies/bookmarks responded 200 in 0.8983 ms
+2025-06-25 01:45:40.657 +07:00 [INF] HTTP OPTIONS /movies/bookmarks responded 204 in 0.1980 ms
+2025-06-25 01:45:40.667 +07:00 [INF] HTTP DELETE /movies/bookmarks responded 200 in 0.4732 ms
+2025-06-25 01:45:44.080 +07:00 [INF] HTTP OPTIONS /movies/bookmarks responded 204 in 0.0521 ms
+2025-06-25 01:45:44.084 +07:00 [INF] HTTP PUT /movies/bookmarks responded 200 in 0.2726 ms
+2025-06-25 01:45:45.138 +07:00 [INF] HTTP GET /movies/bookmarks responded 200 in 0.2147 ms
+2025-06-25 01:45:52.167 +07:00 [INF] HTTP GET /movies/details/1127110 responded 200 in 1541.2398 ms
+2025-06-25 01:45:52.191 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.1663 ms
+2025-06-25 01:45:52.193 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.2496 ms
+2025-06-25 01:45:52.204 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.1670 ms
+2025-06-25 01:45:52.204 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.1894 ms
+2025-06-25 01:45:52.204 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.1587 ms
+2025-06-25 01:45:52.204 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.1221 ms
+2025-06-25 01:45:52.659 +07:00 [INF] HTTP GET /movies/similar/1127110 responded 200 in 466.4075 ms
+2025-06-25 01:46:00.187 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.2387 ms
+2025-06-25 01:46:00.209 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.2895 ms
+2025-06-25 01:46:00.209 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.1993 ms
+2025-06-25 01:46:00.209 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.1994 ms
+2025-06-25 01:46:00.209 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.5083 ms
+2025-06-25 01:47:38.645 +07:00 [INF] HTTP GET /movies/details/1127110 responded 200 in 1305.4628 ms
+2025-06-25 01:47:38.652 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.1904 ms
+2025-06-25 01:47:38.653 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.1565 ms
+2025-06-25 01:47:38.659 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.2321 ms
+2025-06-25 01:47:38.659 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.1660 ms
+2025-06-25 01:47:38.660 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.2330 ms
+2025-06-25 01:47:38.661 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.1849 ms
+2025-06-25 01:47:39.042 +07:00 [INF] HTTP GET /movies/similar/1127110 responded 200 in 389.7391 ms
+2025-06-25 01:47:48.907 +07:00 [INF] HTTP GET /movies/genres responded 200 in 292.6148 ms
+2025-06-25 01:47:49.246 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 619.4355 ms
+2025-06-25 01:47:49.488 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 861.7790 ms
+2025-06-25 01:47:49.493 +07:00 [INF] HTTP GET /movies/popular responded 200 in 866.4985 ms
+2025-06-25 01:47:49.493 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.1318 ms
+2025-06-25 01:47:49.496 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 870.1884 ms
+2025-06-25 01:47:49.507 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 588.7754 ms
+2025-06-25 01:47:49.507 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 879.7805 ms
+2025-06-25 01:47:49.578 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 329.8282 ms
+2025-06-25 01:47:52.070 +07:00 [INF] HTTP GET /movies/details/1087192 responded 200 in 959.6982 ms
+2025-06-25 01:47:52.075 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.1000 ms
+2025-06-25 01:47:52.075 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.1286 ms
+2025-06-25 01:47:52.079 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.2456 ms
+2025-06-25 01:47:52.079 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.3984 ms
+2025-06-25 01:47:52.080 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.1140 ms
+2025-06-25 01:47:52.080 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.1678 ms
+2025-06-25 01:47:52.715 +07:00 [INF] HTTP GET /movies/similar/1087192 responded 200 in 640.0053 ms
+2025-06-25 01:49:31.303 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.3825 ms
+2025-06-25 01:49:31.331 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.2940 ms
+2025-06-25 01:49:31.332 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.1187 ms
+2025-06-25 01:49:31.333 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.1730 ms
+2025-06-25 01:49:31.334 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.3503 ms
+2025-06-25 01:50:35.422 +07:00 [INF] HTTP GET /movies/details/1100988 responded 200 in 1521.5331 ms
+2025-06-25 01:50:35.429 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.1410 ms
+2025-06-25 01:50:35.429 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.6155 ms
+2025-06-25 01:50:35.443 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.3970 ms
+2025-06-25 01:50:35.443 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.5145 ms
+2025-06-25 01:50:35.444 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.2508 ms
+2025-06-25 01:50:35.445 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.3499 ms
+2025-06-25 01:50:35.905 +07:00 [INF] HTTP GET /movies/similar/1100988 responded 200 in 476.3183 ms
+2025-06-25 01:52:10.865 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 892.7659 ms
+2025-06-25 01:52:10.891 +07:00 [INF] HTTP GET /movies/popular responded 200 in 917.8227 ms
+2025-06-25 01:52:10.893 +07:00 [INF] HTTP GET /movies/genres responded 200 in 927.3321 ms
+2025-06-25 01:52:10.896 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 922.9764 ms
+2025-06-25 01:52:10.903 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 928.2002 ms
+2025-06-25 01:52:10.908 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.3018 ms
+2025-06-25 01:52:10.916 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 940.9148 ms
+2025-06-25 01:52:11.186 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 311.3386 ms
+2025-06-25 01:52:11.225 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 327.0573 ms
+2025-06-25 01:52:13.500 +07:00 [INF] HTTP GET /movies/details/1240475 responded 200 in 1004.7194 ms
+2025-06-25 01:52:13.516 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.2193 ms
+2025-06-25 01:52:13.516 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.3532 ms
+2025-06-25 01:52:13.528 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.4708 ms
+2025-06-25 01:52:13.528 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.1496 ms
+2025-06-25 01:52:13.538 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.2324 ms
+2025-06-25 01:52:13.538 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.1695 ms
+2025-06-25 01:52:14.000 +07:00 [INF] HTTP GET /movies/similar/1240475 responded 200 in 484.8723 ms
+2025-06-25 02:18:07.809 +07:00 [INF] HTTP GET /movies/details/1240475 responded 200 in 1454.8369 ms
+2025-06-25 02:18:07.828 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.5185 ms
+2025-06-25 02:18:07.829 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.2406 ms
+2025-06-25 02:18:07.854 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.2563 ms
+2025-06-25 02:18:07.857 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.4055 ms
+2025-06-25 02:18:07.858 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.4328 ms
+2025-06-25 02:18:07.859 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.2524 ms
+2025-06-25 02:18:08.214 +07:00 [INF] HTTP GET /movies/similar/1240475 responded 200 in 388.2385 ms
+2025-06-25 02:20:20.764 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 900.0993 ms
+2025-06-25 02:20:20.765 +07:00 [INF] HTTP GET /movies/genres responded 200 in 926.7321 ms
+2025-06-25 02:20:20.779 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 915.6450 ms
+2025-06-25 02:20:20.784 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.1681 ms
+2025-06-25 02:20:20.794 +07:00 [INF] HTTP GET /movies/popular responded 200 in 931.0646 ms
+2025-06-25 02:20:20.803 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 939.9081 ms
+2025-06-25 02:20:20.827 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 963.4721 ms
+2025-06-25 02:20:21.072 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 301.2621 ms
+2025-06-25 02:20:21.072 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 298.4223 ms
+2025-06-25 02:23:10.555 +07:00 [INF] HTTP GET /movies/details/1181039 responded 200 in 1510.4240 ms
+2025-06-25 02:23:10.573 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.3631 ms
+2025-06-25 02:23:10.574 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.3290 ms
+2025-06-25 02:23:10.587 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.2954 ms
+2025-06-25 02:23:10.590 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.2809 ms
+2025-06-25 02:23:10.590 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 1.3073 ms
+2025-06-25 02:23:10.591 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.2734 ms
+2025-06-25 02:23:11.026 +07:00 [INF] HTTP GET /movies/similar/1181039 responded 200 in 456.6184 ms
+2025-06-25 02:26:30.502 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 920.3849 ms
+2025-06-25 02:26:30.503 +07:00 [INF] HTTP GET /movies/popular responded 200 in 921.7986 ms
+2025-06-25 02:26:30.511 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 928.7850 ms
+2025-06-25 02:26:30.535 +07:00 [INF] HTTP GET /movies/genres responded 200 in 964.8800 ms
+2025-06-25 02:26:30.546 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.2537 ms
+2025-06-25 02:26:30.553 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 970.7113 ms
+2025-06-25 02:26:30.701 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 1124.0856 ms
+2025-06-25 02:26:30.823 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 312.7725 ms
+2025-06-25 02:26:30.823 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 307.0486 ms
+2025-06-25 02:26:33.412 +07:00 [INF] HTTP GET /movies/details/605722 responded 200 in 563.1374 ms
+2025-06-25 02:26:33.428 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.3617 ms
+2025-06-25 02:26:33.428 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.2298 ms
+2025-06-25 02:26:33.439 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.2415 ms
+2025-06-25 02:26:33.440 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.2498 ms
+2025-06-25 02:26:33.440 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.1293 ms
+2025-06-25 02:26:33.441 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.3020 ms
+2025-06-25 02:26:33.743 +07:00 [INF] HTTP GET /movies/similar/605722 responded 200 in 315.0201 ms
+2025-06-25 02:26:38.300 +07:00 [INF] HTTP OPTIONS /movies/bookmarks responded 204 in 0.6335 ms
+2025-06-25 02:26:38.308 +07:00 [INF] HTTP PUT /movies/bookmarks responded 200 in 0.7327 ms
+2025-06-25 02:26:39.832 +07:00 [INF] HTTP OPTIONS /movies/bookmarks responded 204 in 0.1040 ms
+2025-06-25 02:26:39.836 +07:00 [INF] HTTP DELETE /movies/bookmarks responded 200 in 0.1758 ms
+2025-06-25 02:26:41.940 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.3766 ms
+2025-06-25 02:26:41.949 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.1882 ms
+2025-06-25 02:26:41.950 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.2719 ms
+2025-06-25 02:26:41.950 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.1723 ms
+2025-06-25 02:26:41.950 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.2671 ms
+2025-06-25 02:35:05.492 +07:00 [INF] HTTP GET /movies/popular responded 200 in 882.9757 ms
+2025-06-25 02:35:05.515 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 904.0580 ms
+2025-06-25 02:35:05.544 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 932.5059 ms
+2025-06-25 02:35:05.547 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 935.9969 ms
+2025-06-25 02:35:05.560 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 951.8481 ms
+2025-06-25 02:35:05.690 +07:00 [INF] HTTP GET /movies/genres responded 200 in 1096.5856 ms
+2025-06-25 02:35:05.699 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.3135 ms
+2025-06-25 02:35:05.806 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 307.9317 ms
+2025-06-25 02:35:05.837 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 312.1455 ms
+2025-06-25 02:35:10.737 +07:00 [INF] HTTP GET /movies/details/1442776 responded 200 in 889.4005 ms
+2025-06-25 02:35:10.751 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.2337 ms
+2025-06-25 02:35:10.751 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.5838 ms
+2025-06-25 02:35:10.760 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.2143 ms
+2025-06-25 02:35:10.761 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.2330 ms
+2025-06-25 02:35:10.761 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.4269 ms
+2025-06-25 02:35:10.761 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.4816 ms
+2025-06-25 02:35:11.222 +07:00 [INF] HTTP GET /movies/similar/1442776 responded 200 in 472.1282 ms
+2025-06-25 02:36:46.640 +07:00 [INF] HTTP GET /movies/details/1442776 responded 200 in 1301.9738 ms
+2025-06-25 02:36:46.648 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.1795 ms
+2025-06-25 02:36:46.649 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.1447 ms
+2025-06-25 02:36:46.656 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.2607 ms
+2025-06-25 02:36:46.657 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.1662 ms
+2025-06-25 02:36:46.657 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.2465 ms
+2025-06-25 02:36:46.658 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.1223 ms
+2025-06-25 02:36:47.023 +07:00 [INF] HTTP GET /movies/similar/1442776 responded 200 in 374.1268 ms
+2025-06-25 02:37:38.949 +07:00 [INF] HTTP OPTIONS /movies/bookmarks responded 204 in 0.0918 ms
+2025-06-25 02:37:38.961 +07:00 [INF] HTTP PUT /movies/bookmarks responded 200 in 1.3277 ms
+2025-06-25 02:37:40.311 +07:00 [INF] HTTP OPTIONS /movies/bookmarks responded 204 in 0.2122 ms
+2025-06-25 02:37:40.319 +07:00 [INF] HTTP DELETE /movies/bookmarks responded 200 in 0.1897 ms
+2025-06-25 02:45:36.598 +07:00 [INF] HTTP GET /movies/details/1442776 responded 200 in 1267.0893 ms
+2025-06-25 02:45:36.609 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.2724 ms
+2025-06-25 02:45:36.612 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.1905 ms
+2025-06-25 02:45:36.627 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.2707 ms
+2025-06-25 02:45:36.627 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.2426 ms
+2025-06-25 02:45:36.633 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.3367 ms
+2025-06-25 02:45:36.633 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.2188 ms
+2025-06-25 02:45:36.935 +07:00 [INF] HTTP GET /movies/similar/1442776 responded 200 in 323.7756 ms
+2025-06-25 03:02:19.566 +07:00 [INF] HTTP GET /movies/details/1442776 responded 200 in 1231.5296 ms
+2025-06-25 03:02:19.582 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.2593 ms
+2025-06-25 03:02:19.591 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.3996 ms
+2025-06-25 03:02:19.604 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.3885 ms
+2025-06-25 03:02:19.605 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.2604 ms
+2025-06-25 03:02:19.620 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.1764 ms
+2025-06-25 03:02:19.620 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.2067 ms
+2025-06-25 03:02:19.909 +07:00 [INF] HTTP GET /movies/similar/1442776 responded 200 in 320.6979 ms
+2025-06-25 03:12:52.918 +07:00 [INF] HTTP GET /movies/genres responded 200 in 903.9959 ms
+2025-06-25 03:12:52.933 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 918.4218 ms
+2025-06-25 03:12:53.203 +07:00 [INF] HTTP GET /movies/popular responded 200 in 1187.3955 ms
+2025-06-25 03:12:53.203 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 1186.0652 ms
+2025-06-25 03:12:53.208 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 1191.5582 ms
+2025-06-25 03:12:53.211 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.4060 ms
+2025-06-25 03:12:53.215 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 1199.2930 ms
+2025-06-25 03:12:53.231 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 310.0170 ms
+2025-06-25 03:12:53.266 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 321.0724 ms
+2025-06-25 03:16:44.547 +07:00 [INF] HTTP GET /movies/details/803796 responded 200 in 1588.3456 ms
+2025-06-25 03:16:44.561 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.1815 ms
+2025-06-25 03:16:44.562 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.1815 ms
+2025-06-25 03:16:44.570 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.1968 ms
+2025-06-25 03:16:44.570 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.1143 ms
+2025-06-25 03:16:44.579 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.1796 ms
+2025-06-25 03:16:44.579 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.1352 ms
+2025-06-25 03:16:45.044 +07:00 [INF] HTTP GET /movies/similar/803796 responded 200 in 485.1313 ms
+2025-06-25 03:19:33.607 +07:00 [INF] HTTP GET /movies/details/803796 responded 200 in 1259.2809 ms
+2025-06-25 03:19:33.625 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.3078 ms
+2025-06-25 03:19:33.632 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.2287 ms
+2025-06-25 03:19:33.654 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 1.5494 ms
+2025-06-25 03:19:33.655 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.2548 ms
+2025-06-25 03:19:33.669 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.3923 ms
+2025-06-25 03:19:33.670 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.1627 ms
+2025-06-25 03:19:34.006 +07:00 [INF] HTTP GET /movies/similar/803796 responded 200 in 374.7815 ms
+2025-06-25 03:19:49.904 +07:00 [INF] HTTP GET /movies/details/803796 responded 200 in 572.8958 ms
+2025-06-25 03:19:49.920 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.1569 ms
+2025-06-25 03:19:49.922 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.6614 ms
+2025-06-25 03:19:49.937 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.2564 ms
+2025-06-25 03:19:49.937 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.2235 ms
+2025-06-25 03:19:49.952 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.2645 ms
+2025-06-25 03:19:49.952 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.1301 ms
+2025-06-25 03:19:50.242 +07:00 [INF] HTTP GET /movies/similar/803796 responded 200 in 322.1347 ms
+2025-06-25 03:22:22.508 +07:00 [INF] HTTP GET /movies/details/803796 responded 200 in 1175.5173 ms
+2025-06-25 03:22:22.527 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.4988 ms
+2025-06-25 03:22:22.534 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 1.1286 ms
+2025-06-25 03:22:22.546 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.7400 ms
+2025-06-25 03:22:22.547 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 1.5686 ms
+2025-06-25 03:22:22.564 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.4135 ms
+2025-06-25 03:22:22.564 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.1282 ms
+2025-06-25 03:22:22.831 +07:00 [INF] HTTP GET /movies/similar/803796 responded 200 in 301.4911 ms
+2025-06-25 03:22:25.465 +07:00 [INF] HTTP GET /movies/genres responded 200 in 272.2243 ms
+2025-06-25 03:22:25.772 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 566.7522 ms
+2025-06-25 03:22:26.057 +07:00 [INF] HTTP GET /movies/popular responded 200 in 852.2210 ms
+2025-06-25 03:22:26.058 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 850.9142 ms
+2025-06-25 03:22:26.069 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 856.4537 ms
+2025-06-25 03:22:26.071 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.2611 ms
+2025-06-25 03:22:26.083 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 870.1745 ms
+2025-06-25 03:22:26.086 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 612.0724 ms
+2025-06-25 03:22:26.100 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 324.8333 ms
+2025-06-25 03:22:28.005 +07:00 [INF] HTTP GET /movies/details/605722 responded 200 in 590.4250 ms
+2025-06-25 03:22:28.023 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.1272 ms
+2025-06-25 03:22:28.023 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.1723 ms
+2025-06-25 03:22:28.030 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.5286 ms
+2025-06-25 03:22:28.031 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.7256 ms
+2025-06-25 03:22:28.044 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.2035 ms
+2025-06-25 03:22:28.045 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 4.0926 ms
+2025-06-25 03:22:28.354 +07:00 [INF] HTTP GET /movies/similar/605722 responded 200 in 330.9378 ms
+2025-06-25 03:23:39.531 +07:00 [INF] HTTP GET /movies/details/605722 responded 200 in 1183.1250 ms
+2025-06-25 03:23:39.552 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.2072 ms
+2025-06-25 03:23:39.553 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.2081 ms
+2025-06-25 03:23:39.571 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.4046 ms
+2025-06-25 03:23:39.572 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.1890 ms
+2025-06-25 03:23:39.590 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.1587 ms
+2025-06-25 03:23:39.590 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.1060 ms
+2025-06-25 03:23:39.856 +07:00 [INF] HTTP GET /movies/similar/605722 responded 200 in 303.5792 ms
+2025-06-25 03:23:42.482 +07:00 [INF] HTTP GET /movies/genres responded 200 in 277.1599 ms
+2025-06-25 03:23:42.791 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 569.5952 ms
+2025-06-25 03:23:43.064 +07:00 [INF] HTTP GET /movies/popular responded 200 in 841.8237 ms
+2025-06-25 03:23:43.075 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 849.9754 ms
+2025-06-25 03:23:43.079 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.5256 ms
+2025-06-25 03:23:43.081 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 857.9111 ms
+2025-06-25 03:23:43.085 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 862.3686 ms
+2025-06-25 03:23:43.117 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 627.9926 ms
+2025-06-25 03:23:43.149 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 351.1767 ms
+2025-06-25 03:23:46.706 +07:00 [INF] HTTP GET /movies/details/950387 responded 200 in 996.6549 ms
+2025-06-25 03:23:46.711 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.1220 ms
+2025-06-25 03:23:46.711 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.0861 ms
+2025-06-25 03:23:46.715 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.2212 ms
+2025-06-25 03:23:46.724 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 9.3955 ms
+2025-06-25 03:23:46.729 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.1483 ms
+2025-06-25 03:23:46.729 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.1037 ms
+2025-06-25 03:23:47.069 +07:00 [INF] HTTP GET /movies/similar/950387 responded 200 in 358.5432 ms
+2025-06-25 03:24:46.501 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.4683 ms
+2025-06-25 03:24:46.506 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.1668 ms
+2025-06-25 03:24:46.506 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.1271 ms
+2025-06-25 03:24:46.512 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.1554 ms
+2025-06-25 03:24:46.513 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.6168 ms
+2025-06-25 11:11:00.628 +07:00 [INF] Starting up Medflix.API
+2025-06-25 11:12:30.964 +07:00 [INF] HTTP GET /movies/genres responded 200 in 3737.3089 ms
+2025-06-25 11:12:30.964 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 3740.3138 ms
+2025-06-25 11:12:30.964 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 3740.2645 ms
+2025-06-25 11:12:30.965 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 3741.9492 ms
+2025-06-25 11:12:30.966 +07:00 [INF] HTTP GET /movies/popular responded 200 in 3742.5736 ms
+2025-06-25 11:12:30.965 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 3742.1630 ms
+2025-06-25 11:12:31.010 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 18.0400 ms
+2025-06-25 11:12:31.308 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 320.3176 ms
+2025-06-25 11:12:31.323 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 334.4572 ms
+2025-06-25 11:12:37.693 +07:00 [INF] HTTP GET /movies/details/870028 responded 200 in 871.5190 ms
+2025-06-25 11:12:37.712 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 8.8020 ms
+2025-06-25 11:12:37.724 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 20.5531 ms
+2025-06-25 11:12:37.725 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 4.4532 ms
+2025-06-25 11:12:37.725 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 4.5392 ms
+2025-06-25 11:12:37.743 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 5.6478 ms
+2025-06-25 11:12:37.744 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 6.0605 ms
+2025-06-25 11:12:38.148 +07:00 [INF] HTTP GET /movies/similar/870028 responded 200 in 445.1775 ms
+2025-06-25 11:12:45.235 +07:00 [INF] HTTP GET /movies/genres responded 200 in 287.3244 ms
+2025-06-25 11:12:45.254 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 297.4602 ms
+2025-06-25 11:12:45.256 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 300.0577 ms
+2025-06-25 11:12:45.269 +07:00 [INF] HTTP GET /movies/popular responded 200 in 313.7171 ms
+2025-06-25 11:12:45.272 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 1.0673 ms
+2025-06-25 11:12:45.279 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 324.4233 ms
+2025-06-25 11:12:45.287 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 330.1124 ms
+2025-06-25 11:12:45.561 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 316.5340 ms
+2025-06-25 11:12:45.565 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 300.1315 ms
+2025-06-25 11:12:47.621 +07:00 [INF] HTTP GET /movies/details/1087192 responded 200 in 839.9414 ms
+2025-06-25 11:12:47.641 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.7108 ms
+2025-06-25 11:12:47.643 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 1.8655 ms
+2025-06-25 11:12:47.656 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.8042 ms
+2025-06-25 11:12:47.656 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.9958 ms
+2025-06-25 11:12:47.675 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 1.4959 ms
+2025-06-25 11:12:47.675 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 1.7997 ms
+2025-06-25 11:12:48.104 +07:00 [INF] HTTP GET /movies/similar/1087192 responded 200 in 463.0371 ms
+2025-06-25 11:15:21.721 +07:00 [INF] HTTP GET /movies/genres responded 200 in 898.3294 ms
+2025-06-25 11:15:21.736 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 897.5972 ms
+2025-06-25 11:15:21.751 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 914.2683 ms
+2025-06-25 11:15:21.755 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 917.2306 ms
+2025-06-25 11:15:21.761 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.6606 ms
+2025-06-25 11:15:21.761 +07:00 [INF] HTTP GET /movies/popular responded 200 in 924.2915 ms
+2025-06-25 11:15:21.764 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 925.7555 ms
+2025-06-25 11:15:22.029 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 294.6367 ms
+2025-06-25 11:15:22.033 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 285.1279 ms
+2025-06-25 11:15:25.955 +07:00 [INF] HTTP GET /movies/details/1442776 responded 200 in 785.1979 ms
+2025-06-25 11:15:25.977 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.6602 ms
+2025-06-25 11:15:25.977 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.6626 ms
+2025-06-25 11:15:25.997 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.3317 ms
+2025-06-25 11:15:25.997 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.6882 ms
+2025-06-25 11:15:26.016 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 0.4383 ms
+2025-06-25 11:15:26.016 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 0.4265 ms
+2025-06-25 11:15:26.400 +07:00 [INF] HTTP GET /movies/similar/1442776 responded 200 in 425.1764 ms
+2025-06-25 11:58:03.672 +07:00 [INF] Starting up Medflix.API
+2025-06-25 11:58:31.785 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 1269.9910 ms
+2025-06-25 11:58:31.785 +07:00 [INF] HTTP GET /movies/popular responded 200 in 1270.4526 ms
+2025-06-25 11:58:31.785 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 1269.2641 ms
+2025-06-25 11:58:31.785 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 1269.2805 ms
+2025-06-25 11:58:31.785 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 1270.0288 ms
+2025-06-25 11:58:31.785 +07:00 [INF] HTTP GET /movies/genres responded 200 in 1267.5242 ms
+2025-06-25 11:58:31.832 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 8.2715 ms
+2025-06-25 11:58:32.116 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 311.7762 ms
+2025-06-25 11:58:32.131 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 324.7203 ms
+2025-06-25 11:58:41.164 +07:00 [INF] HTTP GET /movies/details/1240475 responded 200 in 853.8407 ms
+2025-06-25 11:58:41.193 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 13.2970 ms
+2025-06-25 11:58:41.212 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 29.5158 ms
+2025-06-25 11:58:41.275 +07:00 [INF] HTTP GET /subtitles/movies/en responded 400 in 68.7264 ms
+2025-06-25 11:58:41.275 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 400 in 70.6023 ms
+2025-06-25 11:58:41.290 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 7.8000 ms
+2025-06-25 11:58:41.293 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 10.8437 ms
+2025-06-25 11:58:41.623 +07:00 [INF] HTTP GET /movies/similar/1240475 responded 200 in 445.2801 ms
+2025-06-25 11:59:12.409 +07:00 [INF] HTTP GET /movies/genres responded 200 in 270.0716 ms
+2025-06-25 11:59:12.447 +07:00 [INF] HTTP GET /movies/popular responded 200 in 299.7204 ms
+2025-06-25 11:59:12.452 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 306.0226 ms
+2025-06-25 11:59:12.453 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 304.2857 ms
+2025-06-25 11:59:12.462 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 313.4781 ms
+2025-06-25 11:59:12.462 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.6163 ms
+2025-06-25 11:59:12.479 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 329.4568 ms
+2025-06-25 11:59:12.725 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 311.2923 ms
+2025-06-25 11:59:12.754 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 297.0068 ms
+2025-06-25 11:59:14.817 +07:00 [INF] HTTP GET /movies/details/870028 responded 200 in 684.0548 ms
+2025-06-25 11:59:14.834 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.5815 ms
+2025-06-25 11:59:14.835 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.3522 ms
+2025-06-25 11:59:14.847 +07:00 [INF] HTTP GET /subtitles/movies/en responded 400 in 0.5739 ms
+2025-06-25 11:59:14.847 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 400 in 0.6629 ms
+2025-06-25 11:59:14.856 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 1.9179 ms
+2025-06-25 11:59:14.856 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 2.4692 ms
+2025-06-25 11:59:15.202 +07:00 [INF] HTTP GET /movies/similar/870028 responded 200 in 369.5371 ms
+2025-06-25 11:59:31.597 +07:00 [INF] Starting up Medflix.API
+2025-06-25 11:59:35.351 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 1127.5044 ms
+2025-06-25 11:59:35.351 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 1127.4529 ms
+2025-06-25 11:59:35.350 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 1126.5162 ms
+2025-06-25 11:59:35.350 +07:00 [INF] HTTP GET /movies/genres responded 200 in 1124.0435 ms
+2025-06-25 11:59:35.350 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 1126.5873 ms
+2025-06-25 11:59:35.352 +07:00 [INF] HTTP GET /movies/popular responded 200 in 1127.9694 ms
+2025-06-25 11:59:35.377 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 6.2039 ms
+2025-06-25 11:59:35.691 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 327.5805 ms
+2025-06-25 11:59:35.700 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 336.9598 ms
+2025-06-25 11:59:49.963 +07:00 [INF] HTTP GET /movies/genres responded 200 in 305.2603 ms
+2025-06-25 11:59:49.974 +07:00 [INF] HTTP GET /movies/popular responded 200 in 306.7338 ms
+2025-06-25 11:59:49.983 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 314.5954 ms
+2025-06-25 11:59:49.987 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.8207 ms
+2025-06-25 11:59:49.990 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 322.4309 ms
+2025-06-25 11:59:49.990 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 322.3313 ms
+2025-06-25 11:59:49.994 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 326.8617 ms
+2025-06-25 11:59:50.281 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 306.0195 ms
+2025-06-25 11:59:50.304 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 323.0124 ms
+2025-06-25 11:59:52.599 +07:00 [INF] HTTP GET /movies/details/574475 responded 200 in 885.7060 ms
+2025-06-25 11:59:52.638 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 27.6745 ms
+2025-06-25 11:59:52.656 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 44.7671 ms
+2025-06-25 11:59:52.660 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 7.4485 ms
+2025-06-25 11:59:52.660 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 7.2258 ms
+2025-06-25 11:59:52.693 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 11.5269 ms
+2025-06-25 11:59:52.693 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 11.5409 ms
+2025-06-25 11:59:53.059 +07:00 [INF] HTTP GET /movies/similar/574475 responded 200 in 448.6323 ms
+2025-06-25 12:00:05.541 +07:00 [INF] HTTP GET /movies/genres responded 200 in 279.9570 ms
+2025-06-25 12:00:05.578 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 310.7878 ms
+2025-06-25 12:00:05.578 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 308.6031 ms
+2025-06-25 12:00:05.578 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 309.2361 ms
+2025-06-25 12:00:05.592 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.7421 ms
+2025-06-25 12:00:05.593 +07:00 [INF] HTTP GET /movies/popular responded 200 in 324.0589 ms
+2025-06-25 12:00:05.613 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 343.0196 ms
+2025-06-25 12:00:05.863 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 306.3976 ms
+2025-06-25 12:00:05.906 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 318.7750 ms
+2025-06-25 12:00:29.530 +07:00 [INF] HTTP GET /movies/details/1127110 responded 200 in 796.6786 ms
+2025-06-25 12:00:29.544 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 2.0835 ms
+2025-06-25 12:00:29.544 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 1.3931 ms
+2025-06-25 12:00:29.559 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 1.1974 ms
+2025-06-25 12:00:29.559 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.6498 ms
+2025-06-25 12:00:29.577 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 200 in 1.2179 ms
+2025-06-25 12:00:29.577 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 200 in 1.5743 ms
+2025-06-25 12:00:29.977 +07:00 [INF] HTTP GET /movies/similar/1127110 responded 200 in 435.8131 ms
+2025-06-25 12:25:15.732 +07:00 [INF] Starting up Medflix.API
+2025-06-25 12:25:27.033 +07:00 [ERR] An unhandled exception has occurred while executing the request.
+System.NotImplementedException: The method or operation is not implemented.
+   at Medflix.API.Services.Searchers.MovieSearcherTmdb.GetPopularDisneyPlusMoviesAsync() in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Services\Searchers\MovieSearcherTmdb.cs:line 187
+   at Medflix.API.Controllers.MoviesController.GetDisneyPlus() in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Controllers\MoviesController.cs:line 71
+   at lambda_method65(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware.<Invoke>g__AwaitMatcher|10_0(EndpointRoutingMiddleware middleware, HttpContext httpContext, Task`1 matcherTask)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+2025-06-25 12:25:27.033 +07:00 [ERR] An unhandled exception has occurred while executing the request.
+System.NotImplementedException: The method or operation is not implemented.
+   at Medflix.API.Services.Searchers.MovieSearcherTmdb.GetPopularNetflixMoviesAsync() in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Services\Searchers\MovieSearcherTmdb.cs:line 182
+   at Medflix.API.Controllers.MoviesController.GetNetflix() in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Controllers\MoviesController.cs:line 67
+   at lambda_method64(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+2025-06-25 12:25:27.033 +07:00 [ERR] An unhandled exception has occurred while executing the request.
+System.NotImplementedException: The method or operation is not implemented.
+   at Medflix.API.Services.Searchers.MovieSearcherTmdb.GetMoviesOfTodayAsync() in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Services\Searchers\MovieSearcherTmdb.cs:line 202
+   at Medflix.API.Controllers.MoviesController.GetToday() in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Controllers\MoviesController.cs:line 41
+   at lambda_method62(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Routing.EndpointRoutingMiddleware.<Invoke>g__AwaitMatcher|10_0(EndpointRoutingMiddleware middleware, HttpContext httpContext, Task`1 matcherTask)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+2025-06-25 12:25:27.298 +07:00 [ERR] HTTP GET /movies/mediasoftoday responded 500 in 496.5231 ms
+2025-06-25 12:25:27.298 +07:00 [ERR] HTTP GET /movies/netflix responded 500 in 493.6872 ms
+2025-06-25 12:25:27.298 +07:00 [ERR] HTTP GET /movies/disneyplus responded 500 in 496.7705 ms
+2025-06-25 12:25:27.360 +07:00 [ERR] An unhandled exception has occurred while executing the request.
+System.NotImplementedException: The method or operation is not implemented.
+   at Medflix.API.Services.Searchers.MovieSearcherTmdb.GetPopularAmazonPrimeMoviesAsync() in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Services\Searchers\MovieSearcherTmdb.cs:line 192
+   at Medflix.API.Controllers.MoviesController.GetAmazonPrime() in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Controllers\MoviesController.cs:line 75
+   at lambda_method101(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+2025-06-25 12:25:27.360 +07:00 [ERR] An unhandled exception has occurred while executing the request.
+System.NotImplementedException: The method or operation is not implemented.
+   at Medflix.API.Services.Searchers.MovieSearcherTmdb.GetPopularAppleTvMoviesAsync() in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Services\Searchers\MovieSearcherTmdb.cs:line 197
+   at Medflix.API.Controllers.MoviesController.GetAppleTV() in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Controllers\MoviesController.cs:line 79
+   at lambda_method100(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+2025-06-25 12:25:27.374 +07:00 [ERR] HTTP GET /movies/amazonprime responded 500 in 37.7021 ms
+2025-06-25 12:25:27.384 +07:00 [ERR] HTTP GET /movies/appletv responded 500 in 44.8404 ms
+2025-06-25 12:25:28.246 +07:00 [INF] HTTP GET /movies/genres responded 200 in 1447.4443 ms
+2025-06-25 12:25:28.254 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 1455.1920 ms
+2025-06-25 12:25:28.267 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 11.9564 ms
+2025-06-25 12:25:29.819 +07:00 [INF] HTTP GET /movies/popular responded 200 in 3019.6631 ms
+2025-06-25 12:25:34.213 +07:00 [INF] HTTP GET /movies/details/1442776 responded 200 in 792.7221 ms
+2025-06-25 12:25:34.250 +07:00 [ERR] An unhandled exception has occurred while executing the request.
+System.NotImplementedException: The method or operation is not implemented.
+   at Medflix.API.Services.Searchers.MovieSearcherTmdb.GetSimilarMoviesAsync(String id, Int32 page, Int32 pageSize) in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Services\Searchers\MovieSearcherTmdb.cs:line 167
+   at Medflix.API.Controllers.MoviesController.GetSimilar(String id, Int32 page, Int32 pageSize) in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Controllers\MoviesController.cs:line 64
+   at lambda_method132(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+2025-06-25 12:25:34.252 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 25.0682 ms
+2025-06-25 12:25:34.266 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 38.9809 ms
+2025-06-25 12:25:34.266 +07:00 [ERR] HTTP GET /movies/similar/1442776 responded 500 in 39.7280 ms
+2025-06-25 12:25:34.281 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 5.5493 ms
+2025-06-25 12:25:34.282 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 6.9148 ms
+2025-06-25 12:25:34.311 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 16.6005 ms
+2025-06-25 12:25:34.311 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 16.6006 ms
+2025-06-25 12:25:45.651 +07:00 [INF] HTTP GET /movies/details/1240475 responded 200 in 736.4967 ms
+2025-06-25 12:25:45.666 +07:00 [ERR] An unhandled exception has occurred while executing the request.
+System.NotImplementedException: The method or operation is not implemented.
+   at Medflix.API.Services.Searchers.MovieSearcherTmdb.GetSimilarMoviesAsync(String id, Int32 page, Int32 pageSize) in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Services\Searchers\MovieSearcherTmdb.cs:line 167
+   at Medflix.API.Controllers.MoviesController.GetSimilar(String id, Int32 page, Int32 pageSize) in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Controllers\MoviesController.cs:line 64
+   at lambda_method132(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+2025-06-25 12:25:45.667 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 1.1971 ms
+2025-06-25 12:25:45.667 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.5807 ms
+2025-06-25 12:25:45.682 +07:00 [ERR] HTTP GET /movies/similar/1240475 responded 500 in 17.1735 ms
+2025-06-25 12:25:45.693 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.6181 ms
+2025-06-25 12:25:45.693 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.6154 ms
+2025-06-25 12:25:45.702 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 1.4784 ms
+2025-06-25 12:25:45.703 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 1.9810 ms
+2025-06-25 12:25:48.561 +07:00 [INF] HTTP GET /movies/details/1240475 responded 200 in 601.0363 ms
+2025-06-25 12:25:48.577 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.6732 ms
+2025-06-25 12:25:48.577 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.5772 ms
+2025-06-25 12:25:48.578 +07:00 [ERR] An unhandled exception has occurred while executing the request.
+System.NotImplementedException: The method or operation is not implemented.
+   at Medflix.API.Services.Searchers.MovieSearcherTmdb.GetSimilarMoviesAsync(String id, Int32 page, Int32 pageSize) in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Services\Searchers\MovieSearcherTmdb.cs:line 167
+   at Medflix.API.Controllers.MoviesController.GetSimilar(String id, Int32 page, Int32 pageSize) in D:\LV\medflix\Backend\MedflixRebuild\Medflix.API\Controllers\MoviesController.cs:line 64
+   at lambda_method132(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+2025-06-25 12:25:48.594 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.6816 ms
+2025-06-25 12:25:48.594 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 1.0135 ms
+2025-06-25 12:25:48.608 +07:00 [ERR] HTTP GET /movies/similar/1240475 responded 500 in 31.9672 ms
+2025-06-25 12:25:48.621 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 0.7723 ms
+2025-06-25 12:25:48.621 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 0.6260 ms
+2025-06-25 14:06:28.704 +07:00 [INF] Starting up Medflix.API
+2025-06-25 14:07:54.638 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 3196.1388 ms
+2025-06-25 14:07:54.635 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 3192.7558 ms
+2025-06-25 14:07:54.635 +07:00 [INF] HTTP GET /movies/genres responded 200 in 3189.6373 ms
+2025-06-25 14:07:54.638 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 3196.0807 ms
+2025-06-25 14:07:54.638 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 3196.2598 ms
+2025-06-25 14:07:54.638 +07:00 [INF] HTTP GET /movies/popular responded 200 in 3196.2988 ms
+2025-06-25 14:07:54.680 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 12.4905 ms
+2025-06-25 14:07:54.882 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 221.5504 ms
+2025-06-25 14:07:54.886 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 227.7573 ms
+2025-06-25 14:08:09.771 +07:00 [INF] HTTP GET /movies/details/1127110 responded 200 in 619.6725 ms
+2025-06-25 14:08:09.795 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 11.0013 ms
+2025-06-25 14:08:09.806 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 22.3120 ms
+2025-06-25 14:08:09.812 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 5.2561 ms
+2025-06-25 14:08:09.812 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 5.9741 ms
+2025-06-25 14:08:09.854 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 32.0517 ms
+2025-06-25 14:08:09.854 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 32.0073 ms
+2025-06-25 14:08:10.087 +07:00 [INF] HTTP GET /movies/similar/1127110 responded 200 in 303.5819 ms
+2025-06-25 14:08:19.110 +07:00 [INF] HTTP GET /movies/details/1376434 responded 200 in 552.4527 ms
+2025-06-25 14:08:19.119 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.4477 ms
+2025-06-25 14:08:19.119 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 1.3093 ms
+2025-06-25 14:08:19.130 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.7914 ms
+2025-06-25 14:08:19.130 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.9007 ms
+2025-06-25 14:08:19.154 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 2.7052 ms
+2025-06-25 14:08:19.154 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 2.7205 ms
+2025-06-25 14:08:19.407 +07:00 [INF] HTTP GET /movies/similar/1376434 responded 200 in 289.7844 ms
+2025-06-25 14:08:25.658 +07:00 [INF] HTTP GET /movies/details/1181039 responded 200 in 569.1032 ms
+2025-06-25 14:08:25.668 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.3826 ms
+2025-06-25 14:08:25.668 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.3326 ms
+2025-06-25 14:08:25.681 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.6913 ms
+2025-06-25 14:08:25.681 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 1.0582 ms
+2025-06-25 14:08:25.695 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 1.6064 ms
+2025-06-25 14:08:25.695 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 1.6694 ms
+2025-06-25 14:08:25.958 +07:00 [INF] HTTP GET /movies/similar/1181039 responded 200 in 289.8015 ms
+2025-06-25 15:09:04.157 +07:00 [INF] Starting up Medflix.API
+2025-06-25 15:09:24.302 +07:00 [INF] HTTP GET /movies/popular responded 200 in 963.3475 ms
+2025-06-25 15:09:24.302 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 962.6215 ms
+2025-06-25 15:09:24.302 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 963.1003 ms
+2025-06-25 15:09:24.302 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 963.1264 ms
+2025-06-25 15:09:24.303 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 962.6631 ms
+2025-06-25 15:09:24.303 +07:00 [INF] HTTP GET /movies/genres responded 200 in 962.4380 ms
+2025-06-25 15:09:24.333 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 5.4675 ms
+2025-06-25 15:09:24.518 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 202.0862 ms
+2025-06-25 15:09:24.518 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 203.9550 ms
+2025-06-25 15:09:27.603 +07:00 [INF] HTTP GET /movies/details/1181039 responded 200 in 530.9018 ms
+2025-06-25 15:09:27.621 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 3.7278 ms
+2025-06-25 15:09:27.631 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 3.4395 ms
+2025-06-25 15:09:27.631 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.8930 ms
+2025-06-25 15:09:27.633 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 11.6721 ms
+2025-06-25 15:09:27.655 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 16.0592 ms
+2025-06-25 15:09:27.655 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 16.2856 ms
+2025-06-25 15:09:27.896 +07:00 [INF] HTTP GET /movies/similar/1181039 responded 200 in 278.9504 ms
+2025-06-25 15:09:39.289 +07:00 [INF] HTTP GET /movies/genres responded 200 in 177.7412 ms
+2025-06-25 15:09:39.312 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 194.5196 ms
+2025-06-25 15:09:39.312 +07:00 [INF] HTTP GET /movies/popular responded 200 in 195.7640 ms
+2025-06-25 15:09:39.312 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 194.9858 ms
+2025-06-25 15:09:39.313 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 195.6409 ms
+2025-06-25 15:09:39.321 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 205.6041 ms
+2025-06-25 15:09:39.324 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.6178 ms
+2025-06-25 15:09:39.488 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 194.7149 ms
+2025-06-25 15:09:39.514 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 196.0609 ms
+2025-06-25 15:09:41.687 +07:00 [INF] HTTP GET /movies/details/1239193 responded 200 in 584.8784 ms
+2025-06-25 15:09:41.697 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.3825 ms
+2025-06-25 15:09:41.697 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.3219 ms
+2025-06-25 15:09:41.710 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.5365 ms
+2025-06-25 15:09:41.710 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.4616 ms
+2025-06-25 15:09:41.723 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 1.8241 ms
+2025-06-25 15:09:41.723 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 1.7638 ms
+2025-06-25 15:09:41.991 +07:00 [INF] HTTP GET /movies/similar/1239193 responded 200 in 293.8371 ms
+2025-06-25 15:16:26.649 +07:00 [INF] HTTP GET /movies/details/605722 responded 200 in 2158.6460 ms
+2025-06-25 15:16:26.665 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.4791 ms
+2025-06-25 15:16:26.665 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.4954 ms
+2025-06-25 15:16:26.674 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.5668 ms
+2025-06-25 15:16:26.675 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.2847 ms
+2025-06-25 15:16:26.689 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 0.5158 ms
+2025-06-25 15:16:26.689 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 0.5194 ms
+2025-06-25 15:16:26.958 +07:00 [INF] HTTP GET /movies/similar/605722 responded 200 in 295.2882 ms
+2025-06-25 15:17:06.356 +07:00 [INF] HTTP OPTIONS /movies/bookmarks responded 204 in 10.2965 ms
+2025-06-25 15:17:06.386 +07:00 [INF] HTTP PUT /movies/bookmarks responded 200 in 24.4481 ms
+2025-06-25 15:17:07.255 +07:00 [INF] HTTP OPTIONS /movies/bookmarks responded 204 in 0.0967 ms
+2025-06-25 15:17:07.267 +07:00 [INF] HTTP DELETE /movies/bookmarks responded 200 in 5.1708 ms
+2025-06-25 15:17:09.399 +07:00 [INF] HTTP PUT /movies/bookmarks responded 200 in 1.0170 ms
+2025-06-25 15:17:10.252 +07:00 [INF] HTTP DELETE /movies/bookmarks responded 200 in 1.3643 ms
+2025-06-25 15:20:50.991 +07:00 [INF] HTTP GET /movies/genres responded 200 in 626.5499 ms
+2025-06-25 15:20:51.001 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.3370 ms
+2025-06-25 15:20:51.224 +07:00 [INF] HTTP GET /movies/details/605722 responded 200 in 854.4466 ms
+2025-06-25 15:20:51.295 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.2933 ms
+2025-06-25 15:20:51.298 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.2430 ms
+2025-06-25 15:20:51.305 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 1.8155 ms
+2025-06-25 15:20:51.305 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.2348 ms
+2025-06-25 15:20:51.333 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 0.4983 ms
+2025-06-25 15:20:51.333 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 0.6033 ms
+2025-06-25 15:20:51.526 +07:00 [INF] HTTP GET /movies/similar/605722 responded 200 in 228.7585 ms
+2025-06-25 15:22:51.646 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 705.1554 ms
+2025-06-25 15:22:51.646 +07:00 [INF] HTTP GET /movies/genres responded 200 in 726.7175 ms
+2025-06-25 15:22:51.646 +07:00 [INF] HTTP GET /movies/popular responded 200 in 712.7883 ms
+2025-06-25 15:22:51.646 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 704.4193 ms
+2025-06-25 15:22:51.646 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 711.5490 ms
+2025-06-25 15:22:51.653 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 719.8841 ms
+2025-06-25 15:22:51.666 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.2431 ms
+2025-06-25 15:22:51.950 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 295.4229 ms
+2025-06-25 15:22:51.950 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 289.2103 ms
+2025-06-25 15:27:13.133 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 924.9899 ms
+2025-06-25 15:27:13.140 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 866.0755 ms
+2025-06-25 15:27:13.154 +07:00 [INF] HTTP GET /movies/genres responded 200 in 960.8892 ms
+2025-06-25 15:27:13.156 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 885.5426 ms
+2025-06-25 15:27:13.161 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 889.0783 ms
+2025-06-25 15:27:13.177 +07:00 [INF] HTTP GET /movies/popular responded 200 in 901.1110 ms
+2025-06-25 15:27:13.221 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.5209 ms
+2025-06-25 15:27:13.362 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 200.2313 ms
+2025-06-25 15:27:13.414 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 228.2298 ms
+2025-06-25 15:46:42.134 +07:00 [INF] HTTP GET /movies/genres responded 200 in 774.1304 ms
+2025-06-25 15:46:42.153 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 1.0190 ms
+2025-06-25 15:46:50.574 +07:00 [INF] HTTP GET /movies/genres responded 200 in 234.1816 ms
+2025-06-25 15:46:50.583 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.2552 ms
+2025-06-25 15:50:37.614 +07:00 [INF] HTTP GET /movies/popular responded 200 in 1241.6539 ms
+2025-06-25 15:50:37.668 +07:00 [INF] HTTP GET /movies/genres responded 200 in 1314.2907 ms
+2025-06-25 15:50:37.669 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 1308.0110 ms
+2025-06-25 15:50:37.676 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 1279.2103 ms
+2025-06-25 15:50:37.682 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 1286.5289 ms
+2025-06-25 15:50:37.795 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 1402.5311 ms
+2025-06-25 15:50:37.909 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 2.0439 ms
+2025-06-25 15:50:38.364 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 472.9731 ms
+2025-06-25 15:50:38.365 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 466.9507 ms
+2025-06-25 15:50:42.681 +07:00 [INF] HTTP GET /movies/details/1311844 responded 200 in 546.6041 ms
+2025-06-25 15:50:42.717 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.6642 ms
+2025-06-25 15:50:42.717 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.9710 ms
+2025-06-25 15:50:42.785 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.7375 ms
+2025-06-25 15:50:42.785 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.1937 ms
+2025-06-25 15:50:42.807 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 2.3060 ms
+2025-06-25 15:50:42.808 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 2.6680 ms
+2025-06-25 15:50:43.001 +07:00 [INF] HTTP GET /movies/similar/1311844 responded 200 in 285.9711 ms
+2025-06-25 15:50:54.628 +07:00 [INF] HTTP GET /movies/details/1013446 responded 200 in 614.5377 ms
+2025-06-25 15:50:54.658 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.3583 ms
+2025-06-25 15:50:54.658 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.3727 ms
+2025-06-25 15:50:54.676 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.3835 ms
+2025-06-25 15:50:54.676 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.5627 ms
+2025-06-25 15:50:54.708 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 0.6876 ms
+2025-06-25 15:50:54.709 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 2.3805 ms
+2025-06-25 15:50:54.929 +07:00 [INF] HTTP GET /movies/similar/1013446 responded 200 in 271.0343 ms
+2025-06-25 15:50:57.638 +07:00 [INF] HTTP GET /movies/details/1442776 responded 200 in 546.1209 ms
+2025-06-25 15:50:57.646 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.1523 ms
+2025-06-25 15:50:57.646 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.1791 ms
+2025-06-25 15:50:57.654 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.2807 ms
+2025-06-25 15:50:57.654 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.2806 ms
+2025-06-25 15:50:57.664 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 0.2923 ms
+2025-06-25 15:50:57.664 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 0.5323 ms
+2025-06-25 15:50:57.934 +07:00 [INF] HTTP GET /movies/similar/1442776 responded 200 in 288.6302 ms
+2025-06-25 15:51:16.687 +07:00 [INF] Starting up Medflix.API
+2025-06-25 15:51:29.260 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 1398.1430 ms
+2025-06-25 15:51:29.262 +07:00 [INF] HTTP GET /movies/popular responded 200 in 1400.7020 ms
+2025-06-25 15:51:29.260 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 1397.9412 ms
+2025-06-25 15:51:29.261 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 1399.9422 ms
+2025-06-25 15:51:29.261 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 1399.9254 ms
+2025-06-25 15:51:29.260 +07:00 [INF] HTTP GET /movies/genres responded 200 in 1394.9511 ms
+2025-06-25 15:51:29.340 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 17.3636 ms
+2025-06-25 15:51:29.523 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 234.3721 ms
+2025-06-25 15:51:29.530 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 241.8428 ms
+2025-06-25 15:51:31.770 +07:00 [INF] HTTP GET /movies/details/870028 responded 200 in 623.8292 ms
+2025-06-25 15:51:31.799 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 11.1818 ms
+2025-06-25 15:51:31.810 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 22.1862 ms
+2025-06-25 15:51:31.821 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 6.0020 ms
+2025-06-25 15:51:31.821 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 5.9077 ms
+2025-06-25 15:51:31.891 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 52.6471 ms
+2025-06-25 15:51:31.891 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 52.6586 ms
+2025-06-25 15:51:32.109 +07:00 [INF] HTTP GET /movies/similar/870028 responded 200 in 321.0740 ms
+2025-06-25 15:51:37.201 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 15.1296 ms
+2025-06-25 15:51:37.294 +07:00 [INF] HTTP GET /favicon.ico responded 404 in 3.4275 ms
+2025-06-25 15:52:04.123 +07:00 [INF] HTTP GET /movies/details/1239193 responded 200 in 583.0881 ms
+2025-06-25 15:52:04.133 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.8676 ms
+2025-06-25 15:52:04.134 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.6023 ms
+2025-06-25 15:52:04.142 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.7782 ms
+2025-06-25 15:52:04.142 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.8607 ms
+2025-06-25 15:52:04.155 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 0.7473 ms
+2025-06-25 15:52:04.155 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 0.7153 ms
+2025-06-25 15:52:04.368 +07:00 [INF] HTTP GET /movies/similar/1239193 responded 200 in 235.1205 ms
+2025-06-25 15:52:05.582 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.5090 ms
+2025-06-25 15:57:32.019 +07:00 [INF] HTTP GET /movies/details/1419050 responded 200 in 2022.6575 ms
+2025-06-25 15:57:32.037 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 1.0338 ms
+2025-06-25 15:57:32.040 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.9780 ms
+2025-06-25 15:57:32.061 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 1.3361 ms
+2025-06-25 15:57:32.062 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 2.2949 ms
+2025-06-25 15:57:32.080 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 0.9185 ms
+2025-06-25 15:57:32.080 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 0.6502 ms
+2025-06-25 15:57:32.931 +07:00 [INF] HTTP GET /movies/similar/1419050 responded 200 in 896.8460 ms
+2025-06-25 15:57:35.918 +07:00 [INF] HTTP GET /movies/details/870028 responded 200 in 1147.9048 ms
+2025-06-25 15:57:35.928 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.4895 ms
+2025-06-25 15:57:35.929 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.5926 ms
+2025-06-25 15:57:35.945 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 1.1625 ms
+2025-06-25 15:57:35.945 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 1.2384 ms
+2025-06-25 15:57:35.960 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 0.7117 ms
+2025-06-25 15:57:35.960 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 0.7971 ms
+2025-06-25 15:57:36.187 +07:00 [INF] HTTP GET /movies/similar/870028 responded 200 in 259.9445 ms
+2025-06-25 15:58:10.556 +07:00 [INF] HTTP GET /movies/details/870028 responded 200 in 1225.0265 ms
+2025-06-25 15:58:10.571 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.6414 ms
+2025-06-25 15:58:10.586 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.5780 ms
+2025-06-25 15:58:10.594 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.5850 ms
+2025-06-25 15:58:10.595 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.4791 ms
+2025-06-25 15:58:10.606 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 0.6579 ms
+2025-06-25 15:58:10.606 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 0.5981 ms
+2025-06-25 15:58:10.776 +07:00 [INF] HTTP GET /movies/similar/870028 responded 200 in 202.2493 ms
+2025-06-25 20:07:18.271 +07:00 [INF] Starting up Medflix.API
+2025-06-25 20:08:50.294 +07:00 [INF] HTTP GET /movies/genres responded 200 in 3858.1432 ms
+2025-06-25 20:08:50.294 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 3860.7959 ms
+2025-06-25 20:08:50.294 +07:00 [INF] HTTP GET /movies/popular responded 200 in 3861.4240 ms
+2025-06-25 20:08:50.294 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 3860.8111 ms
+2025-06-25 20:08:50.294 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 3859.3223 ms
+2025-06-25 20:08:50.294 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 3859.3359 ms
+2025-06-25 20:08:50.338 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 18.8363 ms
+2025-06-25 20:08:50.647 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 332.4854 ms
+2025-06-25 20:08:50.672 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 357.2798 ms
+2025-06-25 20:08:53.426 +07:00 [INF] HTTP GET /movies/details/1087891 responded 200 in 901.2535 ms
+2025-06-25 20:08:53.450 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 12.0283 ms
+2025-06-25 20:08:53.462 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 4.8576 ms
+2025-06-25 20:08:53.462 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 4.8574 ms
+2025-06-25 20:08:53.464 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 23.9607 ms
+2025-06-25 20:08:53.510 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 40.1445 ms
+2025-06-25 20:08:53.510 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 39.9385 ms
+2025-06-25 20:08:53.894 +07:00 [INF] HTTP GET /movies/similar/1087891 responded 200 in 456.9808 ms
+2025-06-25 20:10:01.027 +07:00 [INF] HTTP GET /movies/details/1087891 responded 200 in 683.3682 ms
+2025-06-25 20:10:01.044 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.8156 ms
+2025-06-25 20:10:01.047 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.9482 ms
+2025-06-25 20:10:01.059 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.6663 ms
+2025-06-25 20:10:01.062 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 1.1112 ms
+2025-06-25 20:10:01.083 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 1.9312 ms
+2025-06-25 20:10:01.083 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 2.3290 ms
+2025-06-25 20:10:01.416 +07:00 [INF] HTTP GET /movies/similar/1087891 responded 200 in 370.5865 ms
+2025-06-25 20:10:05.635 +07:00 [INF] HTTP GET /movies/details/552524 responded 200 in 917.3485 ms
+2025-06-25 20:10:05.643 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.3751 ms
+2025-06-25 20:10:05.644 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.8786 ms
+2025-06-25 20:10:05.652 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.5011 ms
+2025-06-25 20:10:05.653 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.3525 ms
+2025-06-25 20:10:05.662 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 0.6795 ms
+2025-06-25 20:10:05.662 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 0.7799 ms
+2025-06-25 20:10:06.100 +07:00 [INF] HTTP GET /movies/similar/552524 responded 200 in 457.3945 ms
+2025-06-25 20:10:26.229 +07:00 [INF] HTTP GET /movies/genres responded 200 in 283.0101 ms
+2025-06-25 20:10:26.570 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 614.5511 ms
+2025-06-25 20:10:26.885 +07:00 [INF] HTTP GET /movies/popular responded 200 in 927.3368 ms
+2025-06-25 20:10:26.889 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.4996 ms
+2025-06-25 20:10:26.894 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 936.1586 ms
+2025-06-25 20:10:26.903 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 943.2681 ms
+2025-06-25 20:10:26.904 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 943.9070 ms
+2025-06-25 20:10:26.910 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 675.3730 ms
+2025-06-25 20:10:26.918 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 342.1052 ms
+2025-06-25 20:10:28.690 +07:00 [INF] HTTP GET /movies/details/574475 responded 200 in 850.1710 ms
+2025-06-25 20:10:28.706 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 1.2340 ms
+2025-06-25 20:10:28.706 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 1.2516 ms
+2025-06-25 20:10:28.738 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.6339 ms
+2025-06-25 20:10:28.739 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 1.2557 ms
+2025-06-25 20:10:28.756 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 0.6694 ms
+2025-06-25 20:10:28.756 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 0.6621 ms
+2025-06-25 20:10:29.139 +07:00 [INF] HTTP GET /movies/similar/574475 responded 200 in 433.1446 ms
+2025-06-25 20:15:27.188 +07:00 [INF] HTTP GET /movies/details/574475 responded 200 in 1256.5368 ms
+2025-06-25 20:15:27.198 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.2473 ms
+2025-06-25 20:15:27.198 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.3127 ms
+2025-06-25 20:15:27.214 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.3169 ms
+2025-06-25 20:15:27.214 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.3792 ms
+2025-06-25 20:15:27.223 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 0.4013 ms
+2025-06-25 20:15:27.223 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 0.4085 ms
+2025-06-25 20:15:27.522 +07:00 [INF] HTTP GET /movies/similar/574475 responded 200 in 324.8956 ms
+2025-06-25 21:05:29.038 +07:00 [INF] Starting up Medflix.API
+2025-06-25 21:05:46.875 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 1581.2452 ms
+2025-06-25 21:05:46.875 +07:00 [INF] HTTP GET /movies/popular responded 200 in 1578.4054 ms
+2025-06-25 21:05:46.875 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 1578.5771 ms
+2025-06-25 21:05:46.875 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 1578.5917 ms
+2025-06-25 21:05:46.875 +07:00 [INF] HTTP GET /movies/genres responded 200 in 1596.9410 ms
+2025-06-25 21:05:46.875 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 1578.5026 ms
+2025-06-25 21:05:46.920 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 11.7236 ms
+2025-06-25 21:05:47.236 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 340.4374 ms
+2025-06-25 21:05:47.236 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 340.7219 ms
+2025-06-25 21:05:51.132 +07:00 [INF] HTTP GET /movies/details/605722 responded 200 in 964.7862 ms
+2025-06-25 21:05:51.152 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 11.0637 ms
+2025-06-25 21:05:51.174 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 15.3250 ms
+2025-06-25 21:05:51.175 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.7299 ms
+2025-06-25 21:05:51.201 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 26.7644 ms
+2025-06-25 21:05:51.217 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 49.3199 ms
+2025-06-25 21:05:51.217 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 53.2212 ms
+2025-06-25 21:05:51.666 +07:00 [INF] HTTP GET /movies/similar/605722 responded 200 in 494.0954 ms
+2025-06-25 21:06:00.432 +07:00 [INF] HTTP GET /movies/details/1087192 responded 200 in 915.4170 ms
+2025-06-25 21:06:00.446 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.8471 ms
+2025-06-25 21:06:00.923 +07:00 [INF] HTTP GET /movies/similar/1087192 responded 200 in 479.0993 ms
+2025-06-25 21:06:00.938 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.7424 ms
+2025-06-25 21:06:00.947 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.7226 ms
+2025-06-25 21:06:00.947 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.6615 ms
+2025-06-25 21:06:00.963 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 2.9726 ms
+2025-06-25 21:06:00.963 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 2.9500 ms
+2025-06-25 21:06:09.833 +07:00 [INF] HTTP GET /movies/details/1087192 responded 200 in 638.3379 ms
+2025-06-25 21:06:09.841 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.5914 ms
+2025-06-25 21:06:09.842 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.2780 ms
+2025-06-25 21:06:09.850 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.6690 ms
+2025-06-25 21:06:09.850 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.6846 ms
+2025-06-25 21:06:09.861 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 0.6174 ms
+2025-06-25 21:06:09.861 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 0.6093 ms
+2025-06-25 21:06:10.217 +07:00 [INF] HTTP GET /movies/similar/1087192 responded 200 in 376.6977 ms
+2025-06-25 21:06:17.523 +07:00 [INF] HTTP GET /movies/genres responded 200 in 293.1541 ms
+2025-06-25 21:06:17.572 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 330.9568 ms
+2025-06-25 21:06:17.590 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 348.2402 ms
+2025-06-25 21:06:17.600 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 0.7304 ms
+2025-06-25 21:06:17.862 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 328.2569 ms
+2025-06-25 21:06:17.869 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 626.5276 ms
+2025-06-25 21:06:17.895 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 312.1716 ms
+2025-06-25 21:06:17.936 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 694.2201 ms
+2025-06-25 21:06:18.140 +07:00 [INF] HTTP GET /movies/popular responded 200 in 898.2819 ms
+2025-06-25 21:06:22.536 +07:00 [INF] HTTP GET /movies/details/1442776 responded 200 in 908.5565 ms
+2025-06-25 21:06:22.554 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.3415 ms
+2025-06-25 21:06:22.554 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.4263 ms
+2025-06-25 21:06:22.573 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.6006 ms
+2025-06-25 21:06:22.573 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.6228 ms
+2025-06-25 21:06:22.593 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 0.9230 ms
+2025-06-25 21:06:22.593 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 0.5754 ms
+2025-06-25 21:06:23.045 +07:00 [INF] HTTP GET /movies/similar/1442776 responded 200 in 491.6576 ms
+2025-06-25 21:06:40.686 +07:00 [INF] HTTP GET /movies/details/605722 responded 200 in 551.0825 ms
+2025-06-25 21:06:40.701 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.4780 ms
+2025-06-25 21:06:40.702 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.6290 ms
+2025-06-25 21:06:40.711 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.3592 ms
+2025-06-25 21:06:40.711 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.2541 ms
+2025-06-25 21:06:40.726 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 0.4024 ms
+2025-06-25 21:06:40.726 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 0.2932 ms
+2025-06-25 21:06:41.021 +07:00 [INF] HTTP GET /movies/similar/605722 responded 200 in 319.7310 ms
+2025-06-25 21:07:34.984 +07:00 [INF] HTTP GET /movies/details/552524 responded 200 in 730.9098 ms
+2025-06-25 21:07:34.997 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 0.4525 ms
+2025-06-25 21:07:34.997 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 0.3755 ms
+2025-06-25 21:07:35.015 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 0.5151 ms
+2025-06-25 21:07:35.015 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 0.6249 ms
+2025-06-25 21:07:35.032 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 0.4012 ms
+2025-06-25 21:07:35.032 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 0.5211 ms
+2025-06-25 21:07:35.396 +07:00 [INF] HTTP GET /movies/similar/552524 responded 200 in 399.4304 ms
+2025-06-25 21:20:09.463 +07:00 [INF] Starting up Medflix.API
+2025-06-25 21:20:24.288 +07:00 [INF] HTTP GET /movies/mediasoftoday responded 200 in 1372.8304 ms
+2025-06-25 21:20:24.288 +07:00 [INF] HTTP GET /movies/netflix responded 200 in 1372.8310 ms
+2025-06-25 21:20:24.288 +07:00 [INF] HTTP GET /movies/recommandations responded 200 in 1372.8650 ms
+2025-06-25 21:20:24.288 +07:00 [INF] HTTP GET /movies/disneyplus responded 200 in 1372.8220 ms
+2025-06-25 21:20:24.441 +07:00 [INF] HTTP GET /movies/genres responded 200 in 1528.2980 ms
+2025-06-25 21:20:24.470 +07:00 [INF] HTTP GET /movies/platforms responded 200 in 17.3101 ms
+2025-06-25 21:20:24.500 +07:00 [INF] HTTP GET /movies/popular responded 200 in 1586.8795 ms
+2025-06-25 21:20:24.652 +07:00 [INF] HTTP GET /movies/appletv responded 200 in 350.6615 ms
+2025-06-25 21:20:24.658 +07:00 [INF] HTTP GET /movies/amazonprime responded 200 in 356.9163 ms
+2025-06-25 21:20:26.975 +07:00 [INF] HTTP GET /movies/details/1152619 responded 200 in 979.3754 ms
+2025-06-25 21:20:26.999 +07:00 [INF] HTTP GET /movies/watchedmedia responded 200 in 11.9392 ms
+2025-06-25 21:20:27.009 +07:00 [INF] HTTP GET /movies/bookmarks/exists responded 200 in 23.2932 ms
+2025-06-25 21:20:27.013 +07:00 [INF] HTTP GET /subtitles/movies/fr responded 200 in 4.1603 ms
+2025-06-25 21:20:27.013 +07:00 [INF] HTTP GET /subtitles/movies/en responded 200 in 4.4029 ms
+2025-06-25 21:20:27.059 +07:00 [INF] HTTP GET /mediasource/movies/vo responded 400 in 37.5984 ms
+2025-06-25 21:20:27.059 +07:00 [INF] HTTP GET /mediasource/movies/vf responded 400 in 37.5981 ms
+2025-06-25 21:20:27.482 +07:00 [INF] HTTP GET /movies/similar/1152619 responded 200 in 496.1668 ms
