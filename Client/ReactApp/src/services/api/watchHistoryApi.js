@@ -1,23 +1,17 @@
-// src/services/api/watchHistoryApi.js
-import AppMode from '../appMode';
 import { httpGet, httpPost } from '../HttpRequestService';
 
-// Lưu ý không thêm '/api' vào path
+// gọi đúng endpoint BE: GET /api/watchhistory
 const BASE = '/watchhistory';
 
-// Lấy danh sách đã xem (movies hoặc series)
+/** Lấy toàn bộ lịch sử xem */
 export async function getWatchedMedias() {
-  const prefix = AppMode.getActiveMode().urlKey; // "movies" | "series"
-  return httpGet(`${prefix}/watchedmedia`);
+  return httpGet(BASE);
 }
-
-// Lấy episodes đã xem của series
 export async function getWatchedEpisodes(mediaId, seasonNumber) {
-  const prefix = AppMode.getActiveMode().urlKey;
-  return httpGet(`${prefix}/watchedmedia/${mediaId}/${seasonNumber}`);
+  return httpGet(`${BASE}/${mediaId}/${seasonNumber}`);
 }
 
-// Lấy lần cuối cùng xem (404 → null)
+
 export async function getLastWatchedMediaInfo(mediaId) {
   try {
     return await httpGet(`${BASE}/last/${mediaId}`);
@@ -27,7 +21,7 @@ export async function getLastWatchedMediaInfo(mediaId) {
   }
 }
 
-// Lưu lịch sử xem
-export async function saveLastWatchedMediaInfo(payload) {
-  return httpPost(BASE, payload);
-}
+ // Lưu lịch sử xem
+ export async function saveLastWatchedMediaInfo(payload) {
+   return httpPost(BASE, payload);
+ }

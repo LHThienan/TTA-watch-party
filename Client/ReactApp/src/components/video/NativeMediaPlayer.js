@@ -16,53 +16,54 @@ export default function NativeMediaPlayer({
 }) {
   const videoRef = useRef(null);
 
+  // 1) Khi modal show hoặc restart/currentTime thay đổi → set time + play
   useEffect(() => {
     if (!visible) return;
     const vid = videoRef.current;
-
-   // Ghi ngay play lần đầu vào lịch sử
-   const handlePlay = () => {
-     onPause?.(0, vid.duration); // tạm gửi current=0 để tạo record
-   };
-   vid.addEventListener('play', handlePlay);
-
     vid.currentTime = shouldRestart ? 0 : currentTime;
     vid.play().catch(console.error);
+  }, [visible, shouldRestart, currentTime]);
 
-    const handlePause = () => onPause?.(vid.currentTime, vid.duration);
-   const handleEnded = () => onEnded?.(vid.currentTime, vid.duration);
-
+  // 2) Đăng ký chỉ khi visible
+  useEffect(() => {
+    if (!visible) return;
+    const vid = videoRef.current;
+    function handlePause(e) {
+      if (e.isTrusted) {
+        const dur = vid.duration || 0;
+        onPause?.(vid.currentTime, dur);
+      }
+    }
+    function handleEnded() {
+      const dur = vid.duration || 0;
+      onEnded?.(vid.currentTime, dur);
+    }
     vid.addEventListener('pause', handlePause);
     vid.addEventListener('ended', handleEnded);
-
     return () => {
-      vid.pause();
       vid.removeEventListener('pause', handlePause);
       vid.removeEventListener('ended', handleEnded);
-     vid.removeEventListener('play', handlePlay);
     };
-  }, [visible, shouldRestart, currentTime, onPause, onEnded]);
+  }, [visible, onPause, onEnded]);
 
   if (!visible) return null;
 
   return (
     <ModalWindow
       visible={visible}
-     onCloseClick={() => {
-       // Khi đóng modal, pause luôn video trước rồi mới hide
-       videoRef.current?.pause();
-       onCloseClick();
-     }}
+      onCloseClick={() => {
+        videoRef.current?.pause();
+        onCloseClick();
+      }}
       content={
         <div className="native-media-player-container">
-         <button
-           className="nmp-close-btn"
-           onClick={() => {
-             videoRef.current?.pause();
-             onCloseClick();
-           }}
-         >×</button>
-
+          <button
+            className="nmp-close-btn"
+            onClick={() => {
+              videoRef.current?.pause();
+              onCloseClick();
+            }}
+          >×</button>
           <video ref={videoRef} controls className="nmp-video">
             {mediaSources.length > 0
               ? mediaSources.map((src, i) => (

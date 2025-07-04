@@ -1,42 +1,37 @@
-
-import MediasVerticalList from "../components/media/list/MediasVerticalList";
-import React, { useEffect, useState, useReducer } from 'react';
-import AppMode from "../services/appMode.js";
-import * as watchHistoryApi from "../services/api/watchHistoryApi";
+// src/pages/WatchedMediasPage.js
+import React, { useEffect, useState } from 'react';
+import MediasVerticalList from '../components/media/list/MediasVerticalList';
+import * as watchHistoryApi from '../services/api/watchHistoryApi';
+import { mediasInfoApi } from '../services/api';
 
 export default function WatchedMediasPage({ onMediaClick }) {
-    const [watchedMedias, setWatchedMedias] = useState([]);
-    const [loadingVisible, setLoadingVisible] = useState(true);
+  const [entries, setEntries] = useState([]);   // array of media details + progress
+  const [loading, setLoading] = useState(true);
 
-    const titleReducer = (state, mediasLength) => {
-        const mediaType = AppMode.getActiveMode().label;
-        if (mediasLength > 0)
-            return `${mediaType} watch history`;
-        else
-            return `No ${mediaType.toLowerCase()} wacthed yet`;
-    };
-    const [title, titleDispatch] = useReducer(titleReducer, '');
+  useEffect(() => {
+    (async () => {
+      const history = await watchHistoryApi.getWatchedMedias() || [];
+      const withDetails = await Promise.all(
+        history.map(async h => {
+          const det = await mediasInfoApi.getMediaDetails(h.mediaId);
+          det.progress = h.totalDuration
+            ? (h.currentTime / h.totalDuration) * 100
+            : 0;
+          return det;
+        })
+      );
+      setEntries(withDetails);
+      setLoading(false);
+    })();
+  }, []);
 
-    useEffect(() => {
-        const loadWatchList = async () => {
-            const watchedMedias = await watchHistoryApi.getWatchedMedias();
-            setLoadingVisible(false);
-            if (watchedMedias?.length > 0) {
-                watchedMedias.forEach(watchedMedia => {
-                    watchedMedia.media.progress = (watchedMedia.currentTime / watchedMedia.totalDuration) * 100;
-                });
-                setWatchedMedias(watchedMedias);
-            }
-            titleDispatch(watchedMedias?.length);
-        };
-        loadWatchList();
-    }, []);
-
-    return (
-        <MediasVerticalList
-            title={title}
-            loadingProgressVisible={loadingVisible}
-            medias={watchedMedias.map(watchedMedias => watchedMedias.media)}
-            onMediaClick={(media) => onMediaClick(media)} />
-    )
+  return (
+    <MediasVerticalList
+      title={entries.length > 0 ? 'Watch History' : 'No watched yet'}
+      loadingProgressVisible={loading}
+      medias={entries}
+      // mỗi phần tử `m` tại đây là object Det (có .id), ta lấy id rồi đẩy lên layout
+      onMediaClick={m => onMediaClick(m.id)}
+    />
+  );
 }

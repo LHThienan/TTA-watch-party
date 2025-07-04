@@ -265,8 +265,8 @@ export default function MediaFullPresentation({
         videoSource={
           isSeries && progression.videoSource
             ? progression.videoSource
-            : "/sample.mp4"
-        }
+            : sampleVideo
+         }
         episodeNumber={selectedEp.current.episodeNumber}
         seasonNumber={selectedEp.current.seasonNumber}
         // mediaSources phải là mảng object với field `filePath` hoặc `url`
@@ -279,7 +279,7 @@ export default function MediaFullPresentation({
             : [
                 {
                   quality: "SD",
-                  url: "/sample.mp4",
+                  url: sampleVideo,
                 },
               ]
         }
@@ -295,7 +295,17 @@ export default function MediaFullPresentation({
             TotalDuration: duration,
             VideoSource: isSeries ? progression.videoSource : "/sample.mp4",
           });
-          setProgression({ /* ... */ });
+          // Cập nhật progression ngay lập tức
+          setProgression({
+            progression: time / duration,
+            remainingTime: duration - time,
+            currentTime: time,
+            videoSource: isSeries && progression.videoSource
+              ? progression.videoSource
+              : sampleVideo,
+          });
+          // Phát event để WatchedMediasPage reload
+          window.dispatchEvent(new Event('watchHistoryUpdated'));
         }}
          onEnded={async (time, duration) => {
           await watchHistoryApi.saveLastWatchedMediaInfo({
@@ -304,8 +314,11 @@ export default function MediaFullPresentation({
             EpisodeNumber: isSeries ? selectedEp.current.episodeNumber : 0,
             CurrentTime: time,
             TotalDuration: duration,
-            VideoSource: isSeries ? progression.videoSource : "/sample.mp4",
+            VideoSource: isSeries && progression.videoSource
+            ? progression.videoSource
+            : sampleVideo,
           });
+          window.dispatchEvent(new Event('watchHistoryUpdated'));
          }}
         onCloseClick={() => setShowPlayer(false)}
       />

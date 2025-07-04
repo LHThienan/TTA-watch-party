@@ -113,7 +113,7 @@ function ProtectedLayout() {
           <Route path="media/:id" element={<MediaPresentationWrapper />} />
           <Route
             path="watched"
-            element={<WatchedMediasPage onMediaClick={(m) => navigate(`/media/${m.id}`)} />}
+            element={<WatchedMediasPage onMediaClick={(id) => navigate(`/media/${id}`)} />}
           />
           <Route
             path="bookmarked"
