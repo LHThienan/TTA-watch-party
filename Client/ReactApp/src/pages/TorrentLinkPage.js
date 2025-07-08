@@ -1,7 +1,7 @@
 
 import "../style/css/torrent-link-page.css";
-
 import TextInput from '../components/common/TextInput';
+import NativeMediaPlayer from '../components/video/NativeMediaPlayer';
 import Button from "../components/common/Button";
 import CircularProgressBar from '../components/common/CircularProgressBar';
 import { torrentApi } from "../services/api";
@@ -24,13 +24,18 @@ function TorrentLinkPage() {
     const [movieSources, setMovieSources] = useState([]);
 
 
-    useEffect(() => {
-        setMovieSources([{
-            quality: 'Video',
-            downloadUrl: torrentLink,
-            fileName: selectedFile
-        }]);
+       useEffect(() => {
+       if (selectedFile) {
+           // build URL stream: /api/torrent/stream/file?base64Url=...&fileName=...
+           const base64Url = window.btoa(torrentLink);
+           const streamUrl = `/api/torrent/stream/file?base64Url=${encodeURIComponent(base64Url)}&fileName=${encodeURIComponent(selectedFile)}`;
 
+           setMovieSources([{
+               quality: 'Video',
+               downloadUrl: streamUrl,
+               fileName: selectedFile
+           }]);
+       }
         if (!torrentLink)
             getTorrentHistory();
 
@@ -53,17 +58,35 @@ function TorrentLinkPage() {
         setTorrentFiles([]);
     };
 
-    const openTorrent = async () => {
-        setTorrentFiles([]);
-        setOpeningTorrentLink(true);
-        setLoadingMessage('Opening torrent');
+     // src/pages/TorrentLinkPage.js
+     const openTorrent = async () => {
+       setTorrentFiles([]);
+       setOpeningTorrentLink(true);
+       setLoadingMessage('Opening torrent');
+    
+       try {
+         const response = await torrentApi.getTorrentFiles(torrentLink);
+         // Nếu backend trả 204 No Content hoặc body không có link
+         if (!response || !response.link) {
+           throw new Error('No torrent metadata found (204 or empty)');
+         }
+     
+         // So sánh link đã decode, rồi set files
+         if (
+           decodeURIComponent(torrentLinkRef.current) ===
+           decodeURIComponent(response.link)
+         ) {
+           setTorrentFiles(response.files || []);
+         }
+       } catch (err) {
+         console.error('openTorrent error:', err);
+         // Hiện message lỗi lên UI
+         setLoadingMessage(err.message);
+       } finally {
+         setOpeningTorrentLink(false);
+       }
+     };
 
-        const response = await torrentApi.getTorrentFiles(torrentLink);
-        if (decodeURIComponent(torrentLinkRef.current) === decodeURIComponent(response.link)) {
-            setOpeningTorrentLink(false);
-            setTorrentFiles(response.files);
-        }
-    };
 
     const onPlayFileClick = (file) => {
         setSelectedFile(file);
@@ -78,8 +101,14 @@ function TorrentLinkPage() {
     return (
         <div className="torrent-link-page-container">
             <div className="title">Enter a torrent url or magnet and click on Open to see the list of files</div>
-            <TextInput placeHolder="Torrent link or magnet..." large onTextChanged={(text) => changeTorrentLink(text)} value={torrentLink} />
-
+            <TextInput
+                id="torrent-link-input"
+                name="torrentLink"
+                placeHolder="Torrent link or magnet..."
+                large
+                onTextChanged={changeTorrentLink}
+                value={torrentLink}
+            />
             <div style={{ margin: "10px 0" }}>
                 <Button text="Open" color="red" onClick={() => openTorrent()} visible={!torrentFilesAreLoadingOrLoaded()} />
                 {Boolean(openingTorrentLink) || Boolean(openingHistory) ? <CircularProgressBar visible size="medium" text={loadingMessage} /> : null}
@@ -87,7 +116,23 @@ function TorrentLinkPage() {
             <TorrentHistory visible={!torrentFilesAreLoadingOrLoaded()} files={torrentHistory} onClick={(torrentLink) => { changeTorrentLink(torrentLink) }} />
             <TorrentFilesList visible={torrentFilesAreLoadingOrLoaded()} torrentLink={torrentLink} files={torrentFiles} onPlayFileClick={(file) => onPlayFileClick(file)} />
 
-            {/* <VideoPlayerWindow visible={showMoviePlayer} sources={movieSources} onCloseClick={() => setShowMoviePlayer(false)} onWatchedTimeUpdate={() => { }} /> */}
+                {/* Khi người dùng bấm Play, show NativeMediaPlayer */}
+            <NativeMediaPlayer
+                visible={showMoviePlayer}
+                currentTime={0}
+                shouldRestart={false}
+                videoSource={movieSources[0]?.downloadUrl}
+                mediaSources={movieSources}
+                subtitlesSources={torrentFiles
+                    .filter(f => f.endsWith('.srt'))
+                    .map(srt => ({
+                        lang: srt.split('.').slice(-2, -1)[0], // lấy en, fr,...
+                        url: `/api/torrent/stream/file?base64Url=${encodeURIComponent(window.btoa(torrentLink))}&fileName=${encodeURIComponent(srt)}`
+                    }))}
+                onCloseClick={() => setShowMoviePlayer(false)}
+                onPause={(time, duration) => {/* có thể lưu time */}}
+                onEnded={() => setShowMoviePlayer(false)}
+            />
         </div>
     )
 }

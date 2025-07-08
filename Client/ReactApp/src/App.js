@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useNavigate, useParams } from 'react-router-do
 
 import { AuthContext } from './contexts/AuthContext';
 import './style/css/App.css';
+import './style/css/watchparty.css';
 import NavBar from './components/navbar/NavBar';
 import SplashScreen from './components/SplashScreen';
 import ModalCategories from './components/modal/ModalCategories';
@@ -16,6 +17,7 @@ import WatchedMediasPage from './pages/WatchedMediasPage';
 import BookmarkedMediasPage from './pages/BookmarkedMediasPage';
 import ResearchPage from './pages/ResearchPage';
 import TorrentLinkPage from './pages/TorrentLinkPage';
+import WatchPartyPage from './pages/WatchPartyPage';  // thêm dòng này
 
 // Wrapper for MediaPresentationPage
 function MediaPresentationWrapper() {
@@ -60,6 +62,7 @@ function ProtectedLayout() {
           onWatchedMediasClick={() => navigate('/watched')}
           onBookmarkedMediasClick={() => navigate('/bookmarked')}
           onTorrentLinkClick={() => navigate('/torrents')}
+          onWatchPartyClick={() => navigate('/watchparty')}
           onLogout={() => { logout(); navigate('/auth', { replace: true }); }}
           onAppModeSwitch={() => navigate('/')}
         />
@@ -126,6 +129,7 @@ function ProtectedLayout() {
           />
           <Route path="search" element={<ResearchPage onMediaClick={(m) => navigate(`/media/${m.id}`)} />} />
           <Route path="torrents" element={<TorrentLinkPage />} />
+          <Route path="watchparty" element={<WatchPartyPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>

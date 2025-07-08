@@ -14,6 +14,7 @@ import BookmarkIcon from '../../assets/bookmark.svg';
 import LinkIcon from '../../assets/link.svg';
 import BurgerMenuIcon from '../../assets/burger_menu.svg';
 import LogoutIcon from '../../assets/logout.svg';
+import PartyIcon from '../../assets/PartyIcon.svg';
 
 export default function NavBar({
   onSearchClick,
@@ -22,6 +23,7 @@ export default function NavBar({
   onWatchedMediasClick,
   onBookmarkedMediasClick,
   onTorrentLinkClick,
+  onWatchPartyClick,
   onAppModeSwitch
 }) {
   const { token, logout } = useContext(AuthContext);
@@ -33,6 +35,7 @@ export default function NavBar({
 
   useOnClickOutside(dropdownRef, () => setShowDropDownModeMenu(false));
 
+  // Right-side menu items, including Home restored
   const menus = [
     { label: "Home", icon: HomeIcon, onClick: onHomeClick },
     { label: "Search", icon: SearchIcon, onClick: onSearchClick },
@@ -57,7 +60,7 @@ export default function NavBar({
 
   return (
     <div className="nav-bar-container">
-      {/* Left: app mode */}
+      {/* Left: Movies/Series modes + Watch Party */}
       <div className="nav-bar-left">
         <div className="desktop-menu">
           {AppMode.modes.map(m => (
@@ -65,8 +68,14 @@ export default function NavBar({
               key={m.label}
               className={`mode ${m.isActive ? 'active' : ''}`}
               onClick={() => onAppModeClick(m)}
-            >{m.label}</h3>
+            >
+              {m.label}
+            </h3>
           ))}
+          {/* Watch Party button next to modes */}
+          <div className="nav-bar-btn" onClick={onWatchPartyClick} title="Watch Party">
+            <img alt="Watch Party" src={PartyIcon} />
+          </div>
         </div>
         <div className="mobile-menu">
           <div className="nav-bar-btn" onClick={() => setShowDropDownModeMenu(!showDropDownModeMenu)}>
@@ -92,27 +101,28 @@ export default function NavBar({
         </Link>
       </div>
 
-      {/* Right: action buttons */}
+      {/* Right: default actions including Home */}
       <div className="nav-bar-right">
         <div className="desktop-menu">
           {menus.map(menu => (
             <div
-              className="nav-bar-btn"
               key={menu.label}
+              className="nav-bar-btn"
               onClick={menu.onClick}
             >
               <img alt={menu.label} src={menu.icon} />
             </div>
           ))}
 
-          {token
-            ? <div className="nav-bar-btn" onClick={handleLogout}>
-                <img alt="Logout" src={LogoutIcon} />
-              </div>
-            : <div className="nav-bar-btn" onClick={() => nav('/auth')}>
-                <img alt="Login" src={LinkIcon} />
-              </div>
-          }
+          {token ? (
+            <div className="nav-bar-btn" onClick={handleLogout}>
+              <img alt="Logout" src={LogoutIcon} />
+            </div>
+          ) : (
+            <div className="nav-bar-btn" onClick={() => nav('/auth')}>
+              <img alt="Login" src={LinkIcon} />
+            </div>
+          )}
         </div>
 
         <div className="mobile-menu">
@@ -132,10 +142,11 @@ export default function NavBar({
                   onClick={menu.onClick}
                 />
               ))}
-              {token
-                ? <MenuItem label="Logout" icon={LogoutIcon} onClick={handleLogout} />
-                : <MenuItem label="Login" icon={LinkIcon} onClick={() => nav('/auth')} />
-              }
+              {token ? (
+                <MenuItem label="Logout" icon={LogoutIcon} onClick={handleLogout} />
+              ) : (
+                <MenuItem label="Login" icon={LinkIcon} onClick={() => nav('/auth')} />
+              )}
             </div>
           </div>
         </div>

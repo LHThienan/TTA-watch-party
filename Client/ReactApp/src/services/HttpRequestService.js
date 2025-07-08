@@ -50,3 +50,20 @@ export async function httpPut(path, qs, body) {
 export async function httpDelete(path, qs) {
   return sendRequest(path, qs, { method: 'DELETE' }, true);
 }
+export async function getTorrentFiles(torrentUrl) {
+  // encode URL thành base64
+  const base64TorrentUrl = window.btoa(torrentUrl);
+
+  // đặt đúng tên param (chữ T hoa)
+  const parameters = [
+    { name: "base64TorrentUrl", value: base64TorrentUrl }
+  ];
+
+  // chỉ truyền "torrent/files", HttpRequestService sẽ nối thành "/api/torrent/files"
+  return await httpGet("torrent/files", parameters);
+}
+
+export async function getTorrentHistory() {
+  // chỉ truyền "torrent/history"
+  return await httpGet("torrent/history");
+}

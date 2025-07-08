@@ -1,4 +1,4 @@
-
+// src/AppPagesManager.js
 import MediasListOfCategoriePage from "./MediasListOfCategoriePage.js";
 import MediaPresentationPage from "./MediaPresentationPage";
 import HomePage from "./HomePage";
@@ -6,6 +6,7 @@ import WatchedMediasPage from "./WatchedMediasPage";
 import BookmarkedMediasPage from "./BookmarkedMediasPage";
 import ResearchPage from "./ResearchPage";
 import TorrentLinkPage from "./TorrentLinkPage";
+import WatchPartyPage from "./WatchPartyPage";
 
 import { useEffect, useState, useRef } from 'react';
 
@@ -14,89 +15,96 @@ export function AppPagesManager({ activePage, onHomeReady, onHomeFail }) {
     const pageComponentsStackRef = useRef([]);
 
     useEffect(() => {
-        const pageComponent = pages.find(page => page.id === activePage.id).component(activePage.parameter);
+        const pageDef = pages.find(p => p.id === activePage.id);
+        const pageComponent = pageDef
+            ? pageDef.component(activePage.parameter)
+            : () => <HomePage onReady={onHomeReady} onFail={onHomeFail} />;
         pageComponentsStackRef.current = [{ component: pageComponent, scrollPosition: 0 }];
-        setPageComponentsStack(pageComponentsStackRef.current.map(page => page.component));
+        setPageComponentsStack(pageComponentsStackRef.current.map(pc => pc.component));
     }, [activePage]);
 
     useEffect(() => {
-        window.scrollBy(0, pageComponentsStackRef.current[pageComponentsStackRef.current.length - 1].scrollPosition);
+        const last = pageComponentsStackRef.current.length - 1;
+        window.scrollTo(0, pageComponentsStackRef.current[last].scrollPosition);
     }, [pageComponentsStack]);
 
     const onMediaClick = (media) => {
-        const pageComponent = pages.find(page => page.id === PageIds.mediaPresentationPage).component(media.id);
-        pageComponentsStackRef.current[pageComponentsStackRef.current.length - 1].scrollPosition = window.scrollY;
-        pageComponentsStackRef.current.push({ component: pageComponent, scrollPosition: 0 });
-        setPageComponentsStack(pageComponentsStackRef.current.map(page => page.component));
-    }
+        const def = pages.find(p => p.id === PageIds.mediaPresentationPage);
+        const pageComponent = def.component(media.id);
+        const current = pageComponentsStackRef.current;
+        current[current.length - 1].scrollPosition = window.scrollY;
+        current.push({ component: pageComponent, scrollPosition: 0 });
+        setPageComponentsStack(current.map(pc => pc.component));
+    };
 
     const backToPreviousComponent = () => {
-        pageComponentsStackRef.current.pop();
-        setPageComponentsStack(pageComponentsStackRef.current.map(page => page.component));
-    }
+        const current = pageComponentsStackRef.current;
+        if (current.length > 1) current.pop();
+        setPageComponentsStack(current.map(pc => pc.component));
+    };
 
     const pages = [
         {
             id: PageIds.homePage,
-            component: () => {
-                return <HomePage
-                    onReady={() => onHomeReady()}
-                    onFail={() => onHomeFail()}
-                    onMediaClick={(media) => onMediaClick(media)} />
-            }
+            component: () => (
+                <HomePage
+                    onReady={onHomeReady}
+                    onFail={onHomeFail}
+                    onMediaClick={onMediaClick}
+                />
+            )
         },
         {
             id: PageIds.mediasListOfCategoriePage,
-            component: (parameter) => {
-                return <MediasListOfCategoriePage
-                    categorie={parameter.categorie}
-                    type={parameter.type}
-                    onMediaClick={(media) => onMediaClick(media)} />
-            },
+            component: ({ categorie, type }) => (
+                <MediasListOfCategoriePage
+                    categorie={categorie}
+                    type={type}
+                    onMediaClick={onMediaClick}
+                />
+            )
         },
         {
             id: PageIds.watchedMediasListPage,
-            component: () => {
-                return <WatchedMediasPage
-                    onMediaClick={(media) => onMediaClick(media)} />
-            }
+            component: () => <WatchedMediasPage onMediaClick={onMediaClick} />
         },
         {
             id: PageIds.bookmarkedMediasListPage,
-            component: () => {
-                return <BookmarkedMediasPage
-                    onMediaClick={(media) => onMediaClick(media)} />
-            }
+            component: () => <BookmarkedMediasPage onMediaClick={onMediaClick} />
         },
         {
             id: PageIds.researchPage,
-            component: () => {
-                return <ResearchPage
-                    onMediaClick={(media) => onMediaClick(media)} />
-            }
+            component: () => <ResearchPage onMediaClick={onMediaClick} />
         },
         {
             id: PageIds.mediaPresentationPage,
-            component: (mediaId) => {
-                return <MediaPresentationPage
+            component: (mediaId) => (
+                <MediaPresentationPage
                     mediaId={mediaId}
-                    onSimilarMediaClick={(media) => onMediaClick(media)}
-                    onCloseClick={() => { backToPreviousComponent() }} />
-            }
+                    onSimilarMediaClick={onMediaClick}
+                    onCloseClick={backToPreviousComponent}
+                />
+            )
         },
         {
             id: PageIds.torrentLinkPage,
-            component: () => { return <TorrentLinkPage /> }
-        }];
+            component: () => <TorrentLinkPage />
+        },
+        {
+            id: PageIds.watchPartyPage,
+            component: () => <WatchPartyPage />
+        }
+    ];
 
-
-    return <>
-        {pageComponentsStack.map((pageComponent, index) =>
-            <div key={index} style={{ display: index === pageComponentsStack.length - 1 ? '' : 'none' }}>
-                {pageComponent}
-            </div>
-        )}
-    </>;
+    return (
+        <>
+            {pageComponentsStack.map((PageComp, idx) => (
+                <div key={idx} style={{ display: idx === pageComponentsStack.length - 1 ? 'block' : 'none' }}>
+                    <PageComp />
+                </div>
+            ))}
+        </>
+    );
 }
 
 export const PageIds = {
@@ -107,5 +115,6 @@ export const PageIds = {
     watchedMediasListPage: 'watchedMediasListPage',
     bookmarkedMediasListPage: 'bookmarkedMediasListPage',
     researchPage: 'researchPage',
-    torrentLinkPage: 'torrentLinkPage'
-}
+    torrentLinkPage: 'torrentLinkPage',
+    watchPartyPage: 'watchPartyPage'
+};
