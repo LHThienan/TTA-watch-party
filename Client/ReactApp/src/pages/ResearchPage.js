@@ -56,7 +56,11 @@ export default function ResearchPage({ onMediaClick }) {
     return (
         <div className="search-view-container">
             <div className="search-input-container">
-                <TextInput placeHolder="Type here to start search..." onTextChanged={(text) => { setSearchValue(text) }} />
+                <TextInput
+                    placeholder="Type here to start search..."
+                    value={searchValue}
+                    onTextChanged={setSearchValue}
+                />
             </div>
             <CircularProgressBar size={searchInProgress ? 'medium' : 'none'} visible={searchInProgress} />
             <div className="desktop-search-result">

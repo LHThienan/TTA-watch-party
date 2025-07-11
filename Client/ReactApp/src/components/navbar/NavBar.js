@@ -1,4 +1,5 @@
 import React, { useState, useRef, useContext } from 'react';
+import UserMenu from "../common/UserMenu";
 import { useNavigate, Link } from 'react-router-dom';
 import { useOnClickOutside } from '../../helpers/customHooks';
 import AppMode from '../../services/appMode';
@@ -114,15 +115,14 @@ export default function NavBar({
             </div>
           ))}
 
-          {token ? (
-            <div className="nav-bar-btn" onClick={handleLogout}>
-              <img alt="Logout" src={LogoutIcon} />
-            </div>
-          ) : (
-            <div className="nav-bar-btn" onClick={() => nav('/auth')}>
-              <img alt="Login" src={LinkIcon} />
-            </div>
-          )}
+          {token
+            ? <UserMenu />
+            : (
+              <div className="nav-bar-btn" onClick={() => nav('/auth')}>
+                <img alt="Login" src={LinkIcon}/>
+              </div>
+            )
+          }
         </div>
 
         <div className="mobile-menu">

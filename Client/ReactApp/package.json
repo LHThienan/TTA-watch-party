@@ -10,6 +10,8 @@
     "@testing-library/react": "^16.2.0",
     "@testing-library/user-event": "^13.5.0",
     "css-loader": "^7.1.2",
+    "emoji-picker-react": "^4.12.3",
+    "jwt-decode": "^4.0.0",
     "node-less-chokidar": "^0.4.1",
     "npm-watch": "^0.13.0",
     "react": "^19.0.0",
