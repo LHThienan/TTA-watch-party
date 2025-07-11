@@ -1,4 +1,4 @@
-﻿using MonoTorrent;
+﻿using MonoT = MonoTorrent.Torrent;
 using MonoTorrent.Client;
 using MonoTorrent.Connections;
 using System;
@@ -12,6 +12,7 @@ using WebHostStreaming.Helpers;
 using WebHostStreaming.Models;
 using WebHostStreaming.Providers.AvailableVideosListProvider;
 using WebHostStreaming.Torrent;
+using MonoTorrent;
 
 namespace WebHostStreaming.Providers.TorrentContentProvider
 {
@@ -311,29 +312,19 @@ namespace WebHostStreaming.Providers.TorrentContentProvider
 
             return file.FullPath.GetContentType();
         }
-        public Task<IEnumerable<string>> GetTorrentFilesAsync(string torrentUri)
+        public async Task<IEnumerable<string>> GetTorrentFilesAsync(string torrentUri)
         {
-            throw new NotImplementedException();
+            // 1. Tải file .torrent (hoặc magnet metadata) về local
+           var torrentPath = await torrentDownloader.DownloadTorrentFileAsync(torrentUri, ClientEngine);
+            if (string.IsNullOrEmpty(torrentPath) || !File.Exists(torrentPath))
+                return Enumerable.Empty<string>();
 
-            ////var torrentDownloader = new TorrentDownloader(torrentUri);
+            // 2. Load metadata từ file .torrent
+            //    Dùng alias MonoT để tránh conflict với namespace WebHostStreaming.Torrent
+            var torrent = await MonoT.LoadAsync(torrentPath);
 
-            ////await torrentDownloader.DownloadTorrentFileAsync(cancellationTokenSource.Token);
-
-            //if (torrentDownloader.Status != TorrentDownloaderStatus.DownloadCompleted)
-            //    return null;
-
-            //var c = new CancellationTokenSource();
-
-
-            //var torrentManager = await TorrentClientEngine.Instance.GetTorrentManagerAsync(torrentDownloader.TorrentFilePath, null, c.Token);
-            //var files = torrentManager?.Files.Select(f => f.Path);
-
-            //await torrentManager.StopAsync();
-            //await torrentManager.Engine.RemoveAsync(torrentManager);
-
-            //return torrentManager?.Files.Select(f => f.Path);
+            // 3. Trả về danh sách đường dẫn các file bên trong
+            return torrent.Files.Select(f => f.Path);
         }
-
-
     }
 }

@@ -25,6 +25,8 @@ using System;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using System.Threading.Tasks;
 using WebHostStreaming.Services;
+using MoviesAPI.Services.Torrent;
+using WebHostStreaming.Torrent;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -141,8 +143,11 @@ builder.Services.AddSingleton<IRecommandationsProvider, RecommandationsProvider>
 builder.Services.AddSingleton<IWatchedMediaProvider, WatchedMediaProvider>();
 builder.Services.AddSingleton<IWatchHistoryProvider, WatchHistoryProvider>();
 builder.Services.AddSingleton<IBookmarkedMediaProvider, BookmarkedMediaProvider>();
+builder.Services.AddSingleton<TorrentSearchManager>(_ =>
+    MoviesAPIFactory.Instance.CreateTorrentSearchManager());
 builder.Services.AddScoped<IAvailableVideosListProvider, AvailableVideosListProvider>();
 builder.Services.AddScoped<ITorrentClientProvider, TorrentClientProvider>();
+builder.Services.AddSingleton<TorrentDownloader>();
 builder.Services.AddScoped<ITorrentHistoryProvider, TorrentHistoryProvider>();
 
 // 7) JSON options
@@ -155,6 +160,11 @@ builder.Services
   });
 
 var app = builder.Build();
+if (app.Environment.IsDevelopment())
+{
+    app.UseDeveloperExceptionPage();
+}
+
 using (var scope = app.Services.CreateScope())
 {
     var svcProvider = scope.ServiceProvider;

@@ -25,21 +25,13 @@ namespace WebHostStreaming.Controllers
             => Ok(await _watchHistoryProvider.GetAllAsync());
 
         // GET /api/watchhistory/last/{mediaId}
+        // WatchHistoryController.cs
         [HttpGet("last/{mediaId}")]
         public async Task<IActionResult> GetLast(string mediaId)
         {
-            try
-            {
-                var last = await _watchHistoryProvider.GetLastAsync(mediaId);
-                if (last == null)
-                    return NotFound();      // 404 khi chưa có lịch sử
-                return Ok(last);            // 200 với body là WatchedMediaDto
-            }
-            catch (Exception ex)
-            {
-                // bạn có thể log ex ở đây
-                return Ok(null);            // hoặc return NotFound(), tuỳ ý
-            }
+            var last = await _watchHistoryProvider.GetLastAsync(mediaId);
+            // Trả về 200 OK bất kể có last hay không
+            return Ok(last);
         }
 
         // GET /api/watchhistory/{mediaId}/{seasonNumber}

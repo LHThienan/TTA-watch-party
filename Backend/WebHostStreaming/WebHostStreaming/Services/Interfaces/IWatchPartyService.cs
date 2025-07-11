@@ -7,6 +7,8 @@ namespace Medflix.API.Services.Interfaces
     public interface IWatchPartyService
     {
         Task<WatchParty> CreateAsync(string movieId, string hostUserId);
-        Task JoinAsync(Guid partyId, string userId);
+        Task JoinAsync(Guid id, string userId);
+        Task<WatchParty> GetByShortCodeAsync(string shortCode);
+        Task JoinByCodeAsync(string shortCode, string userId);
     }
 }

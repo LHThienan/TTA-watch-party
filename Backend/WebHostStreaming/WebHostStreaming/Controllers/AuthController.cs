@@ -46,14 +46,14 @@ namespace Medflix.API.Controllers
             if (user == null || !await _um.CheckPasswordAsync(user, dto.Password))
                 return Unauthorized();
 
-            // Lấy danh sách role của user
             var roles = await _um.GetRolesAsync(user);
 
-            // Tạo claims gồm sub + tất cả roles
             var claims = new List<Claim>
             {
-        new Claim(JwtRegisteredClaimNames.Sub, user.Id)
-        };
+                new Claim(JwtRegisteredClaimNames.Sub, user.Id),
+                new Claim("displayName", user.DisplayName ?? ""),
+                new Claim("avatarUrl", user.AvatarUrl ?? "")
+            };
             claims.AddRange(roles.Select(r => new Claim(ClaimTypes.Role, r)));
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_cfg["Jwt:Key"]));
@@ -70,7 +70,6 @@ namespace Medflix.API.Controllers
                 token = new JwtSecurityTokenHandler().WriteToken(token)
             });
         }
-
     }
 
     public record RegisterDto(string Email, string Password, string DisplayName, string AvatarUrl);
