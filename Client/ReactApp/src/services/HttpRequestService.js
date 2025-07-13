@@ -43,12 +43,27 @@ async function sendRequest(path, qs, options = {}, deserialize = true) {
   const url = buildUrl(path, qs);
   const res = await fetch(url, { ...options, headers });
   const text = await res.text();
-
   if (res.status === 401) {
-    // Xóa token và chuyển về login
-    sessionStorage.removeItem('token');
-    window.location.href = '/auth';
-    throw new Error('Unauthorized – vui lòng đăng nhập lại');
+    // đọc JSON trả về để lấy thông điệp
+    let msg = 'Unauthorized';
+    try {
+      const json = JSON.parse(text);
+      msg = json.error || json.title || msg;
+    } catch {}
+    const err = new Error(msg);
+    err.status = 401;
+    throw err;
+  }
+    // NẾU SERVER TRẢ 400 BAD REQUEST (ví dụ khi login sai), parse và throw error.message
+  if (res.status === 400) {
+    let msg = 'Bad Request';
+    try {
+      const json = JSON.parse(text);
+      msg = json.error || json.title || msg;
+    } catch {}
+    const err = new Error(msg);
+    err.status = 400;
+    throw err;
   }
   if (!res.ok) {
     if (res.status === 404) return null;

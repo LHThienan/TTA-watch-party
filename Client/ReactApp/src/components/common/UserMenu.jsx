@@ -1,44 +1,25 @@
+// src/components/user-menu/UserMenu.jsx
 import React, { useState, useRef, useEffect, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { AuthContext } from "../../contexts/AuthContext";            // điều chỉnh path nếu cần
-import defaultAvatar from "../../assets/default-avatar.png";         // chuẩn bị ảnh mặc định ở đây
+import { AuthContext } from "../../contexts/AuthContext";
+import defaultAvatar from "../../assets/default-avatar.png";
 import "../../style/css/user-menu.css";
 
 export default function UserMenu() {
-  const { token, logout } = useContext(AuthContext);
-  const navigate          = useNavigate();
-  const [open, setOpen]   = useState(false);
-  const [name, setName]   = useState("");
-  const ref               = useRef();
+  const { displayName, avatarUrl, logout } = useContext(AuthContext);
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+  const ref = useRef();
 
-  // Parse JWT để lấy tên hiển thị
+  // Đóng dropdown khi click ra ngoài
   useEffect(() => {
-    if (!token) {
-      setName("");
-      return;
-    }
-    try {
-      const payload = JSON.parse(atob(token.split(".")[1]));
-      const friendly = payload.name
-                      || payload.preferred_username
-                      || payload.displayName
-                      || payload.email
-                      || "";
-      setName(friendly);
-    } catch {
-      setName("");
-    }
-  }, [token]);
-
-  // Đóng dropdown khi click ngoài
-  useEffect(() => {
-    function onClickOutside(e) {
+    function handleClickOutside(e) {
       if (ref.current && !ref.current.contains(e.target)) {
         setOpen(false);
       }
     }
-    document.addEventListener("mousedown", onClickOutside);
-    return () => document.removeEventListener("mousedown", onClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const handleLogout = () => {
@@ -47,21 +28,16 @@ export default function UserMenu() {
   };
 
   return (
-    <div
-      className="user-menu"
-      ref={ref}
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-    >
+    <div className="user-menu" ref={ref} onClick={() => setOpen(o => !o)}>
       <img
         className="user-menu__avatar"
-        src={defaultAvatar}
+        src={avatarUrl || defaultAvatar}
         alt="avatar"
       />
       {open && (
         <div className="user-menu__dropdown">
           <div className="user-menu__header">
-            <strong>{ name || "Unknown User" }</strong>
+            <strong>{displayName || "Unknown User"}</strong>
           </div>
           <ul className="user-menu__list">
             <li>

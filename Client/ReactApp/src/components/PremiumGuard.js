@@ -1,8 +1,14 @@
-import React, { useContext } from "react";
-import { AuthContext } from "../contexts/AuthContext";
-import SubscriptionPage from "../pages/SubscriptionPage";
+// src/components/PremiumGuard.jsx
+import { useContext } from 'react';
+import { Navigate, useLocation } from 'react-router-dom';
+import { AuthContext } from '../contexts/AuthContext';
 
 export default function PremiumGuard({ children }) {
   const { isPremium } = useContext(AuthContext);
-  return isPremium ? children : <SubscriptionPage />;
+  const location = useLocation();
+
+  if (!isPremium) {
+    return <Navigate to="/subscription" state={{ from: location }} replace />;
+  }
+  return children;
 }

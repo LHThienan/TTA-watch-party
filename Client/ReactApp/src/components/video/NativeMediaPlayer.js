@@ -18,11 +18,11 @@ export default function NativeMediaPlayer({
 
   // 1) Khi modal show hoặc restart/currentTime thay đổi → set time + play
   useEffect(() => {
-   if (!visible) return;
-   const vid = videoRef.current;
-   vid.currentTime = shouldRestart ? 0 : currentTime;
-   vid.play().catch(console.error);
-  }, [visible, shouldRestart]);
+  if (!visible) return;
+  const vid = videoRef.current;
+  vid.currentTime = shouldRestart ? 0 : currentTime;
+  vid.play().catch(console.error);
+}, [visible, shouldRestart, currentTime]);
   useEffect(() => {
   if (!visible) return;
   videoRef.current.currentTime = currentTime;
