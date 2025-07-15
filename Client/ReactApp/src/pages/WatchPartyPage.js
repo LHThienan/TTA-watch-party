@@ -26,24 +26,29 @@ export default function WatchPartyPage() {
   const [input, setInput] = useState("");
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
 
-  // 4) State mới: đang mở menu của user nào
+  // 4) Xác định quyền host
+  const [isHost, setIsHost] = useState(false);
+
+  // 5) State mới: đang mở menu của user nào
   const [actionMsgId, setActionMsgId] = useState(null);
 
   const videoRef = useRef(null);
   const connRef = useRef(null);
   const baseUrl = (process.env.REACT_APP_API_URL || "").replace(/\/+$/g, "");
 
-  // 5) Thiết lập watch party và kết nối SignalR
+  // 6) Thiết lập watch party và kết nối SignalR
   const setupParty = async () => {
     try {
       if (!movieIdInput.trim()) {
         showToast("Vui lòng nhập Movie ID");
         return;
       }
+
+      const creating = !roomCode.trim();
       let code = roomCode.trim();
 
       // Tạo room nếu cần
-      if (!code) {
+      if (creating) {
         const res = await fetch(`${baseUrl}/api/watchparty`, {
           method: "POST",
           headers: {
@@ -84,6 +89,7 @@ export default function WatchPartyPage() {
       await conn.invoke("Join", code);
 
       connRef.current = conn;
+      setIsHost(creating);
       setJoined(true);
     } catch (err) {
       console.error(err);
@@ -91,7 +97,7 @@ export default function WatchPartyPage() {
     }
   };
 
-  // 6) Gửi tin nhắn
+  // 7) Gửi tin nhắn
   const sendMsg = async () => {
     try {
       await connRef.current.invoke("Send", roomCode, input.trim());
@@ -101,7 +107,7 @@ export default function WatchPartyPage() {
     }
   };
 
-  // 7) Play / Pause / Seek controls
+  // 8) Play / Pause / Seek controls
   const doPlay = () => connRef.current?.invoke("Play", roomCode);
   const doPause = () => connRef.current?.invoke("Pause", roomCode);
   const doSeek = () => {
@@ -109,12 +115,12 @@ export default function WatchPartyPage() {
     if (!isNaN(t)) connRef.current?.invoke("Seek", roomCode, t);
   };
 
-  // 8) Emoji picker
+  // 9) Emoji picker
   const onEmojiClick = (emojiData) => {
     setInput((prev) => prev + emojiData.emoji);
   };
 
-  // 9) Nếu chưa join → hiển thị form tạo/join
+  // 10) Nếu chưa join → hiển thị form tạo/join
   if (!joined) {
     return (
       <div className="wp-setup">
@@ -150,7 +156,8 @@ export default function WatchPartyPage() {
       </div>
     );
   }
-  // 10) Giao diện chính sau khi join
+
+  // 11) Giao diện chính sau khi join
   return (
     <>
       <div className="wp-container">
@@ -165,21 +172,23 @@ export default function WatchPartyPage() {
           <div className="wp-video-area">
             <video
               ref={videoRef}
-              controls
+              controls={isHost}
               src="/sample.mp4"
               className="wp-video-player"
             />
-            <div className="wp-controls">
-              <button className="wp-btn" onClick={doPlay}>
-                Play
-              </button>
-              <button className="wp-btn" onClick={doPause}>
-                Pause
-              </button>
-              <button className="wp-btn" onClick={doSeek}>
-                Seek
-              </button>
-            </div>
+            {isHost && (
+              <div className="wp-controls">
+                <button className="wp-btn" onClick={doPlay}>
+                  Play
+                </button>
+                <button className="wp-btn" onClick={doPause}>
+                  Pause
+                </button>
+                <button className="wp-btn" onClick={doSeek}>
+                  Seek
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Chat */}

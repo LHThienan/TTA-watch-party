@@ -51,9 +51,27 @@ export function AuthProvider({ children }) {
     if (!token) {
       setUserId(''); setEmail(''); setDisplayName(''); setAvatarUrl('');
       setIsPremium(false); setIsAdmin(false);
-    } else {
-      parseToken(token);
+      return;
     }
+
+    // Parse nhanh từ token để có thông tin tạm thời
+    parseToken(token);
+
+    // Nhưng gọi server để sync chính xác
+    fetch('/api/auth/profile', {
+      headers: { Authorization: `Bearer ${token}` }
+    })
+      .then(res => res.ok ? res.json() : Promise.reject())
+      .then(data => {
+        setDisplayName(data.name || '');
+        setAvatarUrl(data.avatarUrl || '');
+        setEmail(data.email || '');
+        // các trường khác nếu muốn
+      })
+      .catch(() => {
+        // fallback parse lại nếu lỗi
+        parseToken(token);
+      });
   }, [token]);
 
   const login = newT => {
