@@ -33,7 +33,7 @@ namespace WebHostStreaming.Controllers
         [HttpGet("ping")]
         public IActionResult Ping()
         {
-            return Ok("Medflix Pong");
+            return Ok("Medflix Ping");
         }
 
         [HttpGet("video")]

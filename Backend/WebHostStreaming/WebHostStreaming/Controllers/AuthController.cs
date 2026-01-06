@@ -43,11 +43,12 @@ namespace Medflix.API.Controllers
                 UserName = dto.Email,
                 Email = dto.Email,
                 DisplayName = dto.DisplayName,
-                AvatarUrl = dto.AvatarUrl
+                AvatarUrl = dto.AvatarUrl,
+                IsEmailConfirmed = false
             };
             var result = await _userManager.CreateAsync(user, dto.Password);
             if (!result.Succeeded)
-                return BadRequest(result.Errors);
+                return BadRequest(new { error = "Email đã tồn tại." });
 
             return Ok();
         }

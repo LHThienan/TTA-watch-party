@@ -1,53 +1,107 @@
-// src/pages/WatchPartyPage.js
-import React, { useState, useContext, useRef } from "react";
+import React, { useState, useContext, useRef, useEffect } from "react";
 import { AuthContext } from "../contexts/AuthContext";
 import EmojiPicker from "emoji-picker-react";
 import * as signalR from "@microsoft/signalr";
-
+import { useClickAway } from "react-use";
 import "../style/css/watchparty.css";
 import Toast from "../components/common/Toast";
+import sampleVideo from "../assets/sample.mp4";
+
+function MessageItem({
+  m,
+  isAdmin,
+  userId,
+  actionMsgId,
+  setActionMsgId,
+  connRef,
+  showToast,
+}) {
+  const menuRef = useRef(null);
+  useClickAway(menuRef, () => setActionMsgId(null));
+
+  const handleBan = async () => {
+    try {
+      await connRef.current?.invoke("BanUser", m.userId, "Chat bậy", null);
+      showToast(`Đã ban ${m.displayName}`);
+      setActionMsgId(null);
+    } catch (err) {
+      showToast(err.message);
+    }
+  };
+
+  const handleUnban = async () => {
+    try {
+      await connRef.current?.invoke("UnbanUser", m.userId);
+      showToast(`Đã unban ${m.displayName}`);
+      setActionMsgId(null);
+    } catch (err) {
+      showToast(err.message);
+    }
+  };
+
+  return (
+    <div key={m.id} className="wp-message">
+      <span
+        className="username"
+        onClick={() => setActionMsgId(actionMsgId === m.id ? null : m.id)}
+      >
+        {m.displayName}
+      </span>
+      : {m.content}
+      {isAdmin && m.userId !== userId && actionMsgId === m.id && (
+        <div ref={menuRef} className="user-action-menu">
+          <button className="wp-btn wp-btn--warn" onClick={handleBan}>
+            Ban
+          </button>
+          <button className="wp-btn wp-btn--primary" onClick={handleUnban}>
+            Unban
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function WatchPartyPage() {
-  // 1) Lấy token, userId và isAdmin từ AuthContext
   const { token, userId, isAdmin } = useContext(AuthContext);
 
-  // 2) Toast state & helper
   const [toast, setToast] = useState({ message: "", visible: false });
   const showToast = (msg) => {
     setToast({ message: msg, visible: true });
-    setTimeout(() => setToast({ message: "", visible: false }), 3000);
+    setTimeout(() => setToast({ message: "", visible: false }), 2500);
   };
 
-  // 3) Các state khác
   const [movieIdInput, setMovieIdInput] = useState("");
   const [roomCode, setRoomCode] = useState("");
   const [joined, setJoined] = useState(false);
   const [msgs, setMsgs] = useState([]);
   const [input, setInput] = useState("");
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
-
-  // 4) Xác định quyền host
   const [isHost, setIsHost] = useState(false);
-
-  // 5) State mới: đang mở menu của user nào
   const [actionMsgId, setActionMsgId] = useState(null);
 
   const videoRef = useRef(null);
   const connRef = useRef(null);
   const baseUrl = (process.env.REACT_APP_API_URL || "").replace(/\/+$/g, "");
 
-  // 6) Thiết lập watch party và kết nối SignalR
+  const stopConnection = async () => {
+    try {
+      if (connRef.current) await connRef.current.stop();
+    } catch {}
+    connRef.current = null;
+  };
+
+  // 🔥 Tạo hoặc tham gia phòng
   const setupParty = async () => {
     try {
-      if (!movieIdInput.trim()) {
-        showToast("Vui lòng nhập Movie ID");
+      if (!movieIdInput.trim() && !roomCode.trim()) {
+        showToast("Vui lòng nhập Movie ID hoặc Room Code");
         return;
       }
 
       const creating = !roomCode.trim();
       let code = roomCode.trim();
 
-      // Tạo room nếu cần
       if (creating) {
         const res = await fetch(`${baseUrl}/api/watchparty`, {
           method: "POST",
@@ -62,15 +116,6 @@ export default function WatchPartyPage() {
         setRoomCode(code);
       }
 
-      // Join room
-      const joinRes = await fetch(`${baseUrl}/api/watchparty/join/${code}`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (!joinRes.ok)
-        throw new Error(`Join party thất bại (${joinRes.status})`);
-
-      // Kết nối SignalR
       const conn = new signalR.HubConnectionBuilder()
         .withUrl(`${baseUrl}/watchpartyHub`, {
           accessTokenFactory: () => token,
@@ -78,49 +123,181 @@ export default function WatchPartyPage() {
         .withAutomaticReconnect()
         .build();
 
+      // 🎯 Sự kiện từ server
+      conn.on("RoomClosed", async (msg) => {
+        showToast(msg || "Phòng đã đóng");
+        await stopConnection();
+        setTimeout(() => (window.location.href = "/watchparty"), 600);
+      });
+
       conn.on("ReceiveMessage", (msg) => setMsgs((ms) => [...ms, msg]));
-      conn.on("Play", () => videoRef.current?.play());
-      conn.on("Pause", () => videoRef.current?.pause());
+
+      // Play/Pause/Seek đồng bộ
+      conn.on("Play", async (pos) => {
+        const v = videoRef.current;
+        if (!v) return;
+        if (pos != null) v.currentTime = pos;
+        try {
+          v.muted = true;
+          await v.play();
+        } catch {
+          await v.play().catch(() => {});
+        }
+      });
+
+      conn.on("Pause", (pos) => {
+        const v = videoRef.current;
+        if (!v) return;
+        if (pos != null) v.currentTime = pos;
+        v.pause();
+      });
+
       conn.on("Seek", (pos) => {
-        if (videoRef.current) videoRef.current.currentTime = pos;
+        const v = videoRef.current;
+        if (!v) return;
+        v.currentTime = pos;
       });
 
       await conn.start();
-      await conn.invoke("Join", code);
+      const joinInfo = await conn.invoke("Join", code);
+      const hostFlag = joinInfo?.IsHost ?? joinInfo?.isHost ?? creating;
 
       connRef.current = conn;
-      setIsHost(creating);
+      setIsHost(!!hostFlag);
       setJoined(true);
+
+      // Đồng bộ khi mới vào → **fix drift cho member**
+      if (videoRef.current && joinInfo) {
+        const v = videoRef.current;
+        const pos = joinInfo.currentTime || 0;
+        v.currentTime = pos;
+
+        if (joinInfo.isPlaying) {
+          try {
+            v.muted = true;
+            await v.play();
+          } catch {
+            v.play().catch(() => {});
+          }
+        } else {
+          v.pause();
+        }
+      }
     } catch (err) {
       console.error(err);
-      showToast(err.message);
+      showToast(err.message || "Lỗi không xác định");
     }
   };
 
-  // 7) Gửi tin nhắn
-  const sendMsg = async () => {
+  // Rời phòng
+  const leaveRoom = async () => {
     try {
-      await connRef.current.invoke("Send", roomCode, input.trim());
+      await connRef.current?.invoke("Leave");
+    } catch {}
+    await stopConnection();
+    window.location.href = "/watchparty";
+  };
+
+  // Host đóng phòng
+  const closeRoom = async () => {
+    if (!roomCode) return;
+    try {
+      await connRef.current?.invoke("CloseRoom", roomCode);
+    } catch (err) {
+      showToast(err?.message || "Không thể đóng phòng");
+      return;
+    }
+    await stopConnection();
+    window.location.href = "/watchparty";
+  };
+
+  // Gửi chat
+  const sendMsg = async () => {
+    const text = (input || "").trim();
+    if (!text) return;
+    try {
+      await connRef.current?.invoke("Send", roomCode, text);
       setInput("");
     } catch (err) {
-      showToast(err.message);
+      showToast(err.message || "Gửi tin nhắn thất bại");
     }
   };
 
-  // 8) Play / Pause / Seek controls
-  const doPlay = () => connRef.current?.invoke("Play", roomCode);
-  const doPause = () => connRef.current?.invoke("Pause", roomCode);
+  // Host điều khiển video
+  const doPlay = () =>
+    videoRef.current &&
+    connRef.current?.invoke("Play", roomCode, videoRef.current.currentTime);
+
+  const doPause = () =>
+    videoRef.current &&
+    connRef.current?.invoke("Pause", roomCode, videoRef.current.currentTime);
+
   const doSeek = () => {
     const t = parseFloat(prompt("Đi đến giây:"));
     if (!isNaN(t)) connRef.current?.invoke("Seek", roomCode, t);
   };
 
-  // 9) Emoji picker
-  const onEmojiClick = (emojiData) => {
-    setInput((prev) => prev + emojiData.emoji);
-  };
+  const onEmojiClick = (emojiData) =>
+    setInput((prev) => prev + (emojiData?.emoji || ""));
 
-  // 10) Nếu chưa join → hiển thị form tạo/join
+  // Cleanup
+  useEffect(() => {
+    return () => stopConnection();
+  }, []);
+
+  // Đồng bộ trạng thái video
+  useEffect(() => {
+    if (!joined || !videoRef.current) return;
+
+    const video = videoRef.current;
+
+    if (isHost) {
+      // Host gửi trạng thái mỗi 5s
+      const timer = setInterval(() => {
+        connRef.current?.invoke(
+          "SyncState",
+          roomCode,
+          video.currentTime,
+          !video.paused
+        );
+      }, 5000);
+      return () => clearInterval(timer);
+    } else {
+      // Member nhận trạng thái
+      const syncHandler = async (state) => {
+        if (!state) return;
+
+        let pos = state.currentTime || 0;
+        if (state.isPlaying && state.lastUpdate) {
+          const offset =
+            (Date.now() - new Date(state.lastUpdate).getTime()) / 1000;
+          pos += offset;
+        }
+
+        const drift = Math.abs(video.currentTime - pos);
+
+        // Chỉ set currentTime khi drift > 1.5s
+        if (drift > 1.5) {
+          video.currentTime = pos;
+        }
+
+        // Chỉ play/pause khi trạng thái khác hiện tại
+        if (state.isPlaying && video.paused) {
+          await video.play().catch(() => {});
+        } else if (!state.isPlaying && !video.paused) {
+          video.pause();
+        }
+      };
+
+      connRef.current?.on("SyncState", syncHandler);
+
+      return () => {
+        connRef.current?.off("SyncState", syncHandler);
+      };
+    }
+  }, [joined, isHost, roomCode]);
+
+  // === UI ===
   if (!joined) {
     return (
       <div className="wp-setup">
@@ -134,7 +311,6 @@ export default function WatchPartyPage() {
         >
           <input
             id="movieIdInput"
-            name="movieId"
             className="wp-setup-form__input"
             placeholder="Movie ID"
             value={movieIdInput}
@@ -142,9 +318,8 @@ export default function WatchPartyPage() {
           />
           <input
             id="roomCodeInput"
-            name="roomCode"
             className="wp-setup-form__input"
-            placeholder="Room Code (tùy chọn)"
+            placeholder="Room Code"
             value={roomCode}
             onChange={(e) => setRoomCode(e.target.value)}
           />
@@ -157,7 +332,6 @@ export default function WatchPartyPage() {
     );
   }
 
-  // 11) Giao diện chính sau khi join
   return (
     <>
       <div className="wp-container">
@@ -165,6 +339,13 @@ export default function WatchPartyPage() {
           <span className="wp-room-code">
             Room: <code>{roomCode}</code>
           </span>
+          <button
+            className="wp-close-btn"
+            onClick={isHost ? closeRoom : leaveRoom}
+            title={isHost ? "Đóng phòng" : "Rời phòng"}
+          >
+            ❌
+          </button>
         </header>
 
         <div className="wp-content">
@@ -173,8 +354,10 @@ export default function WatchPartyPage() {
             <video
               ref={videoRef}
               controls={isHost}
-              src="/sample.mp4"
+              src={sampleVideo}
               className="wp-video-player"
+              playsInline
+              preload="auto"
             />
             {isHost && (
               <div className="wp-controls">
@@ -196,57 +379,23 @@ export default function WatchPartyPage() {
             <h3 className="chat-title">Chat</h3>
             <div className="wp-messages">
               {msgs.map((m) => (
-                <div key={m.id} className="wp-message">
-                  <span
-                    className="username"
-                    onClick={() =>
-                      setActionMsgId((prev) => (prev === m.id ? null : m.id))
-                    }
-                  >
-                    {m.displayName}
-                  </span>
-                  : {m.content}
-                  {isAdmin &&
-                    m.userId !== userId &&
-                    actionMsgId === m.id && (
-                      <div className="user-action-menu">
-                        <button
-                          className="wp-btn wp-btn--warn"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            connRef.current
-                              .invoke("BanUser", m.userId, "Chat bậy", null)
-                              .then(() => showToast(`Đã ban ${m.displayName}`))
-                              .catch((err) => showToast(err.message));
-                          }}
-                        >
-                          Ban
-                        </button>
-                        <button
-                          className="wp-btn wp-btn--primary"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            connRef.current
-                              .invoke("UnbanUser", m.userId)
-                              .then(() =>
-                                showToast(`Đã unban ${m.displayName}`)
-                              )
-                              .catch((err) => showToast(err.message));
-                          }}
-                        >
-                          Unban
-                        </button>
-                      </div>
-                    )}
-                </div>
+                <MessageItem
+                  key={m.id}
+                  m={m}
+                  isAdmin={isAdmin}
+                  userId={userId}
+                  actionMsgId={actionMsgId}
+                  setActionMsgId={setActionMsgId}
+                  connRef={connRef}
+                  showToast={showToast}
+                />
               ))}
             </div>
-            {/* Input + Emoji + Send */}
+
             <div className="wp-chat-input-row">
               <div className="wp-input-wrapper">
                 <input
                   id="chatMessageInput"
-                  name="chatMessage"
                   className="wp-chat-input"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
@@ -272,8 +421,6 @@ export default function WatchPartyPage() {
           </div>
         </div>
       </div>
-
-      {/* Toast */}
       <Toast message={toast.message} visible={toast.visible} />
     </>
   );

@@ -1,7 +1,7 @@
 // src/components/video/NativeMediaPlayer.js
-import React, { useEffect, useRef } from 'react';
-import ModalWindow from '../modal/ModalWindow';
-import '../../style/css/native-media-player.css';
+import React, { useEffect, useRef } from "react";
+import ModalWindow from "../modal/ModalWindow";
+import "../../style/css/native-media-player.css";
 
 export default function NativeMediaPlayer({
   visible,
@@ -18,14 +18,21 @@ export default function NativeMediaPlayer({
 
   // 1) Khi modal show hoặc restart/currentTime thay đổi → set time + play
   useEffect(() => {
-  if (!visible) return;
-  const vid = videoRef.current;
-  vid.currentTime = shouldRestart ? 0 : currentTime;
-  vid.play().catch(console.error);
-}, [visible, shouldRestart, currentTime]);
+    if (!visible) return;
+    const vid = videoRef.current;
+
+    // Nếu chỉ mở lần đầu thì mới play
+    if (shouldRestart || currentTime === 0) {
+      vid.currentTime = shouldRestart ? 0 : currentTime;
+      vid.play().catch(console.error);
+    } else {
+      vid.currentTime = currentTime;
+    }
+  }, [visible, shouldRestart, currentTime]);
+
   useEffect(() => {
-  if (!visible) return;
-  videoRef.current.currentTime = currentTime;
+    if (!visible) return;
+    videoRef.current.currentTime = currentTime;
   }, [currentTime, visible]);
   // 2) Đăng ký chỉ khi visible
   useEffect(() => {
@@ -41,11 +48,11 @@ export default function NativeMediaPlayer({
       const dur = vid.duration || 0;
       onEnded?.(vid.currentTime, dur);
     }
-    vid.addEventListener('pause', handlePause);
-    vid.addEventListener('ended', handleEnded);
+    vid.addEventListener("pause", handlePause);
+    vid.addEventListener("ended", handleEnded);
     return () => {
-      vid.removeEventListener('pause', handlePause);
-      vid.removeEventListener('ended', handleEnded);
+      vid.removeEventListener("pause", handlePause);
+      vid.removeEventListener("ended", handleEnded);
     };
   }, [visible, onPause, onEnded]);
 
@@ -66,14 +73,17 @@ export default function NativeMediaPlayer({
               videoRef.current?.pause();
               onCloseClick();
             }}
-          >×</button>
+          >
+            ×
+          </button>
           <video ref={videoRef} controls className="nmp-video">
-            {mediaSources.length > 0
-              ? mediaSources.map((src, i) => (
-                  <source key={i} src={src.url} type="video/mp4" />
-                ))
-              : <source src={videoSource} type="video/mp4" />
-            }
+            {mediaSources.length > 0 ? (
+              mediaSources.map((src, i) => (
+                <source key={i} src={src.url} type="video/mp4" />
+              ))
+            ) : (
+              <source src={videoSource} type="video/mp4" />
+            )}
             {subtitlesSources.map((sub, i) => (
               <track
                 key={i}

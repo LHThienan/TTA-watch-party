@@ -31,7 +31,7 @@ import WatchPartyPage           from "./pages/WatchPartyPage";
 import ProfilePage              from "./pages/ProfilePage";
 import ChangePasswordPage       from "./pages/ChangePasswordPage";
 import SubscriptionPage         from "./pages/SubscriptionPage";
-import PaymentPage              from "./pages/PaymentPage";
+import PaymentSuccess from "./pages/PaymentSuccess";
 
 import PremiumGuard     from "./components/PremiumGuard";
 
@@ -149,7 +149,6 @@ function ProtectedLayout() {
           />
 
           <Route path="torrents" element={<TorrentLinkPage />} />
-
           <Route
             path="watchparty"
             element={
@@ -161,7 +160,7 @@ function ProtectedLayout() {
 
           {/* Flow mua premium */}
           <Route path="subscription" element={<SubscriptionPage />} />
-          <Route path="payment"      element={<PaymentPage />} />
+          <Route path="payment-success" element={<PaymentSuccess />} />
 
           {/* Trang cá nhân */}
           <Route path="profile"         element={<ProfilePage />} />

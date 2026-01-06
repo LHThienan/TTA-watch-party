@@ -1,26 +1,32 @@
 // src/pages/SubscriptionPage.jsx
 import React, { useContext, useEffect } from "react";
-import { useNavigate }            from "react-router-dom";
-import { AuthContext }            from "../contexts/AuthContext";
+import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../contexts/AuthContext";
 import "../style/css/watchparty-subscription.css";
 
 export default function SubscriptionPage() {
-  const { isPremium } = useContext(AuthContext);
-  const navigate      = useNavigate();
+  const { token, isPremium } = useContext(AuthContext);
+  const navigate = useNavigate();
 
-  // Nếu đã Premium → chuyển thẳng đến WatchParty
   useEffect(() => {
     if (isPremium) {
       navigate("/watchparty", { replace: true });
     }
   }, [isPremium, navigate]);
 
-  // Nhấn Mua → chuyển qua trang Payment
-  const handleUpgrade = () => {
-    navigate("/payment");
+  const handleUpgrade = async () => {
+    try {
+      const res = await fetch("/api/billing/create-checkout-session", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const { url } = await res.json();
+      window.location.href = url;
+    } catch (err) {
+      console.error("Failed to start checkout", err);
+    }
   };
 
-  // Nhấn Hủy → về Home
   const handleCancel = () => {
     navigate("/", { replace: true });
   };

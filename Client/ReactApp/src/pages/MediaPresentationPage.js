@@ -66,52 +66,55 @@ export default function MediaFullPresentation({
   const isSeries = details.seasonsCount > 0;
 
   useEffect(() => {
-  let isMounted = true;
-  async function loadPage() {
-    if (!mediaId) return;
-    setLoading(true);
-    try {
-      // 1) chạy đồng thời details + history + similar + bookmark
-      const [det, hist, sim, isBm] = await Promise.all([
-        mediasInfoApi.getMediaDetails(mediaId),
-        watchHistoryApi.getLastWatchedMediaInfo(mediaId).catch(_=>null),
-        mediasInfoApi.getSimilarMedias(mediaId),
-        bookmarkApi.isMediaBookmarked(mediaId),
-      ]);
-      if (!isMounted) return;
+    let isMounted = true;
+    async function loadPage() {
+      if (!mediaId) return;
+      setLoading(true);
 
-      setDetails(det);
-      setSimilar(sim);
-      setBookmarked(isBm);
+      try {
+        // gọi song song
+        const [det, sim] = await Promise.all([
+          mediasInfoApi.getMediaDetails(mediaId),
+          mediasInfoApi.getSimilarMedias(mediaId),
+        ]);
 
-      if (hist) {
-        selectedEp.current = {
-          seasonNumber: hist.seasonNumber,
-          episodeNumber: hist.episodeNumber
-        };
-        setProgression({
-          progression: hist.currentTime / hist.totalDuration,
-          remainingTime: hist.totalDuration - hist.currentTime,
-          currentTime: hist.currentTime,
-          videoSource: hist.videoSource
+        if (!isMounted) return;
+
+        setDetails(det);
+        setSimilar(sim);
+
+        // gọi fetch resources ngay khi có details
+        if (det.seasonsCount > 0) {
+          fetchSeriesResources(det, selectedEp.current);
+        } else {
+          fetchMovieResources(det);
+        }
+
+        // history + bookmark load riêng (không block UI)
+        watchHistoryApi.getLastWatchedMediaInfo(mediaId).then((hist) => {
+          if (hist && isMounted) {
+            setProgression({
+              progression: hist.currentTime / hist.totalDuration,
+              remainingTime: hist.totalDuration - hist.currentTime,
+              currentTime: hist.currentTime,
+              videoSource: hist.videoSource,
+            });
+          }
         });
+        bookmarkApi.isMediaBookmarked(mediaId).then((isBm) => {
+          if (isMounted) setBookmarked(isBm);
+        });
+      } catch (err) {
+        console.error(err);
+      } finally {
+        if (isMounted) setLoading(false);
       }
-
-      // 2) rồi mới fetch resources (vì cần det + selectedEp)
-      if (det.seasonsCount > 0) {
-        await fetchSeriesResources(det, selectedEp.current);
-      } else {
-        await fetchMovieResources(det);
-      }
-    } catch (err) {
-      console.error(err);
-    } finally {
-      if (isMounted) setLoading(false);
     }
-  }
-  loadPage();
-  return () => { isMounted = false };
-}, [mediaId]);
+    loadPage();
+    return () => {
+      isMounted = false;
+    };
+  }, [mediaId]);
 
   // CHỈ CHO SERIES
   // --- Giả sử subtitlesApi trả về array of { url, language } ---
@@ -269,13 +272,13 @@ export default function MediaFullPresentation({
           isSeries && progression.videoSource
             ? progression.videoSource
             : sampleVideo
-         }
+        }
         episodeNumber={selectedEp.current.episodeNumber}
         seasonNumber={selectedEp.current.seasonNumber}
         // mediaSources phải là mảng object với field `filePath` hoặc `url`
         mediaSources={
           isSeries
-            ? []   // nếu series: bỏ luôn danh sách, để player fallback về videoSource
+            ? [] // nếu series: bỏ luôn danh sách, để player fallback về videoSource
             : [{ quality: "SD", url: sampleVideo }]
         }
         // subtitlesSources chỉ là mảng string ["EN","FR",...]
@@ -295,26 +298,28 @@ export default function MediaFullPresentation({
             progression: time / duration,
             remainingTime: duration - time,
             currentTime: time,
-            videoSource: isSeries && progression.videoSource
-              ? progression.videoSource
-              : sampleVideo,
+            videoSource:
+              isSeries && progression.videoSource
+                ? progression.videoSource
+                : sampleVideo,
           });
           // Phát event để WatchedMediasPage reload
-          window.dispatchEvent(new Event('watchHistoryUpdated'));
+          window.dispatchEvent(new Event("watchHistoryUpdated"));
         }}
-         onEnded={async (time, duration) => {
+        onEnded={async (time, duration) => {
           await watchHistoryApi.saveLastWatchedMediaInfo({
             MediaId: String(mediaId),
             SeasonNumber: isSeries ? selectedEp.current.seasonNumber : 0,
             EpisodeNumber: isSeries ? selectedEp.current.episodeNumber : 0,
             CurrentTime: time,
             TotalDuration: duration,
-            VideoSource: isSeries && progression.videoSource
-            ? progression.videoSource
-            : sampleVideo,
+            VideoSource:
+              isSeries && progression.videoSource
+                ? progression.videoSource
+                : sampleVideo,
           });
-          window.dispatchEvent(new Event('watchHistoryUpdated'));
-         }}
+          window.dispatchEvent(new Event("watchHistoryUpdated"));
+        }}
         onCloseClick={() => setShowPlayer(false)}
       />
 

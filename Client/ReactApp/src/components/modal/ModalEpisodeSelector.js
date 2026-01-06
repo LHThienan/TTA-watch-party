@@ -1,7 +1,7 @@
 import "../../style/css/modal-episode-selector.css";
 import "../../style/css/animations.css";
 
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useCallback } from "react";
 import ModalWindow from "./ModalWindow";
 import CircularProgressBar from "../common/CircularProgressBar";
 import ProgressionBar from "../common/ProgressionBar";
@@ -10,47 +10,19 @@ import { mediasInfoApi } from "../../services/api";
 import * as watchHistoryApi from "../../services/api/watchHistoryApi";
 import { ToTimeFormat } from "../../helpers/timeFormatHelper";
 
-
 export default function ModalEpisodeSelector({ visible, serieId, numberOfSeasons, defaultSeasonNumber, onEpisodeSelected, onCloseClick }) {
     const [episodes, setEpisodes] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const [noEpisodeMessageVisible, setNoEpisodeMessageVisible] = useState(false);
     const episodeListRef = useRef(null);
-    const selectedSeasonNumberRef = useRef(null)
+    const selectedSeasonNumberRef = useRef(defaultSeasonNumber || 1);
 
     const seasonNumberList = Array.from(
         { length: numberOfSeasons },
         (_, i) => `Season ${i + 1}`
     );
 
-    useEffect(() => {
-        if (visible && defaultSeasonNumber >= 1)
-            loadEpisodes(defaultSeasonNumber);
-    }, [visible]);
-
-    const loadEpisodes = async (seasonNumber) => {
-        selectedSeasonNumberRef.current = seasonNumber;
-        if (serieId) {
-            setEpisodes([]);
-            setIsLoading(true);
-            setNoEpisodeMessageVisible(false);
-            const episodes = await mediasInfoApi.getEpisodes(serieId, seasonNumber);
-
-            if (episodeListRef.current)
-                episodeListRef.current.scrollTop = 0;
-
-            setIsLoading(false);
-            if (episodes && episodes.length > 0) {
-                loadEpisodesProgress(episodes, seasonNumber);
-            }
-            else {
-                setIsLoading(false);
-                setNoEpisodeMessageVisible(true)
-            }
-        }
-    };
-
-    const loadEpisodesProgress = async (episodesOfSeason, seasonNumber) => {
+    const loadEpisodesProgress = useCallback(async (episodesOfSeason, seasonNumber) => {
         const watchedEpisodes = await watchHistoryApi.getWatchedEpisodes(serieId, seasonNumber);
         const episodes = [...episodesOfSeason];
 
@@ -66,7 +38,33 @@ export default function ModalEpisodeSelector({ visible, serieId, numberOfSeasons
             });
         }
         setEpisodes(episodes);
-    }
+    }, [serieId]);
+
+    const loadEpisodes = useCallback(async (seasonNumber) => {
+        selectedSeasonNumberRef.current = seasonNumber;
+        if (serieId) {
+            setEpisodes([]);
+            setIsLoading(true);
+            setNoEpisodeMessageVisible(false);
+
+            const episodes = await mediasInfoApi.getEpisodes(serieId, seasonNumber);
+
+            if (episodeListRef.current)
+                episodeListRef.current.scrollTop = 0;
+
+            setIsLoading(false);
+            if (episodes && episodes.length > 0) {
+                loadEpisodesProgress(episodes, seasonNumber);
+            } else {
+                setNoEpisodeMessageVisible(true);
+            }
+        }
+    }, [serieId, loadEpisodesProgress]);
+
+    useEffect(() => {
+        if (visible && defaultSeasonNumber >= 1)
+            loadEpisodes(defaultSeasonNumber);
+    }, [visible, defaultSeasonNumber, loadEpisodes]);
 
     const modalContent = () => {
         return (
@@ -77,7 +75,8 @@ export default function ModalEpisodeSelector({ visible, serieId, numberOfSeasons
                         defaultSelectedValue={`Season ${selectedSeasonNumberRef.current}`}
                         width="120px"
                         textAlignement={"center"}
-                        onValueChanged={(selectedIndex) => loadEpisodes(selectedIndex + 1)} />
+                        onValueChanged={(selectedIndex) => loadEpisodes(selectedIndex + 1)}
+                    />
                 </div>
                 <div ref={episodeListRef} className="episode-list-container">
                     <div className="loading-container">
@@ -88,30 +87,40 @@ export default function ModalEpisodeSelector({ visible, serieId, numberOfSeasons
                         <Episode
                             key={episode.episodeNumber}
                             episode={episode}
-                            onClick={() => onEpisodeSelected(selectedSeasonNumberRef.current, episode.episodeNumber, episode.progression)} />)}
+                            onClick={() => onEpisodeSelected(selectedSeasonNumberRef.current, episode.episodeNumber, episode.progression)}
+                        />
+                    )}
                 </div>
             </div>
         );
     };
 
     return (
-        <ModalWindow visible={visible} content={modalContent()} onCloseClick={() => onCloseClick()} />
+        <ModalWindow visible={visible} content={modalContent()} onCloseClick={onCloseClick} />
     );
 }
 
 function Episode({ episode, onClick }) {
     const releaseDate = new Date(episode.airDate);
-    let episodeInfo = releaseDate > new Date() ? `Release on ${releaseDate.toLocaleDateString()}` : ToTimeFormat(episode.runTime);
+    const episodeInfo = releaseDate > new Date()
+        ? `Release on ${releaseDate.toLocaleDateString()}`
+        : ToTimeFormat(episode.runTime);
 
     const computeProgress = (progression) => (progression.currentTime / progression.totalDuration) * 100;
-    return <div className="episode-container fade-in" onClick={() => onClick()}>
-        <div>
-            <img src={episode.imagePath} />
-            {episode.progression ? <ProgressionBar value={computeProgress(episode.progression)} width="98%" /> : null}
+
+    return (
+        <div className="episode-container fade-in" onClick={onClick}>
+            <div>
+                <img src={episode.imagePath} alt={episode.name || `Episode ${episode.episodeNumber}`} />
+                {episode.progression && <ProgressionBar value={computeProgress(episode.progression)} width="98%" />}
+            </div>
+            <div>
+                <h3 className="title">
+                    {`${episode.episodeNumber}. ${episode.name}`}
+                    <span className="episode-info">{episodeInfo}</span>
+                </h3>
+                <p className="synopsis">{episode.overview?.substring(0, 300)}</p>
+            </div>
         </div>
-        <div>
-            <h3 className="title">{`${episode.episodeNumber}.${episode.name}`}<span className="episode-info">{episodeInfo}</span></h3>
-            <p className="synopsis">{episode.overview.substring(0, 300)}</p>
-        </div>
-    </div>
+    );
 }

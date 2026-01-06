@@ -1,7 +1,7 @@
 ![Home page](/Screenshots/home_page.PNG)
-# MEDFLIX
+# TTA
 
-Medflix is a streaming platform I made with React and .Net. With this application you can watch movies and series for free. 
+TTA is a streaming platform I made with React and .Net. With this application you can watch movies and series for free. 
 Architecture of this project :
 * Client: it is made with React and MAUI (desktop and phone applications embed a webview disaplaying React app).
 * Backend: 
@@ -14,6 +14,7 @@ Architecture of this project :
 ![Movie presentation](/Screenshots/media_presentation.PNG)
 ![Movie presentation](/Screenshots/serie_presentation.PNG)
 ![Movie player](/Screenshots/video_player.PNG)
+[Movie player](/Screenshots/watch_party.PNG)
 
 ## How to use it
 The backend web server should be run on a machine using docker. Then donwload client application (for Andoird, Windows or Macos) from the Releases section and launch it. The first time the client application is launched the user will be asked to enter IP adress of the machine running the web server and the port (5000 by default).

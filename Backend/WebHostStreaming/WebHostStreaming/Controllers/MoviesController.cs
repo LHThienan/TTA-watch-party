@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System;
 using WebHostStreaming.Models;
 using WebHostStreaming.Providers;
+using Microsoft.Extensions.Caching.Distributed;
 
 namespace Medflix.API.Controllers
 {
@@ -19,20 +20,53 @@ namespace Medflix.API.Controllers
         private readonly IWatchedMediaProvider _watched;
         private readonly IBookmarkedMediaProvider _bookmarked;
         private readonly ILogger<MoviesController> _logger;
+        private readonly IDistributedCache _cache;
 
         public MoviesController(
             ISearchersProvider searchers,
             IRecommandationsProvider recommandations,
             IWatchedMediaProvider watched,
             IBookmarkedMediaProvider bookmarked,
-            ILogger<MoviesController> logger)
+            ILogger<MoviesController> logger,
+            IDistributedCache cache)
         {
             _searchers = searchers;
             _recommandations = recommandations;
             _watched = watched;
             _bookmarked = bookmarked;
             _logger = logger;
+            _cache = cache;
         }
+
+
+        [HttpGet("cache/{id}")]
+        public async Task<ActionResult<ContentDto>> GetMovieWithCache(string id)
+        {
+            var cacheKey = $"movie_{id}";
+            ContentDto dto;
+
+            // Thử lấy từ Redis
+            var cachedData = await _cache.GetStringAsync(cacheKey);
+            if (!string.IsNullOrEmpty(cachedData))
+            {
+                _logger.LogInformation("Hit cache for movie {MovieId}", id);
+                dto = System.Text.Json.JsonSerializer.Deserialize<ContentDto>(cachedData);
+                return Ok(new { source = "redis", data = dto });
+            }
+
+            // Nếu không có cache -> gọi API gốc
+            dto = await _searchers.MovieSearcher.GetMovieDetailsAsync(id);
+            if (dto == null) return NotFound();
+
+            // Lưu vào cache 5 phút
+            var options = new DistributedCacheEntryOptions()
+                .SetAbsoluteExpiration(TimeSpan.FromMinutes(5));
+            await _cache.SetStringAsync(cacheKey, System.Text.Json.JsonSerializer.Serialize(dto), options);
+
+            _logger.LogInformation("Saved movie {MovieId} into cache", id);
+            return Ok(new { source = "api", data = dto });
+        }
+
 
         [HttpGet("genres")]
         public async Task<ActionResult<IEnumerable<Genre>>> GetGenres()

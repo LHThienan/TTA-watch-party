@@ -128,6 +128,9 @@ builder.Services.AddSingleton(_ =>
 builder.Services.AddSingleton(_ =>
     MoviesAPIFactory.Instance.CreateTorrentSearchManager());
 
+
+Stripe.StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
+
 // 5) Business services
 builder.Services.AddScoped<IWatchPartyService, WatchPartyService>();
 builder.Services.AddScoped<IChatService, ChatService>();
@@ -158,6 +161,15 @@ builder.Services
       opts.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
       opts.JsonSerializerOptions.WriteIndented = true;
   });
+// 8) Redis Cache
+builder.Services.AddStackExchangeRedisCache(options =>
+{
+    options.Configuration = config["Redis:ConnectionString"] ?? "localhost:6379";
+    options.InstanceName = "Medflix_";
+});
+// optional: service dùng Redis
+builder.Services.AddScoped<CacheService>();
+
 
 var app = builder.Build();
 if (app.Environment.IsDevelopment())
